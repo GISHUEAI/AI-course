@@ -38,7 +38,11 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #ffc5
 .dd .menu a{display:flex;align-items:center;gap:10px;padding:12px;border-radius:10px;color:#10142a;text-decoration:none;font-weight:600}
 .dd .menu a:hover{background:#f5f7fc}
 .dd .menu i{width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-style:normal;font-size:12px;font-weight:900;flex:none}
-@media(max-width:600px){.dd .menu{left:0;right:auto}}
+.dd .menu .grp{font-size:12.5px;font-weight:800;color:#6b7390;padding:10px 12px 4px;letter-spacing:.02em}
+.dd .menu hr{border:0;border-top:1px solid #eef1f8;margin:6px 4px}
+.dd .menu.wide{min-width:300px}
+@media(max-width:600px){nav[aria-label="Mục lục"]{position:relative}.dd{position:static}.dd .menu,.dd .menu.wide{left:0;right:0;min-width:0}}
+.crs{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
 </style>
 </head>
 <body>
@@ -54,6 +58,19 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #ffc5
 <a href="#chuan-bi" style="color: #10142a; text-decoration: none; padding: 10px 12px; border-radius: 10px">Chuẩn bị</a>
 <a href="#ca-nhan-hoa" style="color: #10142a; text-decoration: none; padding: 10px 12px; border-radius: 10px">Cá nhân hóa</a>
 <a href="#nang-cap" style="color: #10142a; text-decoration: none; padding: 10px 12px; border-radius: 10px">Nâng cấp gói</a>
+<details class="dd">
+<summary>Khóa học AI <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+<div class="menu wide">
+<span class="grp">I. CHƯƠNG TRÌNH ĐÀO TẠO CẤP CHỨNG NHẬN</span>
+<a href="#kh-van-phong"><i style="background:#d7101f">1</i>AI &amp; NLS cho văn phòng</a>
+<a href="#kh-giao-duc"><i style="background:#386eff">2</i>AI &amp; NLS cho giáo dục</a>
+<a href="#kh-doanh-nghiep"><i style="background:#10a37f">3</i>AI &amp; NLS cho doanh nghiệp</a>
+<a href="#kh-cong-dong"><i style="background:#f59e0b">4</i>NLS cho cộng đồng</a>
+<hr>
+<span class="grp">II. CHƯƠNG TRÌNH BÌNH DÂN HỌC VỤ SỐ</span>
+<a href="#kh-bdhvs"><i style="background:#10142a">II</i>Bình dân học vụ số</a>
+</div>
+</details>
 <details class="dd">
 <summary>Tài liệu <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
 <div class="menu">
@@ -803,6 +820,76 @@ Chỉ ghi nhớ những thông tin phù hợp và có giá trị sử dụng lâ
 </div>
 </a>
 
+</div>
+</div>
+</section>
+
+<!-- KHÓA HỌC AI -->
+<section id="khoa-hoc" style="padding: clamp(44px, 5vw, 84px) max(5vw, 16px); background: #f5f7fc">
+<div style="max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-direction: column; gap: 10px; max-width: 780px">
+<h2 style="margin: 0; font-size: clamp(30px, 3.6vw, 44px); line-height: 1.1; font-weight: 900">Khóa học về AI</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #4a5168">Các chương trình đào tạo năng lực số (NLS) và trí tuệ nhân tạo của Viện Chuyển đổi số và Học liệu, Đại học Huế.</p>
+</div>
+<h3 style="margin: 0; font-size: 20px; font-weight: 900; color: #d7101f">I. Chương trình đào tạo cấp chứng nhận</h3>
+<div class="crs">
+<div id="kh-van-phong" class="lift" style="background: #ffffff; border: 1px solid #e8ecf6; border-radius: 22px; padding: 24px; display: flex; flex-direction: column; gap: 14px; scroll-margin-top: 20px">
+<div style="display: flex; justify-content: space-between; align-items: center">
+<span style="width: 56px; height: 56px; border-radius: 16px; background: #d7101f; display: flex; align-items: center; justify-content: center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4z M8 8h8 M8 12h8 M8 16h5"/></svg></span>
+<span style="font-size: 12.5px; font-weight: 800; color: #d7101f; background: #fdecee; padding: 5px 10px; border-radius: 999px">Có chứng nhận</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px; flex-grow: 1">
+<span style="font-size: 14px; font-weight: 700; color: #6b7390">Chương trình 1</span>
+<h4 style="margin: 0; font-size: 20px; line-height: 1.25; font-weight: 900">AI &amp; NLS cho văn phòng</h4>
+<span style="font-size: 15px; line-height: 1.5; color: #4a5168">Đối tượng: Cán bộ, viên chức, nhân viên văn phòng</span>
+</div>
+<a href="tel:0949381391" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; border-radius: 12px; background: #fdecee; color: #d7101f; font-weight: 800; text-decoration: none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Đăng ký tư vấn</a>
+</div><div id="kh-giao-duc" class="lift" style="background: #ffffff; border: 1px solid #e8ecf6; border-radius: 22px; padding: 24px; display: flex; flex-direction: column; gap: 14px; scroll-margin-top: 20px">
+<div style="display: flex; justify-content: space-between; align-items: center">
+<span style="width: 56px; height: 56px; border-radius: 16px; background: #386eff; display: flex; align-items: center; justify-content: center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10L12 5 2 10l10 5 10-5z M6 12v5c3 2 9 2 12 0v-5"/></svg></span>
+<span style="font-size: 12.5px; font-weight: 800; color: #386eff; background: #eaf0ff; padding: 5px 10px; border-radius: 999px">Có chứng nhận</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px; flex-grow: 1">
+<span style="font-size: 14px; font-weight: 700; color: #6b7390">Chương trình 2</span>
+<h4 style="margin: 0; font-size: 20px; line-height: 1.25; font-weight: 900">AI &amp; NLS cho giáo dục</h4>
+<span style="font-size: 15px; line-height: 1.5; color: #4a5168">Đối tượng: Giảng viên, giáo viên, cán bộ quản lý giáo dục</span>
+</div>
+<a href="tel:0949381391" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; border-radius: 12px; background: #eaf0ff; color: #386eff; font-weight: 800; text-decoration: none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Đăng ký tư vấn</a>
+</div><div id="kh-doanh-nghiep" class="lift" style="background: #ffffff; border: 1px solid #e8ecf6; border-radius: 22px; padding: 24px; display: flex; flex-direction: column; gap: 14px; scroll-margin-top: 20px">
+<div style="display: flex; justify-content: space-between; align-items: center">
+<span style="width: 56px; height: 56px; border-radius: 16px; background: #10a37f; display: flex; align-items: center; justify-content: center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18 M5 21V8l7-4 7 4v13 M9 21v-6h6v6"/></svg></span>
+<span style="font-size: 12.5px; font-weight: 800; color: #10a37f; background: #e7f7f1; padding: 5px 10px; border-radius: 999px">Có chứng nhận</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px; flex-grow: 1">
+<span style="font-size: 14px; font-weight: 700; color: #6b7390">Chương trình 3</span>
+<h4 style="margin: 0; font-size: 20px; line-height: 1.25; font-weight: 900">AI &amp; NLS cho doanh nghiệp</h4>
+<span style="font-size: 15px; line-height: 1.5; color: #4a5168">Đối tượng: Chủ doanh nghiệp, nhà quản lý, nhân sự doanh nghiệp</span>
+</div>
+<a href="tel:0949381391" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; border-radius: 12px; background: #e7f7f1; color: #10a37f; font-weight: 800; text-decoration: none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Đăng ký tư vấn</a>
+</div><div id="kh-cong-dong" class="lift" style="background: #ffffff; border: 1px solid #e8ecf6; border-radius: 22px; padding: 24px; display: flex; flex-direction: column; gap: 14px; scroll-margin-top: 20px">
+<div style="display: flex; justify-content: space-between; align-items: center">
+<span style="width: 56px; height: 56px; border-radius: 16px; background: #f59e0b; display: flex; align-items: center; justify-content: center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2 M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M23 21v-2a4 4 0 0 0-3-3.9 M16 3.1a4 4 0 0 1 0 7.8"/></svg></span>
+<span style="font-size: 12.5px; font-weight: 800; color: #f59e0b; background: #fff4e0; padding: 5px 10px; border-radius: 999px">Có chứng nhận</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px; flex-grow: 1">
+<span style="font-size: 14px; font-weight: 700; color: #6b7390">Chương trình 4</span>
+<h4 style="margin: 0; font-size: 20px; line-height: 1.25; font-weight: 900">NLS cho cộng đồng</h4>
+<span style="font-size: 15px; line-height: 1.5; color: #4a5168">Đối tượng: Người dân và cộng đồng</span>
+</div>
+<a href="tel:0949381391" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; border-radius: 12px; background: #fff4e0; color: #f59e0b; font-weight: 800; text-decoration: none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Đăng ký tư vấn</a>
+</div>
+</div>
+<h3 style="margin: 8px 0 0; font-size: 20px; font-weight: 900; color: #d7101f">II. Chương trình Bình dân học vụ số</h3>
+<div id="kh-bdhvs" class="hero" style="border-radius: 24px; color: #ffffff; padding: clamp(24px, 4vw, 40px); display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between; scroll-margin-top: 20px">
+<div style="flex: 1 1 420px; display: flex; flex-direction: column; gap: 10px">
+<span style="align-self: flex-start; background: #ffc53d; color: #10142a; border-radius: 999px; padding: 5px 12px; font-size: 13px; font-weight: 800">Bạn đang xem</span>
+<h4 style="margin: 0; font-size: clamp(22px, 2.6vw, 30px); line-height: 1.2; font-weight: 900">Bình dân học vụ số: Tập huấn ứng dụng AI vào công việc hằng ngày</h4>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #c9d2ec">Phổ cập kỹ năng số và AI: chuẩn bị tài khoản, cá nhân hóa trợ lý AI, thực hành với mẫu câu lệnh.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<a href="#chuan-bi" style="display: inline-flex; align-items: center; min-height: 50px; padding: 0 20px; border-radius: 14px; background: #ffffff; color: #10142a; font-weight: 800; text-decoration: none">Xem nội dung</a>
+<a href="#tai-lieu" style="display: inline-flex; align-items: center; min-height: 50px; padding: 0 20px; border-radius: 14px; background: #ffc53d; color: #10142a; font-weight: 800; text-decoration: none">Tải tài liệu</a>
+</div>
 </div>
 </div>
 </section>
