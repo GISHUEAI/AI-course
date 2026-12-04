@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Khảo sát năng lực số & AI | PGS.TS. Nguyễn Quang Tuấn</title>
+<meta name="description" content="Khảo sát đầu vào – đầu ra năng lực số và ứng dụng AI cho nhà giáo giáo dục nghề nghiệp. Đại học Huế.">
+<link rel="icon" href="../assets/avatar.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: trang trọng, rõ ràng, thân thiện với giáo viên vùng cao; dashboard kiểu bàn đồ họa báo chí
+   IDEA: phiếu khảo sát in của lớp tập huấn + bảng tổng kết lớp trước/sau
+   PICTURE: phiếu là chính nó; dashboard có biểu đồ "quả tạ" trước→sau theo 6 mô-đun
+   COLOUR and TYPE: đỏ Đại học Huế trên nền trắng ấm, xám cho đầu vào, đỏ cho đầu ra; Be Vietnam Pro
+   LAYOUT: cột phiếu 760px; dashboard lưới 2 cột, xếp chồng dưới 760px */
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf8,#131112);--card:light-dark(#fff,#1d1a1b);--ink:light-dark(#10142a,#eef0f7);--mute:light-dark(#6b6264,#a99fa2);--line:light-dark(#e8e2e0,#363031);--red:light-dark(#d7101f,#f0605a);--redk:light-dark(#a30c18,#ff8a84);--pre:light-dark(#9a9194,#857b7e);--soft:light-dark(#f7ebe9,#2b1c1c);--ok:light-dark(#11743f,#5fd08f);--a1:light-dark(#f1dcd9,#3d2826);--a2:light-dark(#e0a198,#7e3d35);--a3:light-dark(#c4544a,#c95a4f);--a4:light-dark(#86160f,#f39a90)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.12;text-wrap:balance;margin:0}
+button,input,select{font:inherit;font-size:16px;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:10px;padding:0 18px;border:1px solid var(--line);background:var(--card);font-weight:600}
+button:focus-visible,input:focus-visible,select:focus-visible,label.opt:focus-within{outline:3px solid color-mix(in srgb,var(--red) 55%,transparent);outline-offset:2px}
+.pri{background:var(--red);border-color:var(--red);color:#fff}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.scroll{overflow-x:auto}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:#10142a;color:#fff;padding:22px max(5vw,16px) 0}
+.top .wrap{display:flex;flex-direction:column;gap:6px}
+.org{font-size:14px;opacity:.9;font-weight:500}
+.top h1{font-size:clamp(26px,4.2vw,42px);font-weight:800;max-width:24ch}
+.prog{font-size:15px;opacity:.92;max-width:80ch}
+.tabs{display:flex;gap:4px;margin-top:16px}
+@media(max-width:480px){.tabs button{padding:0 12px;font-size:15px}}
+.tabs button{background:transparent;border:0;color:#fff;border-radius:10px 10px 0 0;opacity:.85;padding:0 20px}
+.tabs button[aria-selected=true]{background:var(--bg);color:var(--ink);opacity:1;box-shadow:inset 0 3px 0 #d7101f}
+.mode{font-size:14px;color:var(--mute);background:var(--soft);padding:10px max(5vw,16px)}
+.mode b{color:var(--ink)}
+</style>
+<style>
+.site{background:#fff;padding:12px max(5vw,16px);border-bottom:1px solid #eceff6}
+.site .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.site img{width:460px;max-width:100%;height:auto;display:block}
+.site .lg0{flex:0 1 460px;background:none!important;padding:0!important}
+.site a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;background:#10142a;color:#fff;text-decoration:none;font-weight:700;font-size:15px}
+.stripe{height:6px;background:linear-gradient(90deg,#d7101f 0%,#d7101f 55%,#ffc53d 55%,#ffc53d 75%,#386eff 75%)}
+</style>
+<div class="site"><div class="wrap"><a href="../" class="lg0"><img src="../assets/logo.jpg" alt="Đại học Huế – Viện Chuyển đổi số và Học liệu"></a><a href="../">← Trang Bình dân học vụ số</a></div></div>
+<div class="stripe"></div>
+<header class="top">
+  <div class="wrap">
+    <div class="org">Đại học Huế · Viện Chuyển đổi số và Học liệu</div>
+    <h1>Khảo sát năng lực số và ứng dụng AI trong giáo dục nghề nghiệp</h1>
+    <div class="prog">Chương trình bồi dưỡng năng lực chuyển đổi số và ứng dụng trí tuệ nhân tạo cho đội ngũ nhà giáo giáo dục nghề nghiệp vùng đồng bào dân tộc thiểu số và miền núi khu vực miền Trung</div>
+    <nav class="tabs" role="tablist">
+      <button role="tab" id="t-form" aria-selected="true">Phiếu khảo sát</button>
+      <button role="tab" id="t-dash" aria-selected="false">Dashboard thống kê</button>
+    </nav>
+  </div>
+</header>
+<div class="mode" id="mode">Đang tải…</div>
+
+<style>
+.fw{max-width:760px;margin:0 auto}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:22px}
+.steps div{border-top:4px solid var(--line);padding-top:8px;font-size:14px;color:var(--mute);font-weight:600}
+.steps div.on{border-color:var(--red);color:var(--ink)}
+.steps div.done{border-color:var(--ok)}
+.intro{color:var(--mute);margin:0 0 20px}
+.fld{margin-bottom:18px}
+.fld>label,.fld>.lb{display:block;font-weight:600;margin-bottom:6px}
+.req{color:var(--red)}
+.fld input[type=text],.fld input[type=tel],.fld select{width:100%;min-height:48px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.mh{font-size:20px;margin:30px 0 12px;display:flex;gap:10px;align-items:baseline}
+.mh span{background:var(--red);color:#fff;border-radius:6px;padding:2px 8px;font-size:15px}
+.q{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:16px;margin:0 0 14px}
+.q legend{font-weight:600;padding:0;float:left;width:100%;margin-bottom:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;padding:11px 12px;border:1px solid var(--line);border-radius:10px;margin-top:8px;cursor:pointer;clear:both;background:var(--bg)}
+.opt input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--red);flex:none}
+.opt:has(input:checked){border-color:var(--red);background:var(--soft)}
+.err{display:none;color:var(--red);font-size:14px;margin:8px 0 0;clear:both}
+.bad .err{display:block}.bad{border-color:var(--red)!important}
+.navb{position:sticky;bottom:0;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);display:flex;gap:10px;align-items:center;padding:12px 0;border-top:1px solid var(--line);margin-top:20px}
+.navb .sp{flex:1;font-size:14px;color:var(--mute);text-align:center}
+.res{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,3vw,32px)}
+.res h2{font-size:30px;margin-bottom:6px}
+.big{font-size:clamp(48px,9vw,76px);font-weight:800;color:var(--red);line-height:1}
+.fail{color:var(--red);font-weight:600}
+@media(max-width:600px){.duo{grid-template-columns:1fr}}
+</style>
+<main>
+<section id="v-form" class="band">
+  <div class="fw">
+    <div class="steps" id="steps"><div class="on">Phần I. Thông tin chung</div><div>Phần II. Năng lực số và AI</div><div>Phần III. Nhu cầu bồi dưỡng</div></div>
+    <form id="f" novalidate>
+      <div class="pg" data-p="0">
+        <p class="intro">Phiếu nhằm đánh giá thực trạng năng lực số và ứng dụng AI của cán bộ quản lý, nhà giáo trong cơ sở giáo dục nghề nghiệp. Thầy/Cô vui lòng chọn một phương án phù hợp nhất với thực tế công việc hiện nay.</p>
+        <div class="fld" id="w-name"><label for="name">Họ và tên <span class="req">*</span></label><input type="text" id="name" autocomplete="name"><p class="err">Vui lòng nhập họ và tên.</p></div>
+        <div class="fld" id="w-unit"><label for="unit">Đơn vị công tác <span class="req">*</span></label><input type="text" id="unit" autocomplete="organization"><p class="err">Vui lòng nhập đơn vị công tác.</p></div>
+        <div class="fld" id="w-phone"><label for="phone">Số điện thoại/Zalo <span class="req">*</span></label><input type="tel" id="phone" inputmode="tel" autocomplete="tel"><p class="err">Số điện thoại cần có ít nhất 9 chữ số. Số này dùng để ghép phiếu đầu vào và đầu ra của Thầy/Cô.</p></div>
+        <div class="fld" id="w-loc"><label for="loc">Địa điểm tập huấn <span class="req">*</span></label><select id="loc"><option value="">Chọn địa điểm</option></select><p class="err">Vui lòng chọn địa điểm tập huấn.</p></div>
+        <div class="fld" id="w-wave"><span class="lb">Đợt khảo sát <span class="req">*</span></span>
+          <div class="duo">
+            <label class="opt"><input type="radio" name="wave" value="pre"><span><b>Đầu vào</b> (Pre-test)<br><small>Trước khi bắt đầu tập huấn</small></span></label>
+            <label class="opt"><input type="radio" name="wave" value="post"><span><b>Đầu ra</b> (Post-test)<br><small>Sau khi kết thúc tập huấn</small></span></label>
+          </div><p class="err">Vui lòng chọn đợt khảo sát.</p></div>
+      </div>
+      <div class="pg" data-p="1" hidden><div id="qlist"></div></div>
+      <div class="pg" data-p="2" hidden>
+        <fieldset class="q" id="w-need"><legend><span id="need-t"></span> <span class="req">*</span></legend><div id="need"></div><p class="err">Vui lòng chọn ít nhất một nội dung.</p></fieldset>
+      </div>
+      <p class="fail" id="ferr" hidden></p>
+      <div class="navb">
+        <button type="button" id="prev" hidden>Quay lại</button>
+        <span class="sp" id="pct">Đã trả lời 0/26</span>
+        <button type="button" class="pri" id="next">Tiếp tục</button>
+        <button type="submit" class="pri" id="sub" hidden>Gửi phiếu</button>
+      </div>
+    </form>
+    <div id="done" hidden></div>
+  </div>
+</section>
+
+<style>
+.tool{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:22px}
+.tool select{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);padding:0 12px;max-width:100%}
+.file{position:relative;overflow:hidden;display:inline-flex;align-items:center}
+.file input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.dh{font-size:clamp(26px,3.6vw,40px);font-weight:800;max-width:30ch;margin-bottom:8px}
+.sub{color:var(--mute);margin:0 0 20px}
+.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:26px}
+.kp div{background:var(--card);padding:14px 16px}
+.kp small{display:block;color:var(--mute);font-size:13px}
+.kp b{font-size:clamp(24px,3vw,32px);font-weight:800;display:block;line-height:1.15;white-space:nowrap}
+.kp em{font-style:normal;font-size:13px;color:var(--ok);font-weight:600}
+.g2{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px;margin-bottom:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(16px,2.4vw,24px)}
+.card h3{font-size:18px;margin-bottom:12px}
+.cap{font-size:13px;color:var(--mute);margin:12px 0 0;text-align:center}
+.tcap{font-size:14px;font-weight:700;margin:0 0 10px}
+.lg{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin-bottom:10px}
+.lg i{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-1px;margin-right:6px}
+.db{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 7.5em;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
+.db:last-of-type{border:0}
+.dbl{font-size:14px}.dbl b{color:var(--red);margin-right:4px}
+.dbt{position:relative;height:22px;background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px calc(33.333% - .1px));background-size:100% 100%;border-left:1px solid var(--line);border-right:1px solid var(--line)}
+.dbt .seg{position:absolute;top:9px;height:4px;background:color-mix(in srgb,var(--red) 35%,transparent);border-radius:2px}
+.dbt .dot{position:absolute;top:4px;width:14px;height:14px;margin-left:-7px;border-radius:50%;border:2px solid var(--card)}
+.dot.pre{background:var(--pre)}.dot.post{background:var(--red)}
+.dbv{font-size:14px;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.axis{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 7.5em;gap:12px;font-size:12px;color:var(--mute)}
+.axis div:nth-child(2){display:flex;justify-content:space-between}
+.stk{display:flex;height:30px;border-radius:8px;overflow:hidden;margin:6px 0 14px}
+.stk span{display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;color:#fff;white-space:nowrap;overflow:hidden}
+.c1{background:var(--a1);color:var(--ink)!important}.c2{background:var(--a2)}.c3{background:var(--a3)}.c4{background:var(--a4)}
+.stl{display:flex;justify-content:space-between;font-size:14px;font-weight:600}
+.pt p{margin:0 0 8px;font-size:15px}
+.pt .v{font-variant-numeric:tabular-nums;font-weight:700}
+.verdict{border-left:4px solid var(--ok);padding:8px 12px;background:color-mix(in srgb,var(--ok) 9%,transparent);border-radius:0 8px 8px 0;margin-top:12px;font-size:15px}
+.qr{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 6.5em;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.qr .ql{font-size:14px}.qr .ql b{display:block;font-size:12px;color:var(--mute);font-weight:600}
+.mini{display:flex;height:11px;border-radius:4px;overflow:hidden;margin:3px 0}
+.mini span{display:block}
+.qr .qv{font-size:14px;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.nd{display:grid;grid-template-columns:minmax(0,1fr) 3.5em;gap:10px;align-items:center;margin:8px 0;font-size:14px}
+.nd .bar{height:10px;border-radius:5px;background:var(--red);margin-top:4px}
+.nd .v{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:600}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.up{color:var(--ok);font-weight:700}.dn{color:var(--red);font-weight:700}
+.srch{min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--bg);width:min(100%,320px)}
+.gate{max-width:440px;margin:30px auto}
+.gate input{width:100%;min-height:48px;border:1px solid var(--line);border-radius:10px;padding:0 14px;margin:10px 0;background:var(--card)}
+.empty{padding:40px 20px;text-align:center;color:var(--mute)}
+details{margin-top:20px;color:var(--mute);font-size:14px}
+@media(max-width:760px){.g2{grid-template-columns:1fr}.qr{grid-template-columns:minmax(0,1fr) 5.5em}.qr .qb{grid-column:1/-1;order:3}}
+@media(max-width:520px){.db,.axis{grid-template-columns:minmax(0,6.5em) minmax(0,1fr) 6em}.dbl span{display:none}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<section id="v-dash" class="band" hidden>
+  <div class="wrap">
+    <div id="gate" class="gate card" hidden>
+      <h3>Nhập mã quản trị để xem dashboard</h3>
+      <p class="sub" style="margin:6px 0 0">Dashboard chứa thông tin cá nhân của học viên nên chỉ dành cho ban tổ chức.</p>
+      <input type="password" id="key" placeholder="Mã quản trị" autocomplete="current-password">
+      <button class="pri" id="kgo" type="button">Xem dashboard</button>
+      <p class="fail" id="kerr" hidden></p>
+    </div>
+    <div id="nolive" class="gate card" hidden>
+      <h3>Dashboard dành cho ban tổ chức</h3>
+      <p class="sub" style="margin:8px 0 14px">Trang chưa được nối với máy chủ thống kê. Có thể xem số liệu thật ngay bằng tệp CSV tải từ Google Sheet phản hồi (Tệp → Tải xuống → CSV).</p>
+      <span class="tool file" style="margin:0 0 10px"><button type="button" class="pri" tabindex="-1">Nhập CSV từ Google Sheet</button><input type="file" id="csv0" accept=".csv,text/csv" aria-label="Nhập tệp CSV"></span>
+      <p style="margin:6px 0 0"><button type="button" id="demo">Xem dữ liệu minh họa</button></p>
+    </div>
+    <div id="dash" hidden>
+      <div class="tool">
+        <select id="floc" aria-label="Lọc theo địa điểm"><option value="all">Tất cả địa điểm</option></select>
+        <button type="button" id="reload">Làm mới dữ liệu</button>
+        <span class="file"><button type="button" tabindex="-1">Nhập CSV từ Google Sheet</button><input type="file" id="csv" accept=".csv,text/csv" aria-label="Nhập tệp CSV"></span>
+        <button type="button" id="copy">Sao chép bảng điểm (CSV)</button>
+        <span id="tmsg" class="sub" style="margin:0"></span>
+      </div>
+      <h2 class="dh" id="dh"></h2>
+      <p class="sub" id="dsub"></p>
+      <div class="kp" id="kp"></div>
+      <div class="g2">
+        <div class="card">
+          <h3>Năng lực theo 6 mô-đun, trước và sau tập huấn</h3>
+          <div class="lg"><span><i style="background:var(--pre)"></i>Đầu vào</span><span><i style="background:var(--red)"></i>Đầu ra</span></div>
+          <div id="mods"></div>
+          <div class="axis"><div></div><div><span>1 · A</span><span>2 · B</span><span>3 · C</span><span>4 · D</span></div><div></div></div>
+          <p class="cap">Hình 1. Điểm trung bình mỗi mô-đun (thang 1–4, A = 1 … D = 4)</p>
+        </div>
+        <div class="card">
+          <h3>Phân bố mức năng lực</h3>
+          <div id="lv"></div>
+          <p class="cap">Hình 2. Tỷ lệ học viên theo mức năng lực tổng hợp</p>
+          <h3 style="margin-top:22px">Kiểm định ghép cặp trước–sau</h3>
+          <div class="pt" id="pt"></div>
+        </div>
+      </div>
+      <div class="card" style="margin-bottom:20px">
+        <div class="tool" style="margin-bottom:8px;justify-content:space-between"><h3 style="margin:0">Chi tiết 20 câu hỏi</h3><select id="fmod" aria-label="Lọc theo mô-đun"><option value="all">Tất cả mô-đun</option></select></div>
+        <div class="lg"><span><i class="c1"></i>A</span><span><i class="c2"></i>B</span><span><i class="c3"></i>C</span><span><i class="c4"></i>D</span><span>Mỗi câu: thanh trên = đầu vào, thanh dưới = đầu ra</span></div>
+        <div id="qd"></div>
+        <p class="cap">Hình 3. Tỷ lệ phương án A–D của từng câu và điểm trung bình trước → sau</p>
+      </div>
+      <div class="g2">
+        <div class="card">
+          <p class="tcap">Bảng 1. Kết quả theo địa điểm tập huấn</p>
+          <div class="scroll"><table class="stack" id="tloc"></table></div>
+        </div>
+        <div class="card">
+          <h3>Nhu cầu bồi dưỡng (Câu 21)</h3>
+          <div id="needs"></div>
+          <p class="cap">Hình 4. Tỷ lệ học viên chọn từng nội dung (phiếu đầu vào, chọn nhiều)</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="tool" style="justify-content:space-between;margin-bottom:10px"><p class="tcap" style="margin:0">Bảng 2. Danh sách phiếu đã nhận</p><input class="srch" id="q" placeholder="Tìm theo tên, đơn vị…" aria-label="Tìm phiếu"></div>
+        <div class="scroll"><table class="stack" id="tres"></table></div>
+      </div>
+      <details><summary>Cách tính điểm</summary><p>Mỗi câu 1–20 quy đổi A = 1, B = 2, C = 3, D = 4. Điểm mô-đun là trung bình các câu trong mô-đun; chỉ số năng lực số là trung bình 20 câu. Mức năng lực: dưới 1,75 Chưa hình thành; 1,75–2,49 Cơ bản; 2,50–3,24 Khá; từ 3,25 Thành thạo. Phiếu đầu vào và đầu ra được ghép theo số điện thoại (9 chữ số cuối), lấy phiếu gần nhất mỗi đợt; kiểm định t ghép cặp hai phía, α = 0,05. Nhập CSV: trong Google Sheet phản hồi chọn Tệp → Tải xuống → CSV, rồi chọn tệp ở nút “Nhập CSV”.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<script>
+{
+const LOCS=["(TP. HUẾ) Hội trường Đại học Huế, số 01 Điện Biên Phủ, P. Thuận Hóa","(KHU VỰC 3 - TP. HUẾ) TT GDNN-GDTX Khu vực 3, số 256 Thuận Hóa, P. Hương Thủy","(KHU VỰC 4 - A LƯỚI) TT Hội nghị & Tiệc cưới Bình Nhi Palace, số 05 Nguyễn Văn Hoạch, A Lưới 2","(Đông Hà - QUẢNG TRỊ) KS Golden Quảng Trị, số 297 Lê Duẩn","(Đồng Hới - QUẢNG TRỊ) KS Hòa Bình, số 52–54 Lý Thường Kiệt, Đồng Hới","(Hương Sơn - HÀ TĨNH) KS White, số 139 Hà Huy Tập, P. Thành Sen, TP Hà Tĩnh","(Hương Khê - HÀ TĨNH) KS White, số 139 Hà Huy Tập, P. Thành Sen, TP Hà Tĩnh","(Tây Hiếu - NGHỆ AN) KS Thương Nghiệp Thái Hòa, đường Trần Hưng Đạo, TX Thái Hòa","(Đô Lương - NGHỆ AN) KS Anh Thanh Đô, KĐT mới Vườn Xanh, Đô Lương","(Kon Tum - QUẢNG NGÃI) KS An Thái, số 39 Lý Thường Kiệt, Kon Tum","(Cẩm Thành - QUẢNG NGÃI) KS Hùng Vương, số 45 Hùng Vương, P. Cẩm Thành","(Tuy Phước - GIA LAI) KS Hải Âu, số 489 An Dương Vương, P. Quy Nhơn Nam","(Phù Mỹ - GIA LAI) KS Thảo Trinh, số 97 Võ Thị Sáu, Phù Mỹ"];
+const WAVES={pre:"Pre-test (Khảo sát đầu vào)",post:"Post-test (Khảo sát đầu ra)"};
+const T={name:"Họ và tên",unit:"Đơn vị công tác",phone:"Số điện thoại/ZALO",loc:"Địa điểm tập huấn",wave:"Đợt khảo sát"};
+const MODS=[["M1","Tổ chức dạy học, giáo dục nghề nghiệp trong môi trường số","Dạy học số",[0,1,2]],["M2","Kiểm tra, đánh giá năng lực nghề trong môi trường số","Đánh giá số",[3,4,5]],["M3","Trao quyền, hòa nhập và phát triển năng lực số cho người học","Phát triển người học",[6,7,8]],["M4","Kỹ năng công nghệ số và an toàn trong giáo dục nghề nghiệp","Kỹ năng & an toàn số",[9,10,11]],["M5","Giao tiếp, hợp tác và phát triển chuyên môn số","Hợp tác & chuyên môn",[12,13,14]],["M6","Ứng dụng trí tuệ nhân tạo có trách nhiệm","Ứng dụng AI",[15,16,17,18,19]]];
+const QS=[
+["Câu 1. Thầy/Cô hiện đang sử dụng nền tảng hoặc hệ thống số nào để quản lý và tổ chức hoạt động dạy học?","Nền tảng quản lý dạy học",["A. Chưa sử dụng nền tảng hoặc hệ thống số trong hoạt động dạy học.","B. Sử dụng các công cụ đơn lẻ như Zalo, email, lưu trữ tệp để trao đổi tài liệu.","C. Sử dụng hệ thống quản lý học tập (LMS), lớp học trực tuyến hoặc nền tảng quản lý đào tạo.","D. Kết hợp nhiều nền tảng số để quản lý lớp học, giao nhiệm vụ, theo dõi tiến độ và hỗ trợ người học."]],
+["Câu 2. Thầy/Cô thường sử dụng công cụ nào để thiết kế bài giảng điện tử và học liệu số phục vụ giảng dạy lý thuyết, thực hành nghề?","Bài giảng điện tử, học liệu số",["A. Chủ yếu sử dụng giáo trình, tài liệu in và bài giảng truyền thống.","B. Sử dụng Word, PowerPoint hoặc PDF để số hóa nội dung bài giảng.","C. Sử dụng các công cụ thiết kế học liệu số, hình ảnh, video, bài giảng tương tác.","D. Xây dựng hệ thống học liệu đa phương tiện, bài giảng tương tác hoặc mô phỏng phục vụ cả lý thuyết và thực hành nghề."]],
+["Câu 3. Khi tổ chức dạy học trực tuyến hoặc kết hợp trực tiếp với trực tuyến, Thầy/Cô thường thực hiện như thế nào?","Dạy học trực tuyến, kết hợp",["A. Chưa tổ chức dạy học trực tuyến hoặc dạy học kết hợp.","B. Chủ yếu sử dụng các công cụ họp trực tuyến để truyền đạt nội dung bài học.","C. Tổ chức dạy học kết hợp, có giao nhiệm vụ và cung cấp học liệu trên môi trường số.","D. Thiết kế hoạt động dạy học kết hợp có tương tác, học liệu phù hợp và phương án hỗ trợ người học khi mạng Internet hoặc thiết bị hạn chế."]],
+["Câu 4. Thầy/Cô đang sử dụng hình thức hoặc công cụ nào để kiểm tra, đánh giá kiến thức của người học?","Kiểm tra kiến thức bằng công cụ số",["A. Chủ yếu sử dụng đề kiểm tra giấy và chấm bài trực tiếp.","B. Sử dụng câu hỏi trắc nghiệm hoặc bài kiểm tra được soạn trên máy tính.","C. Sử dụng các nền tảng kiểm tra trực tuyến như Google Forms, Quizizz, Kahoot hoặc LMS.","D. Xây dựng ngân hàng câu hỏi, tổ chức kiểm tra trực tuyến và khai thác kết quả để phân tích, đánh giá người học."]],
+["Câu 5. Trong đánh giá kỹ năng thực hành nghề, Thầy/Cô đã sử dụng minh chứng số nào?","Minh chứng số khi đánh giá thực hành",["A. Chủ yếu quan sát trực tiếp và ghi nhận kết quả bằng phiếu hoặc sổ theo dõi.","B. Sử dụng hình ảnh hoặc video để ghi lại quá trình thực hành của người học.","C. Sử dụng bảng kiểm, rubric hoặc hồ sơ sản phẩm số để đánh giá kỹ năng thực hành.","D. Kết hợp video, hình ảnh, bảng kiểm, rubric và hồ sơ năng lực số để đánh giá quá trình và kết quả thực hành nghề."]],
+["Câu 6. Thầy/Cô sử dụng công cụ số như thế nào để tổng hợp và phân tích kết quả học tập của người học?","Phân tích kết quả học tập",["A. Tổng hợp và tính toán kết quả chủ yếu bằng phương pháp thủ công.","B. Sử dụng bảng tính Excel để nhập điểm và tính toán kết quả.","C. Sử dụng phần mềm hoặc hệ thống quản lý đào tạo để tổng hợp, theo dõi kết quả.","D. Phân tích dữ liệu học tập bằng công cụ số, trực quan hóa kết quả và sử dụng dữ liệu để điều chỉnh hoạt động dạy học."]],
+["Câu 7. Khi lựa chọn học liệu và nền tảng số cho người học, Thầy/Cô thường căn cứ vào yếu tố nào?","Lựa chọn học liệu, nền tảng",["A. Chủ yếu lựa chọn theo tài liệu và công cụ sẵn có.","B. Lựa chọn theo nội dung bài học và yêu cầu chuyên môn.","C. Cân nhắc nội dung bài học, thiết bị, khả năng truy cập Internet và trình độ của người học.","D. Đánh giá đồng thời nội dung, khả năng tiếp cận, điều kiện thiết bị, đường truyền, nhu cầu và đặc điểm của từng nhóm người học."]],
+["Câu 8. Thầy/Cô hướng dẫn người học khai thác công nghệ số để tìm kiếm thông tin và giải quyết các vấn đề nghề nghiệp như thế nào?","Hướng dẫn người học khai thác CNS",["A. Chưa hướng dẫn người học khai thác công nghệ số cho mục đích này.","B. Hướng dẫn người học tìm kiếm thông tin trên Internet theo yêu cầu cụ thể.","C. Hướng dẫn tìm kiếm, lựa chọn và sử dụng tài liệu số phục vụ học tập, thực hành nghề.","D. Hướng dẫn người học tìm kiếm, kiểm chứng thông tin và vận dụng tài nguyên số để giải quyết các tình huống thực tiễn nghề nghiệp."]],
+["Câu 9. Thầy/Cô sử dụng công cụ số nào để tổ chức tương tác, thảo luận và làm việc nhóm cho người học?","Tương tác, làm việc nhóm",["A. Chủ yếu tổ chức trao đổi và làm việc nhóm trực tiếp trên lớp.","B. Sử dụng Zalo, email hoặc nhóm trực tuyến để trao đổi thông tin.","C. Sử dụng nền tảng số để giao nhiệm vụ, thảo luận và chia sẻ sản phẩm học tập.","D. Tổ chức hoạt động học tập cộng tác trên môi trường số, có phân công nhiệm vụ, tương tác và đánh giá sản phẩm nhóm."]],
+["Câu 10. Khi tìm kiếm và khai thác thông tin trên Internet, Thầy/Cô thường thực hiện những thao tác nào?","Tìm kiếm, khai thác thông tin",["A. Tìm kiếm thông tin theo từ khóa và sử dụng kết quả tìm được.","B. Tìm kiếm thông tin từ nhiều nguồn khác nhau để tham khảo.","C. So sánh nguồn, kiểm tra độ tin cậy và lựa chọn thông tin phù hợp.","D. Có quy trình tìm kiếm, kiểm chứng, đánh giá nguồn và quản lý dữ liệu, thông tin phục vụ công việc chuyên môn."]],
+["Câu 11. Thầy/Cô thường sử dụng những công cụ nào để tạo lập và xử lý nội dung số phục vụ công việc?","Tạo lập nội dung số",["A. Chủ yếu soạn thảo văn bản và xử lý tài liệu cơ bản.","B. Sử dụng Word, Excel, PowerPoint để tạo và xử lý tài liệu.","C. Sử dụng thêm công cụ thiết kế hình ảnh, video, infographic hoặc bài giảng số.","D. Kết hợp nhiều công cụ để tạo lập, chỉnh sửa và xuất bản các sản phẩm số đa dạng phục vụ giảng dạy, quản lý và truyền thông."]],
+["Câu 12. Thầy/Cô đang thực hiện những biện pháp nào để bảo vệ tài khoản, thiết bị và dữ liệu số?","Bảo vệ tài khoản, dữ liệu",["A. Chưa có biện pháp bảo vệ cụ thể, chủ yếu sử dụng theo thói quen.","B. Sử dụng mật khẩu để bảo vệ tài khoản và thiết bị.","C. Sử dụng mật khẩu mạnh, xác thực hai lớp, phần mềm bảo vệ và sao lưu dữ liệu.","D. Thực hiện đồng bộ các biện pháp bảo mật, kiểm soát quyền truy cập, nhận diện nguy cơ lừa đảo và tuân thủ quy định khi chia sẻ dữ liệu."]],
+["Câu 13. Thầy/Cô đang sử dụng công cụ số nào để trao đổi và phối hợp công việc với đồng nghiệp, người học?","Trao đổi, phối hợp công việc",["A. Chủ yếu trao đổi trực tiếp hoặc qua điện thoại.","B. Sử dụng Zalo, email hoặc các nhóm trao đổi trực tuyến.","C. Sử dụng các nền tảng số để trao đổi, chia sẻ tài liệu và phối hợp công việc.","D. Kết hợp nhiều nền tảng số để trao đổi, quản lý thông tin và phối hợp công việc một cách có hệ thống."]],
+["Câu 14. Thầy/Cô tham gia các hoạt động học tập và phát triển chuyên môn trên môi trường số như thế nào?","Phát triển chuyên môn số",["A. Chủ yếu tham gia các lớp tập huấn và sinh hoạt chuyên môn trực tiếp.","B. Tự tìm kiếm tài liệu, video hoặc khóa học trực tuyến khi có nhu cầu.","C. Thường xuyên tham gia các khóa học trực tuyến, hội thảo hoặc cộng đồng chuyên môn trên mạng.","D. Chủ động xây dựng kế hoạch học tập liên tục, tham gia cộng đồng chuyên môn số và chia sẻ kinh nghiệm, tri thức với đồng nghiệp."]],
+["Câu 15. Thầy/Cô đang quản lý và chia sẻ học liệu số với đồng nghiệp bằng hình thức nào?","Quản lý, chia sẻ học liệu",["A. Lưu trữ tài liệu chủ yếu trên máy tính cá nhân hoặc thiết bị lưu trữ riêng.","B. Chia sẻ tài liệu thông qua email, Zalo hoặc các ứng dụng nhắn tin.","C. Sử dụng Google Drive, OneDrive hoặc nền tảng lưu trữ trực tuyến để quản lý và chia sẻ tài liệu.","D. Xây dựng kho học liệu số có tổ chức, phân loại, cập nhật và chia sẻ theo quyền truy cập."]],
+["Câu 16. Mức độ hiểu biết của Thầy/Cô về trí tuệ nhân tạo (AI) và khả năng ứng dụng AI trong giáo dục nghề nghiệp hiện nay như thế nào?","Hiểu biết về AI",["A. Chưa tìm hiểu hoặc chưa có hiểu biết rõ về AI.","B. Biết một số khái niệm cơ bản và công cụ AI phổ biến.","C. Hiểu được khả năng, giới hạn và một số rủi ro khi ứng dụng AI trong công việc.","D. Có khả năng phân tích, lựa chọn giải pháp AI phù hợp với yêu cầu chuyên môn và định hướng ứng dụng AI có trách nhiệm."]],
+["Câu 17. Thầy/Cô đã sử dụng những công cụ AI tạo sinh nào trong công việc?","Sử dụng AI tạo sinh",["A. Chưa từng sử dụng công cụ AI tạo sinh.","B. Đã biết hoặc thử nghiệm một số công cụ như ChatGPT, Gemini, Copilot.","C. Thường xuyên sử dụng một hoặc nhiều công cụ AI để hỗ trợ công việc.","D. Kết hợp nhiều công cụ AI để hỗ trợ soạn thảo, phân tích, thiết kế học liệu và giải quyết các nhiệm vụ chuyên môn."]],
+["Câu 18. Thầy/Cô đã sử dụng kỹ thuật đặt câu lệnh (Prompt Engineering) để yêu cầu AI thực hiện nhiệm vụ như thế nào?","Kỹ thuật đặt câu lệnh",["A. Chưa sử dụng câu lệnh để tương tác với AI.","B. Đặt câu hỏi hoặc yêu cầu đơn giản cho AI bằng ngôn ngữ tự nhiên.","C. Biết cung cấp bối cảnh, mục tiêu và yêu cầu cụ thể để AI tạo ra kết quả phù hợp.","D. Xây dựng câu lệnh có cấu trúc, xác định vai trò, bối cảnh, nhiệm vụ, yêu cầu đầu ra và tiêu chí đánh giá; biết điều chỉnh câu lệnh qua nhiều lượt tương tác."]],
+["Câu 19. Thầy/Cô mong muốn hoặc đã ứng dụng AI vào những hoạt động nào trong giáo dục nghề nghiệp?","Ứng dụng AI trong GDNN",["A. Chưa có nhu cầu hoặc chưa xác định được hoạt động phù hợp để ứng dụng AI.","B. Hỗ trợ soạn thảo văn bản, tìm kiếm thông tin và chuẩn bị bài giảng.","C. Hỗ trợ thiết kế học liệu, xây dựng câu hỏi, bài tập và đánh giá người học.","D. Ứng dụng AI trong nhiều khâu như thiết kế bài giảng, mô phỏng tình huống nghề nghiệp, hướng dẫn thực hành, đánh giá và hỗ trợ cá nhân hóa học tập."]],
+["Câu 20. Khi sử dụng nội dung do AI tạo ra, Thầy/Cô thường thực hiện những biện pháp nào để bảo đảm tính chính xác, an toàn và trách nhiệm?","Dùng AI có trách nhiệm",["A. Sử dụng kết quả AI tạo ra mà chưa thực hiện kiểm tra thường xuyên.","B. Đọc lại và chỉnh sửa nội dung trước khi sử dụng.","C. Kiểm chứng thông tin với các nguồn đáng tin cậy, đồng thời chú ý bảo vệ dữ liệu cá nhân.","D. Kiểm chứng độ chính xác, đối chiếu nguồn, kiểm soát dữ liệu đầu vào, tôn trọng bản quyền và bảo đảm tính minh bạch, đạo đức khi sử dụng AI."]]];
+const NEED=["Câu 21. Thầy/Cô mong muốn được tập trung bồi dưỡng những nội dung nào trong chương trình? (Có thể chọn nhiều phương án)",["A. Kỹ năng sử dụng nền tảng số và tổ chức dạy học trong môi trường số.","B. Thiết kế bài giảng điện tử và học liệu số.","C. Kiểm tra, đánh giá năng lực nghề bằng công cụ số.","D. Kỹ năng công nghệ số và an toàn thông tin.","E. Ứng dụng ChatGPT, Gemini, Copilot và các công cụ AI.","F. Kỹ thuật xây dựng câu lệnh (Prompt Engineering).","G. Ứng dụng AI trong thiết kế bài tập, mô phỏng và đánh giá thực hành nghề.","H. Sử dụng AI có trách nhiệm, kiểm chứng thông tin và bảo vệ dữ liệu.","I. Nội dung khác."]];
+const LV=["Chưa hình thành","Cơ bản","Khá","Thành thạo"];
+/* ===== CẤU HÌNH LANDING PAGE =====
+   Khi đặt trang này trên GitHub Pages / Vercel / hosting riêng: dán URL ứng dụng web Apps Script
+   (dạng https://script.google.com/macros/s/.../exec) vào API_URL. Để trống khi chạy bên trong Apps Script. */
+const API_URL="";
+/* Gửi thẳng vào Google Form (không cần cài đặt): phiếu vào Form → Google Sheet phản hồi trên Google Drive */
+const FORM_URL="https://docs.google.com/forms/d/e/1FAIpQLSfRcGkAHh6qahjZjwphmVtE78Xmvbq4gbaPPCY88dGAa5nRPA/formResponse";
+const ENTRY={name:486405968,unit:1864664619,phone:526652250,loc:1457168960,wave:332901198,need:1751580390,q:[360101694,107296191,11505429,1015208208,1292746819,1926383701,234044148,1940391043,2047823279,164161221,1506052065,1644151854,1886888355,130678635,1896076249,2006010851,568319347,210952999,551518380,840372590]};
+const GAS=typeof google!=="undefined"&&google.script&&google.script.run;
+const LIVE=!!(GAS||API_URL);
+const remote=(fn,arg)=>new Promise((ok,no)=>{if(GAS){google.script.run.withSuccessHandler(ok).withFailureHandler(no)[fn](arg);return}
+  fetch(API_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({fn,arg})}).then(r=>r.json()).then(j=>j.ok?ok(j.data):no(new Error(j.error||"Lỗi máy chủ"))).catch(()=>no(new Error("không kết nối được máy chủ")))});
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const nt=s=>String(s??"").replace(/\s+/g," ").trim();
+const fmt=(x,d=2)=>Number.isFinite(x)?x.toFixed(d).replace(".",","):"–";
+const pc=x=>Number.isFinite(x)?Math.round(x*100)+"%":"–";
+const mean=a=>a.length?a.reduce((s,x)=>s+x,0)/a.length:NaN;
+const sd=a=>{if(a.length<2)return NaN;const m=mean(a);return Math.sqrt(a.reduce((s,x)=>s+(x-m)**2,0)/(a.length-1))};
+const locShort=i=>i>=0?(LOCS[i].match(/^\(([^)]+)\)/)||[,""])[1]:"Khác";
+const lvl=s=>s<1.75?0:s<2.5?1:s<3.25?2:3;
+const score=(r,idx)=>{const v=(idx||QS.map((_,i)=>i)).map(i=>r.a[i]).filter(x=>x>0);return mean(v)};
+const pkey=r=>{const d=String(r.phone||"").replace(/\D/g,"");return d.length>=9?d.slice(-9):nt(r.name).toLowerCase()+"|"+r.loc};
+let DATA=[], adminKey="";
+
+/* ---------- Mode banner ---------- */
+$("#mode").innerHTML=LIVE?"<b>Đã kết nối hệ thống khảo sát.</b> Phiếu gửi tại đây được ghi trực tiếp vào Google Form và Google Sheet dữ liệu trên Google Drive của chương trình.":"Phiếu của Thầy/Cô được gửi trực tiếp vào hệ thống Google Form của chương trình. Mỗi học viên làm phiếu 2 lần: <b>đầu vào</b> trước buổi tập huấn và <b>đầu ra</b> khi kết thúc, dùng cùng một số điện thoại.";
+
+/* ---------- Tabs ---------- */
+const show=v=>{$("#v-form").hidden=v!=="form";$("#v-dash").hidden=v!=="dash";$("#t-form").setAttribute("aria-selected",v==="form");$("#t-dash").setAttribute("aria-selected",v==="dash");if(v==="dash")openDash();try{sessionStorage.setItem("ks-tab",v)}catch(e){}};
+$("#t-form").onclick=()=>show("form");$("#t-dash").onclick=()=>show("dash");
+
+/* ---------- Form ---------- */
+$("#loc").insertAdjacentHTML("beforeend",LOCS.map((l,i)=>`<option value="${i}">${esc(l)}</option>`).join(""));
+$("#qlist").innerHTML=MODS.map(m=>`<h3 class="mh"><span>${m[0]}</span>${esc(m[1])}</h3>`+m[3].map(i=>`<fieldset class="q" id="w-q${i}"><legend>${esc(QS[i][0])} <span class="req">*</span></legend>${QS[i][2].map((o,k)=>`<label class="opt"><input type="radio" name="q${i}" value="${k+1}"><span>${esc(o)}</span></label>`).join("")}<p class="err">Vui lòng chọn một phương án.</p></fieldset>`).join("")).join("");
+$("#need-t").textContent=NEED[0];
+$("#need").innerHTML=NEED[1].map((o,k)=>`<label class="opt"><input type="checkbox" name="need" value="${k}"><span>${esc(o)}</span></label>`).join("");
+let page=0;
+const radio=n=>{const e=document.querySelector(`input[name="${n}"]:checked`);return e?e.value:""};
+const read=()=>({name:nt($("#name").value),unit:nt($("#unit").value),phone:nt($("#phone").value),loc:$("#loc").value===""?-1:+$("#loc").value,wave:radio("wave"),a:QS.map((_,i)=>+radio("q"+i)||0),need:$$('input[name="need"]:checked').map(e=>+e.value)});
+const setBad=(id,b)=>$(id).classList.toggle("bad",b);
+const check=p=>{const r=read();let ok=true,first=null;const mark=(id,b)=>{setBad(id,b);if(b){ok=false;first=first||id}};
+  if(p===0){mark("#w-name",!r.name);mark("#w-unit",!r.unit);mark("#w-phone",r.phone.replace(/\D/g,"").length<9);mark("#w-loc",r.loc<0);mark("#w-wave",!r.wave)}
+  if(p===1)QS.forEach((_,i)=>mark("#w-q"+i,!r.a[i]));
+  if(p===2)mark("#w-need",!r.need.length);
+  if(!ok)$(first).scrollIntoView({behavior:"smooth",block:"center"});return ok};
+const progress=()=>{const r=read();const n=[r.name,r.unit,r.phone.replace(/\D/g,"").length>=9,r.loc>=0,r.wave].filter(Boolean).length+r.a.filter(x=>x).length+(r.need.length?1:0);$("#pct").textContent=`Đã trả lời ${n}/26`};
+const go=p=>{page=p;$$(".pg").forEach(e=>e.hidden=+e.dataset.p!==p);$$("#steps div").forEach((d,i)=>{d.className=i===p?"on":i<p?"done":""});$("#prev").hidden=p===0;$("#next").hidden=p===2;$("#sub").hidden=p!==2;$("#ferr").hidden=true;window.scrollTo({top:$("#v-form").offsetTop-10,behavior:"smooth"})};
+$("#next").onclick=()=>{if(check(page))go(page+1)};
+$("#prev").onclick=()=>go(page-1);
+$("#f").addEventListener("change",e=>{const w=e.target.closest(".fld,.q");if(w)w.classList.remove("bad");progress();saveDraft()});
+$("#f").addEventListener("input",()=>{progress();saveDraft()});
+const saveDraft=()=>{try{localStorage.setItem("ks-draft",JSON.stringify(read()))}catch(e){}};
+(()=>{try{const d=JSON.parse(localStorage.getItem("ks-draft")||"null");if(!d)return;$("#name").value=d.name||"";$("#unit").value=d.unit||"";$("#phone").value=d.phone||"";if(d.loc>=0)$("#loc").value=d.loc;
+  const setR=(n,v)=>{const e=document.querySelector(`input[name="${n}"][value="${v}"]`);if(e)e.checked=true};if(d.wave)setR("wave",d.wave);(d.a||[]).forEach((v,i)=>v&&setR("q"+i,v));(d.need||[]).forEach(v=>setR("need",v))}catch(e){}})();
+progress();
+
+const payload=r=>{const p={};p[nt(T.name)]=r.name;p[nt(T.unit)]=r.unit;p[nt(T.phone)]=r.phone;p[nt(T.loc)]=LOCS[r.loc];p[nt(T.wave)]=WAVES[r.wave];QS.forEach((q,i)=>p[nt(q[0])]=q[2][r.a[i]-1]);p[nt(NEED[0])]=r.need.map(k=>NEED[1][k]);return p};
+$("#f").addEventListener("submit",e=>{e.preventDefault();if(!check(0)){go(0);check(0);return}if(!check(1)){go(1);check(1);return}if(!check(2))return;
+  const r=read();r.ts=stamp(new Date());const b=$("#sub");b.disabled=true;b.textContent="Đang gửi…";
+  const ok=()=>{try{localStorage.removeItem("ks-draft")}catch(x){}DATA.push(r);finish(r)};
+  const fail=m=>{b.disabled=false;b.textContent="Gửi phiếu";$("#ferr").hidden=false;$("#ferr").textContent="Chưa gửi được phiếu: "+m+". Thầy/Cô vui lòng thử lại."};
+  if(LIVE)remote("submitSurvey",payload(r)).then(ok,x=>fail(x&&x.message||"lỗi kết nối"));else sendForm(r).then(ok,()=>fail("không kết nối được Google Form, kiểm tra mạng Internet"))});
+function sendForm(r){const b=new URLSearchParams(),e=(id,v)=>b.append("entry."+id,v);
+  e(ENTRY.name,r.name);e(ENTRY.unit,r.unit);e(ENTRY.phone,r.phone);e(ENTRY.loc,LOCS[r.loc]);e(ENTRY.wave,WAVES[r.wave]);
+  QS.forEach((q,i)=>e(ENTRY.q[i],q[2][r.a[i]-1]));r.need.forEach(k=>e(ENTRY.need,NEED[1][k]));
+  b.append("fvv","1");b.append("pageHistory","0,1,2");
+  return fetch(FORM_URL,{method:"POST",mode:"no-cors",body:b})}
+const finish=r=>{$("#f").hidden=true;$("#steps").hidden=true;const s=score(r);
+  $("#done").hidden=false;$("#done").innerHTML=`<div class="res"><h2>Cảm ơn Thầy/Cô ${esc(r.name)}!</h2><p class="sub">Phiếu ${r.wave==="pre"?"đầu vào":"đầu ra"} đã được ghi nhận. Dưới đây là kết quả tự đánh giá của Thầy/Cô.</p>
+  <div class="big">${fmt(s)}</div><p style="margin:6px 0 18px"><b>Chỉ số năng lực số</b> (thang 1–4) · mức <b>${LV[lvl(s)]}</b></p>
+  ${MODS.map(m=>{const v=score(r,m[3]);return`<div class="nd"><div><b>${m[0]}</b> ${esc(m[2])}<div class="bar" style="width:${(v/4*100).toFixed(1)}%"></div></div><div class="v">${fmt(v,1)}</div></div>`}).join("")}
+  <p class="sub" style="margin-top:18px">${r.wave==="pre"?"Sau khi kết thúc tập huấn, Thầy/Cô vui lòng làm lại phiếu và chọn đợt “Đầu ra” với cùng số điện thoại để so sánh mức tiến bộ.":"Chúc Thầy/Cô ứng dụng hiệu quả năng lực số và AI vào công việc."}</p>
+  <button class="pri" type="button" id="again">Điền phiếu mới</button></div>`;
+  $("#again").onclick=()=>{$("#f").reset();$$(".bad").forEach(x=>x.classList.remove("bad"));$("#f").hidden=false;$("#steps").hidden=false;$("#done").hidden=true;$("#sub").disabled=false;$("#sub").textContent="Gửi phiếu";go(0);progress()};
+  window.scrollTo({top:0,behavior:"smooth"})};
+function stamp(d){const p=n=>String(n).padStart(2,"0");return`${p(d.getDate())}/${p(d.getMonth()+1)}/${d.getFullYear()} ${p(d.getHours())}:${p(d.getMinutes())}`}
+
+/* ---------- Data parsing (Google Form / CSV) ---------- */
+const letter=(v,set)=>{const m=String(v||"").trim().match(/^([A-I])\./);return m?set.indexOf(m[1])+1:0};
+function fromObj(o,ts){const keys=Object.keys(o);const get=p=>{const k=keys.find(k=>nt(k).startsWith(p));return k?o[k]:""};
+  const lv=nt(get(T.loc));let loc=LOCS.findIndex(l=>nt(l)===lv);if(loc<0)loc=LOCS.findIndex(l=>lv&&lv.startsWith(nt(l).slice(0,12)));
+  const w=String(get(T.wave));let nd=get("Câu 21.");
+  nd=Array.isArray(nd)?nd.map(s=>letter(s,"ABCDEFGHI")-1).filter(x=>x>=0):[...String(nd||"").matchAll(/(?:^|[,;]\s*)([A-I])\.\s/g)].map(m=>"ABCDEFGHI".indexOf(m[1]));
+  return{ts:ts||String(get("Dấu thời gian")||get("Timestamp")||""),name:nt(get(T.name)),unit:nt(get(T.unit)),phone:nt(get("Số điện thoại")),loc,wave:/post/i.test(w)?"post":/pre/i.test(w)?"pre":"",a:QS.map((_,i)=>letter(get(`Câu ${i+1}.`),"ABCD")),need:nd}}
+function parseCSV(t){const rows=[];let row=[],f="",q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}else if(c==='"')q=true;else if(c===","){row.push(f);f=""}else if(c==="\n"||c==="\r"){if(c==="\r"&&t[i+1]==="\n")i++;row.push(f);rows.push(row);row=[];f=""}else f+=c}if(f||row.length){row.push(f);rows.push(row)}return rows.filter(r=>r.some(x=>x.trim()))}
+$("#csv0").onchange=e=>$("#csv").onchange(e);
+$("#demo").onclick=()=>{DATA=demo();loaded=true;$("#nolive").hidden=true;$("#dash").hidden=false;$("#tmsg").textContent="Đang xem dữ liệu minh họa ngẫu nhiên, không phải dữ liệu thật.";render()};
+$("#csv").onchange=e=>{const file=e.target.files[0];if(!file)return;const rd=new FileReader();rd.onload=()=>{try{const rows=parseCSV(String(rd.result).replace(/^﻿/,""));const h=rows.shift().map(nt);
+  const recs=rows.map(r=>fromObj(Object.fromEntries(h.map((k,i)=>[k,r[i]??""])))).filter(r=>r.wave&&r.a.some(x=>x));if(!recs.length)throw new Error("không tìm thấy cột câu hỏi phù hợp");
+  DATA=recs;$("#tmsg").textContent=`Đã nhập ${recs.length} phiếu từ ${file.name}.`;$("#mode").innerHTML=`<b>Đang xem dữ liệu thật từ tệp ${esc(file.name)}</b> (${recs.length} phiếu).`;$("#dash").hidden=false;$("#gate").hidden=true;$("#nolive").hidden=true;loaded=true;render()}catch(x){$("#tmsg").textContent="Không đọc được tệp CSV: "+x.message}};rd.readAsText(file,"utf-8");e.target.value=""};
+
+/* ---------- Demo data (minh họa) ---------- */
+function demo(){let s=20261205;const R=()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+  const HO=["Nguyễn","Trần","Lê","Phạm","Hoàng","Hồ","Võ","Đặng","Bùi","Phan","Hà","Lương"],DEM=["Văn","Thị","Hữu","Minh","Thanh","Quang","Ngọc","Đức","Thu"],TEN=["An","Bình","Châu","Dũng","Hà","Hải","Hằng","Hiếu","Hoa","Hùng","Lan","Linh","Long","Mai","Nam","Nga","Phúc","Quân","Sơn","Tâm","Thảo","Trang","Tú","Vy","Y Đăm","Hồ Thị Xuân"];
+  const UN=["Trường Cao đẳng nghề","Trung tâm GDNN-GDTX","Trường Trung cấp Dân tộc nội trú"],pk=a=>a[Math.floor(R()*a.length)],cl=x=>Math.max(1,Math.min(4,x));const out=[];
+  LOCS.forEach((_,li)=>{const n=9+Math.floor(R()*9),day=1+li%10;for(let k=0;k<n;k++){const base=1.5+R()*1.0,gain=-.2+R()*1.25,name=`${pk(HO)} ${pk(DEM)} ${pk(TEN)}`,phone="09"+String(Math.floor(R()*1e8)).padStart(8,"0"),unit=`${pk(UN)} ${locShort(li).split(" - ").pop()}`;
+    const mk=(w,mu,hr)=>({ts:`${String(day).padStart(2,"0")}/12/2026 ${hr}:${String(Math.floor(R()*60)).padStart(2,"0")}`,name,unit,phone,loc:li,wave:w,a:QS.map((_,i)=>cl(Math.round(mu+(i>=15?(w==="pre"?-.45:.1):0)+(R()-.5)*1.5))),need:NEED[1].map((_,j)=>j).filter(j=>R()<[.35,.5,.42,.3,.72,.6,.58,.4,.05][j])});
+    out.push(mk("pre",base,"07"));if(R()<.88)out.push(mk("post",base+gain,"16"))}});return out}
+
+/* ---------- Dashboard ---------- */
+$("#floc").insertAdjacentHTML("beforeend",LOCS.map((l,i)=>`<option value="${i}">${esc(locShort(i))}</option>`).join(""));
+$("#fmod").insertAdjacentHTML("beforeend",MODS.map((m,i)=>`<option value="${i}">${m[0]} · ${esc(m[2])}</option>`).join(""));
+$("#floc").onchange=()=>render();$("#fmod").onchange=()=>render();$("#q").oninput=()=>renderList();
+let loaded=false;
+function openDash(){if(loaded)return;if(!LIVE){$("#nolive").hidden=false;return}
+  try{adminKey=sessionStorage.getItem("ks-key")||""}catch(e){}if(adminKey)fetchLive();else{$("#gate").hidden=false;$("#key").focus()}}
+function fetchLive(){$("#tmsg").textContent="Đang tải dữ liệu…";$("#kerr").hidden=true;
+  remote("getData",adminKey).then(j=>{const rows=JSON.parse(j);DATA=rows.map(r=>fromObj(r.a,r.ts)).filter(r=>r.wave);loaded=true;try{sessionStorage.setItem("ks-key",adminKey)}catch(e){}$("#gate").hidden=true;$("#dash").hidden=false;$("#tmsg").textContent=`Cập nhật lúc ${stamp(new Date())}`;render()},x=>{try{sessionStorage.removeItem("ks-key")}catch(e){}$("#gate").hidden=false;$("#dash").hidden=true;$("#kerr").hidden=false;$("#kerr").textContent=x&&x.message||"Không tải được dữ liệu"})}
+$("#kgo").onclick=()=>{adminKey=$("#key").value.trim();if(adminKey)fetchLive()};
+$("#key").onkeydown=e=>{if(e.key==="Enter")$("#kgo").click()};
+$("#reload").onclick=()=>{if(LIVE&&adminKey)fetchLive();else{render();$("#tmsg").textContent=`Đã làm mới lúc ${stamp(new Date())}`}};
+
+function lgam(x){const c=[76.18009172947146,-86.50532032941677,24.01409824083091,-1.231739572450155,.1208650973866179e-2,-.5395239384953e-5];let y=x,t=x+5.5;t-=(x+.5)*Math.log(t);let s=1.000000000190015;for(const k of c)s+=k/++y;return -t+Math.log(2.5066282746310005*s/x)}
+function bcf(a,b,x){const T=1e-30,qab=a+b,qap=a+1,qam=a-1;let c=1,d=1-qab*x/qap;if(Math.abs(d)<T)d=T;d=1/d;let h=d;for(let m=1;m<=300;m++){const m2=2*m;let aa=m*(b-m)*x/((qam+m2)*(a+m2));d=1+aa*d;if(Math.abs(d)<T)d=T;c=1+aa/c;if(Math.abs(c)<T)c=T;d=1/d;h*=d*c;aa=-(a+m)*(qab+m)*x/((a+m2)*(qap+m2));d=1+aa*d;if(Math.abs(d)<T)d=T;c=1+aa/c;if(Math.abs(c)<T)c=T;d=1/d;const del=d*c;h*=del;if(Math.abs(del-1)<3e-9)break}return h}
+function ibeta(a,b,x){if(x<=0)return 0;if(x>=1)return 1;const bt=Math.exp(lgam(a+b)-lgam(a)-lgam(b)+a*Math.log(x)+b*Math.log(1-x));return x<(a+1)/(a+b+2)?bt*bcf(a,b,x)/a:1-bt*bcf(b,a,1-x)/b}
+const pval=(t,df)=>ibeta(df/2,.5,df/(df+t*t));
+
+function pairs(recs){const pre=new Map(),post=new Map();recs.forEach(r=>(r.wave==="pre"?pre:post).set(pkey(r),r));const out=[];pre.forEach((r,k)=>{if(post.has(k))out.push([r,post.get(k)])});return out}
+const dist=(rs,i)=>{const c=[0,0,0,0];let n=0;rs.forEach(r=>{if(r.a[i]){c[r.a[i]-1]++;n++}});return{p:c.map(x=>n?x/n:0),n}};
+
+function render(){const f=$("#floc").value,recs=DATA.filter(r=>f==="all"||r.loc===+f);
+  const pre=recs.filter(r=>r.wave==="pre"),post=recs.filter(r=>r.wave==="post");
+  const sPre=pre.map(r=>score(r)).filter(Number.isFinite),sPost=post.map(r=>score(r)).filter(Number.isFinite),mPre=mean(sPre),mPost=mean(sPost);
+  const pr=pairs(recs),diffs=pr.map(([a,b])=>score(b)-score(a)).filter(Number.isFinite);
+  const where=f==="all"?"toàn chương trình":locShort(+f);
+  if(!recs.length){$("#dh").textContent="Chưa có phiếu nào";$("#dsub").textContent=`Phạm vi: ${where}.`;["#kp","#mods","#lv","#pt","#qd","#needs"].forEach(s=>$(s).innerHTML=`<div class="empty">Chưa có dữ liệu cho lựa chọn này.</div>`);renderLoc();renderList();return}
+  $("#dh").textContent=pre.length&&post.length?`Chỉ số năng lực số ${mPost>=mPre?"tăng":"giảm"} từ ${fmt(mPre)} lên ${fmt(mPost)} sau tập huấn`:pre.length?`Đã nhận ${pre.length} phiếu đầu vào, đang chờ phiếu đầu ra`:`Đã nhận ${post.length} phiếu đầu ra`;
+  const mods=MODS.map(m=>[mean(pre.map(r=>score(r,m[3])).filter(Number.isFinite)),mean(post.map(r=>score(r,m[3])).filter(Number.isFinite))]);
+  const best=mods.map((v,i)=>[v[1]-v[0],i]).filter(x=>Number.isFinite(x[0])).sort((a,b)=>b[0]-a[0])[0];
+  $("#dsub").textContent=`Phạm vi: ${where}. Thang 1–4.`+(best?` Mô-đun tiến bộ nhiều nhất: ${MODS[best[1]][0]} ${MODS[best[1]][2]} (+${fmt(best[0])}).`:"");
+  const imp=diffs.filter(d=>d>0).length;
+  $("#kp").innerHTML=[["Phiếu đầu vào",pre.length,""],["Phiếu đầu ra",post.length,pre.length?`${pc(post.length/pre.length)} so với đầu vào`:""],["Học viên ghép cặp",pr.length,""],["Chỉ số đầu vào",fmt(mPre),LV[lvl(mPre)]||""],["Chỉ số đầu ra",fmt(mPost),Number.isFinite(mPost-mPre)?`${mPost-mPre>=0?"+":""}${fmt(mPost-mPre)} điểm`:""],["Học viên tiến bộ",diffs.length?pc(imp/diffs.length):"–",diffs.length?`${imp}/${diffs.length} cặp`:""]].map(k=>`<div><small>${k[0]}</small><b>${esc(k[1])}</b><em>${esc(k[2])}</em></div>`).join("");
+  const X=v=>Number.isFinite(v)?((v-1)/3*100).toFixed(2):null;
+  $("#mods").innerHTML=MODS.map((m,i)=>{const[a,b]=mods[i],xa=X(a),xb=X(b);return`<div class="db"><div class="dbl"><b>${m[0]}</b><span>${esc(m[2])}</span></div><div class="dbt">${xa&&xb?`<i class="seg" style="left:${Math.min(xa,xb)}%;width:${Math.abs(xb-xa)}%"></i>`:""}${xa?`<i class="dot pre" style="left:${xa}%" title="Đầu vào ${fmt(a)}"></i>`:""}${xb?`<i class="dot post" style="left:${xb}%" title="Đầu ra ${fmt(b)}"></i>`:""}</div><div class="dbv">${fmt(a)} → <b>${fmt(b)}</b></div></div>`}).join("");
+  const lvd=s=>{const c=[0,0,0,0];s.forEach(x=>c[lvl(x)]++);return c.map(x=>s.length?x/s.length:0)};
+  const stk=(lab,d,n)=>`<div class="stl"><span>${lab}</span><span>${n} phiếu</span></div><div class="stk">${d.map((p,i)=>p>0?`<span class="c${i+1}" style="width:${(p*100).toFixed(2)}%" title="${LV[i]}: ${pc(p)}">${p>=.08?pc(p):""}</span>`:"").join("")}</div>`;
+  $("#lv").innerHTML=stk("Đầu vào",lvd(sPre),sPre.length)+stk("Đầu ra",lvd(sPost),sPost.length)+`<div class="lg">${LV.map((l,i)=>`<span><i class="c${i+1}"></i>${l}</span>`).join("")}</div>`;
+  if(diffs.length>=2){const md=mean(diffs),s=sd(diffs),n=diffs.length,t=s>0?md/(s/Math.sqrt(n)):(md?Infinity:0),p=Number.isFinite(t)?pval(t,n-1):(md?0:1),dz=s>0?md/s:NaN;
+    $("#pt").innerHTML=`<p>Số cặp: <span class="v">${n}</span> · Chênh lệch TB: <span class="v">${md>=0?"+":""}${fmt(md)}</span> (SD ${fmt(s)})</p><p>t(${n-1}) = <span class="v">${fmt(t)}</span> · p <span class="v">${p<.001?"< 0,001":"= "+fmt(p,3)}</span> · Cohen’s d<sub>z</sub> = <span class="v">${fmt(dz)}</span></p><div class="verdict">${p<.05?`Khác biệt trước–sau <b>có ý nghĩa thống kê</b> (α = 0,05); mức ảnh hưởng ${Math.abs(dz)>=.8?"lớn":Math.abs(dz)>=.5?"trung bình":"nhỏ"}.`:"Chưa có khác biệt có ý nghĩa thống kê (α = 0,05)."}</div>`}
+  else $("#pt").innerHTML=`<p class="sub">Cần ít nhất 2 học viên có cả phiếu đầu vào và đầu ra (cùng số điện thoại) để kiểm định.</p>`;
+  const fm=$("#fmod").value,qi=fm==="all"?QS.map((_,i)=>i):MODS[+fm][3];
+  const mini=d=>`<div class="mini">${d.p.map((p,i)=>p>0?`<span class="c${i+1}" style="width:${(p*100).toFixed(2)}%"></span>`:"").join("")}</div>`;
+  $("#qd").innerHTML=qi.map(i=>{const a=dist(pre,i),b=dist(post,i),ma=mean(pre.map(r=>r.a[i]).filter(x=>x)),mb=mean(post.map(r=>r.a[i]).filter(x=>x));return`<div class="qr"><div class="ql" title="${esc(QS[i][0])}"><b>Câu ${i+1}</b>${esc(QS[i][1])}</div><div class="qb">${mini(a)}${mini(b)}</div><div class="qv">${fmt(ma)} → <b>${fmt(mb)}</b></div></div>`}).join("");
+  const nb=pre.length?pre:post,cnt=NEED[1].map((o,j)=>[o,nb.filter(r=>r.need.includes(j)).length/(nb.length||1)]).sort((a,b)=>b[1]-a[1]),mx=cnt[0][1]||1;
+  $("#needs").innerHTML=cnt.map(([o,p])=>`<div class="nd"><div>${esc(o)}<div class="bar" style="width:${(p/mx*100).toFixed(1)}%"></div></div><div class="v">${pc(p)}</div></div>`).join("");
+  renderLoc();renderList()}
+function renderLoc(){const rows=LOCS.map((_,i)=>{const r=DATA.filter(x=>x.loc===i),a=r.filter(x=>x.wave==="pre").map(x=>score(x)),b=r.filter(x=>x.wave==="post").map(x=>score(x));return[i,a.length,b.length,mean(a),mean(b)]}).filter(r=>r[1]+r[2]);
+  $("#tloc").innerHTML=`<thead><tr><th>Địa điểm</th><th class="n">Đầu vào</th><th class="n">Đầu ra</th><th class="n">TB vào</th><th class="n">TB ra</th><th class="n">Chênh lệch</th></tr></thead><tbody>${rows.map(r=>{const d=r[4]-r[3];return`<tr><td>${esc(locShort(r[0]))}</td><td class="n">${r[1]}</td><td class="n">${r[2]}</td><td class="n">${fmt(r[3])}</td><td class="n">${fmt(r[4])}</td><td class="n ${d>=0?"up":"dn"}">${Number.isFinite(d)?(d>=0?"+":"")+fmt(d):"–"}</td></tr>`}).join("")||`<tr><td colspan="6">Chưa có dữ liệu</td></tr>`}</tbody>`}
+function renderList(){const f=$("#floc").value,q=nt($("#q").value).toLowerCase();const rs=DATA.filter(r=>(f==="all"||r.loc===+f)&&(!q||(r.name+" "+r.unit).toLowerCase().includes(q))).slice().reverse();
+  $("#tres").innerHTML=`<thead><tr><th>Thời gian</th><th>Họ và tên</th><th>Đơn vị</th><th>Địa điểm</th><th>Đợt</th><th class="n">Chỉ số</th><th>Mức</th></tr></thead><tbody>${rs.slice(0,200).map(r=>{const s=score(r);return`<tr><td>${esc(r.ts)}</td><td>${esc(r.name)}</td><td>${esc(r.unit)}</td><td>${esc(locShort(r.loc))}</td><td>${r.wave==="pre"?"Đầu vào":"Đầu ra"}</td><td class="n">${fmt(s)}</td><td>${Number.isFinite(s)?LV[lvl(s)]:"–"}</td></tr>`}).join("")||`<tr><td colspan="7">Không có phiếu phù hợp</td></tr>`}</tbody>`+(rs.length>200?`<caption style="caption-side:bottom;padding-top:8px;color:var(--mute);font-size:13px">Hiển thị 200/${rs.length} phiếu mới nhất</caption>`:"")}
+$("#copy").onclick=async()=>{const q=v=>`"${String(v??"").replace(/"/g,'""')}"`;const head=["Thời gian","Họ và tên","Đơn vị","Điện thoại","Địa điểm","Đợt",...MODS.map(m=>m[0]),"Chỉ số","Mức"];
+  const lines=[head.map(q).join(",")].concat(DATA.map(r=>{const s=score(r);return[r.ts,r.name,r.unit,r.phone,locShort(r.loc),r.wave==="pre"?"Đầu vào":"Đầu ra",...MODS.map(m=>fmt(score(r,m[3]))),fmt(s),Number.isFinite(s)?LV[lvl(s)]:""].map(q).join(",")}));
+  try{await navigator.clipboard.writeText(lines.join("\n"));$("#tmsg").textContent=`Đã sao chép ${DATA.length} dòng, dán vào Excel/Google Sheet.`}catch(e){$("#tmsg").textContent="Trình duyệt chặn sao chép."}};
+
+let start="form";try{start=sessionStorage.getItem("ks-tab")||"form"}catch(e){}
+show(start==="dash"?"dash":"form");
+}
+</script>
+</body>
+</html>
