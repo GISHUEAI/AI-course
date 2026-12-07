@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Khảo sát năng lực số & AI | PGS.TS. Nguyễn Quang Tuấn</title>
+<title>Năng lực số & AI trong GDNN | PGS.TS. Nguyễn Quang Tuấn</title>
 <meta name="description" content="Khảo sát đầu vào – đầu ra năng lực số và ứng dụng AI cho nhà giáo giáo dục nghề nghiệp. Đại học Huế.">
 <link rel="icon" href="../assets/avatar.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -39,7 +39,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,label.opt:focus-wi
 .org{font-size:14px;opacity:.9;font-weight:500}
 .top h1{font-size:clamp(26px,4.2vw,42px);font-weight:800;max-width:24ch}
 .prog{font-size:15px;opacity:.92;max-width:80ch}
-.tabs{display:flex;gap:4px;margin-top:16px}
+.tabs{display:flex;gap:4px;margin-top:16px;overflow-x:auto;scrollbar-width:none}.tabs button{white-space:nowrap;flex:none}
 @media(max-width:480px){.tabs button{padding:0 12px;font-size:15px}}
 .tabs button{background:transparent;border:0;color:#fff;border-radius:10px 10px 0 0;opacity:.85;padding:0 20px}
 .tabs button[aria-selected=true]{background:var(--bg);color:var(--ink);opacity:1;box-shadow:inset 0 3px 0 #d7101f}
@@ -58,11 +58,13 @@ button:focus-visible,input:focus-visible,select:focus-visible,label.opt:focus-wi
 <div class="stripe"></div>
 <header class="top">
   <div class="wrap">
-    <h1>Khảo sát năng lực số và ứng dụng AI trong giáo dục nghề nghiệp</h1>
+    <h1>Năng lực số và ứng dụng AI trong giáo dục nghề nghiệp</h1>
     <div class="prog">Chương trình bồi dưỡng năng lực chuyển đổi số và ứng dụng trí tuệ nhân tạo cho đội ngũ nhà giáo giáo dục nghề nghiệp vùng đồng bào dân tộc thiểu số và miền núi khu vực miền Trung</div>
     <nav class="tabs" role="tablist">
       <button role="tab" id="t-form" aria-selected="true">Phiếu khảo sát</button>
       <button role="tab" id="t-dash" aria-selected="false">Dashboard thống kê</button>
+      <button role="tab" id="t-lich" aria-selected="false">Lịch tập huấn</button>
+      <button role="tab" id="t-gv" aria-selected="false">Dành cho Giảng viên</button>
     </nav>
   </div>
 </header>
@@ -258,6 +260,55 @@ details{margin-top:20px;color:var(--mute);font-size:14px}
     </div>
   </div>
 </section>
+<section id="v-lich" class="band" hidden>
+<style>
+.ttl{font-size:clamp(22px,3vw,30px);font-weight:800;margin-bottom:6px}
+.sub{color:var(--mute);margin:0 0 18px}
+.sch{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:15px}
+.sch th{background:#10142a;color:#fff;text-align:left;padding:12px;font-weight:700}
+.sch td{padding:12px;border-top:1px solid var(--line);vertical-align:top}
+.sch td:first-child{font-weight:800;color:var(--red);width:52px;text-align:center}
+.sch .reg{display:inline-block;font-size:12.5px;font-weight:800;color:var(--redk);background:var(--soft);border-radius:999px;padding:2px 10px;margin-bottom:4px}
+.sch .tbd{color:var(--mute);font-style:italic;min-width:92px}
+.gvg{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.gvc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:10px;border-top:5px solid var(--red)}
+.gvc:nth-child(2){border-top-color:#ffc53d}.gvc:nth-child(3){border-top-color:#386eff}.gvc:nth-child(4){border-top-color:#10a37f}
+.gvc h3{font-size:19px;font-weight:800}
+.gvc ol,.gvc ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+.gvc .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:6px}
+.gvc code{font-size:13.5px;background:var(--soft);padding:2px 6px;border-radius:6px;word-break:break-all}
+</style>
+<div class="wrap">
+  <h2 class="ttl">Lịch tập huấn</h2>
+  <p class="sub">Tháng 12/2026 · Mỗi lớp tối đa 30 học viên. Thời gian cụ thể của từng lớp sẽ được cập nhật tại đây.</p>
+  <div class="scroll"><table class="sch"><thead><tr><th>STT</th><th>Khu vực / Địa điểm tập huấn</th><th>Thời gian</th></tr></thead><tbody id="schb"></tbody></table></div>
+</div>
+</section>
+<section id="v-gv" class="band" hidden>
+<div class="wrap">
+  <h2 class="ttl">Dành cho Giảng viên</h2>
+  <p class="sub">Hướng dẫn tổ chức khảo sát tại lớp và theo dõi kết quả trước – sau tập huấn.</p>
+  <div class="gvg">
+    <div class="gvc"><h3>1. Tổ chức khảo sát tại lớp</h3>
+      <ol><li><b>Đầu buổi:</b> học viên làm <b>phiếu đầu vào</b> trước khi vào nội dung.</li>
+      <li><b>Cuối buổi:</b> học viên làm <b>phiếu đầu ra</b>.</li>
+      <li>Nhắc học viên dùng <b>cùng một số điện thoại/Zalo</b> cho cả hai lần để hệ thống ghép phiếu.</li>
+      <li>Kiểm tra học viên chọn <b>đúng địa điểm tập huấn</b> của lớp.</li></ol></div>
+    <div class="gvc"><h3>2. Gửi phiếu cho học viên</h3>
+      <p style="margin:0">Chia sẻ đường link dưới đây qua nhóm Zalo của lớp hoặc chiếu lên màn hình:</p>
+      <code id="gvlink"></code>
+      <div class="row"><button class="pri" id="gvcopy">Sao chép link phiếu</button><button id="gvopen">Mở phiếu khảo sát</button></div>
+      <p id="gvmsg" style="margin:0;font-size:14px;color:var(--ok)"></p></div>
+    <div class="gvc"><h3>3. Theo dõi kết quả</h3>
+      <ul><li>Xem số phiếu, chỉ số năng lực số và mức tiến bộ theo từng lớp, từng mô-đun.</li>
+      <li>Lọc theo địa điểm để lấy số liệu đưa vào báo cáo kết quả lớp.</li></ul>
+      <div class="row"><button id="gvdash">Mở Dashboard thống kê</button></div></div>
+    <div class="gvc"><h3>4. Tài liệu giảng dạy</h3>
+      <ul><li>Bài giảng, slide và bài tập thực hành theo 6 mô-đun.</li><li>Mẫu báo cáo kết quả lớp tập huấn.</li></ul>
+      <p style="margin:0;color:var(--mute);font-style:italic">Đang cập nhật.</p></div>
+  </div>
+</div>
+</section>
 </main>
 
 <script>
@@ -317,8 +368,13 @@ let DATA=[], adminKey="";
 $("#mode").innerHTML=LIVE?"<b>Đã kết nối hệ thống khảo sát.</b> Phiếu gửi tại đây được ghi trực tiếp vào Google Form và Google Sheet dữ liệu trên Google Drive của chương trình.":"Phiếu của Thầy/Cô được gửi trực tiếp vào hệ thống Google Form của chương trình. Mỗi học viên làm phiếu 2 lần: <b>đầu vào</b> trước buổi tập huấn và <b>đầu ra</b> khi kết thúc, dùng cùng một số điện thoại.";
 
 /* ---------- Tabs ---------- */
-const show=v=>{$("#v-form").hidden=v!=="form";$("#v-dash").hidden=v!=="dash";$("#t-form").setAttribute("aria-selected",v==="form");$("#t-dash").setAttribute("aria-selected",v==="dash");if(v==="dash")openDash();try{sessionStorage.setItem("ks-tab",v)}catch(e){}};
-$("#t-form").onclick=()=>show("form");$("#t-dash").onclick=()=>show("dash");
+const TABS=["form","dash","lich","gv"];
+const show=v=>{TABS.forEach(t=>{$("#v-"+t).hidden=v!==t;$("#t-"+t).setAttribute("aria-selected",v===t)});$("#mode").hidden=v!=="form";if(v==="dash")openDash();try{sessionStorage.setItem("ks-tab",v)}catch(e){}};
+TABS.forEach(t=>$("#t-"+t).onclick=()=>show(t));
+$("#schb").innerHTML=LOCS.map((l,i)=>{const m=l.match(/^\(([^)]+)\)\s*(.*)$/)||[,"",l];return`<tr><td>${i+1}</td><td><span class="reg">${esc(m[1])}</span><br>${esc(m[2])}</td><td class="tbd">Đang cập nhật</td></tr>`}).join("");
+{const u=location.origin+location.pathname;$("#gvlink").textContent=u;
+$("#gvcopy").onclick=async()=>{try{await navigator.clipboard.writeText(u);$("#gvmsg").textContent="Đã sao chép link phiếu."}catch(e){$("#gvmsg").textContent="Trình duyệt chặn sao chép, hãy chọn và sao chép link ở trên."}};
+$("#gvopen").onclick=()=>{show("form");scrollTo(0,0)};$("#gvdash").onclick=()=>{show("dash");scrollTo(0,0)};}
 
 /* ---------- Form ---------- */
 $("#loc").insertAdjacentHTML("beforeend",LOCS.map((l,i)=>`<option value="${i}">${esc(l)}</option>`).join(""));
@@ -462,7 +518,7 @@ $("#copy").onclick=async()=>{const q=v=>`"${String(v??"").replace(/"/g,'""')}"`;
   try{await navigator.clipboard.writeText(lines.join("\n"));$("#tmsg").textContent=`Đã sao chép ${DATA.length} dòng, dán vào Excel/Google Sheet.`}catch(e){$("#tmsg").textContent="Trình duyệt chặn sao chép."}};
 
 let start="form";try{start=sessionStorage.getItem("ks-tab")||"form"}catch(e){}
-show(start==="dash"?"dash":"form");
+show(TABS.includes(start)?start:"form");
 }
 </script>
 </body>
