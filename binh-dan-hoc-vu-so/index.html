@@ -30,7 +30,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #ffc5
 @media (prefers-reduced-motion:reduce){.float,.float2{animation:none}.lift{transition:none}}
 </style>
 
-<style>html{scroll-behavior:smooth;scroll-padding-top:16px}.dd{position:relative}
+<style>html{scroll-behavior:smooth;scroll-padding-top:16px}h1,h2,h3,h4{text-wrap:balance}.dd{position:relative}
 .dd>summary{list-style:none;cursor:pointer;color:#10142a;padding:10px 12px;border-radius:10px;display:flex;align-items:center;gap:6px}
 .dd>summary::-webkit-details-marker{display:none}
 .dd>summary:hover,.dd[open]>summary{background:#f1f3f9}
@@ -446,7 +446,7 @@ Tải bản Word</a>
 <div style="width: min(240px, 100%); aspect-ratio: 3 / 4; border-radius: 14px; background: #ffffff; color: #10142a; box-shadow: 0 24px 50px rgba(0,0,0,.4); transform: rotate(3deg); padding: 22px; display: flex; flex-direction: column; justify-content: space-between">
 <img src="assets/logo.jpg" alt="" style="width: 100%; height: auto">
 <div style="display: flex; flex-direction: column; gap: 6px">
-<strong style="font-size: 20px; line-height: 1.2; color: #1d3fa8">TÀI LIỆU TẬP HUẤN AI</strong>
+<strong style="font-size: 20px; line-height: 1.2; color: #1d3fa8">TÀI LIỆU<br>TẬP HUẤN AI</strong>
 <span style="font-size: 13px; color: #4a5168">Bình dân học vụ số</span>
 </div>
 <span style="height: 8px; border-radius: 99px; background: linear-gradient(90deg, #d7101f, #ffc53d, #386eff)"></span>
@@ -1096,5 +1096,32 @@ cs.forEach(function(c,i){c.checked=!!st[i];c.addEventListener('change',upd)});up
 function u(){var y=window.scrollY||document.documentElement.scrollTop,h=document.documentElement.scrollHeight-window.innerHeight;b.classList.toggle('show',y>400);p.style.strokeDashoffset=C-(h>0?Math.min(y/h,1):0)*C}
 window.addEventListener('scroll',u,{passive:true});window.addEventListener('resize',u);u();
 b.addEventListener('click',function(){var r=window.matchMedia('(prefers-reduced-motion: reduce)').matches;window.scrollTo({top:0,behavior:r?'auto':'smooth'});if(history.replaceState&&location.hash)history.replaceState(null,'',location.pathname+location.search)});})();</script>
+<!-- TIÊU ĐỀ: TRÁNH RỚT 1 CHỮ XUỐNG DÒNG -->
+<script>(function(){
+var SEL='h1,h2,h3,h4,h5,strong,span,a,p,label';
+function cand(el){var cs=getComputedStyle(el);if(cs.display==='inline'||cs.display==='none'||!el.offsetParent)return false;
+ if(el.closest('#totop'))return false;
+ var head=/^H[1-5]$/.test(el.tagName)||(parseInt(cs.fontWeight)>=700&&parseFloat(cs.fontSize)>=15);
+ if(!head)return false;
+ for(var i=0;i<el.children.length;i++){var t=el.children[i].tagName;if(['BR','STRONG','EM','SPAN','B'].indexOf(t)<0)return false}
+ var tx=el.textContent.trim();return tx.length>0&&tx.length<=140&&/\s/.test(tx)}
+function words(el){var r=document.createRange(),tw=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),out=[],n;
+ while(n=tw.nextNode()){var re=/\S+/g,m;while(m=re.exec(n.data)){r.setStart(n,m.index);r.setEnd(n,m.index+m[0].length);var b=r.getClientRects()[0];if(b)out.push(Math.round(b.top))}}
+ var lines=[];out.forEach(function(t){var L=lines[lines.length-1];if(L&&Math.abs(L.t-t)<4)L.c++;else lines.push({t:t,c:1})});return lines}
+function reset(el){if(el.dataset.fit){el.style.fontSize='';el.style.whiteSpace='';delete el.dataset.fit}
+ if(el._nb){el._nb.n.data=el._nb.o;el._nb=null}}
+function natural(el){var ws=el.style.whiteSpace;el.style.whiteSpace='nowrap';var r=document.createRange();r.selectNodeContents(el);var w=r.getBoundingClientRect().width;el.style.whiteSpace=ws;return w}
+function glue(el){var tw=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),ns=[],n;while(n=tw.nextNode())ns.push(n);
+ for(var i=ns.length-1;i>=0;i--){var d=ns[i].data.replace(/\s+$/,''),k=d.lastIndexOf(' ');if(k>0){el._nb={n:ns[i],o:ns[i].data};ns[i].data=d.slice(0,k)+' '+d.slice(k+1)+ns[i].data.slice(d.length);return}if(/\S/.test(d))break}}
+function fit(){var els=document.querySelectorAll(SEL);
+ els.forEach(reset);
+ els.forEach(function(el){if(!cand(el))return;var L=words(el);if(L.length<2||L[L.length-1].c!==1)return;
+  var cs=getComputedStyle(el),fs=parseFloat(cs.fontSize),avail=el.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight),nat=natural(el),sc=avail/nat;
+  if(L.length===2&&sc>=0.8&&fs*sc>=12){el.style.fontSize=(Math.floor(fs*sc*0.985*10)/10)+'px';el.style.whiteSpace='nowrap';el.dataset.fit='1'}
+  else glue(el)})}
+var t;function later(){clearTimeout(t);t=setTimeout(fit,120)}
+window.addEventListener('resize',later);window.addEventListener('load',fit);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);fit();
+})();</script>
 </body>
 </html>
