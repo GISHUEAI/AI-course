@@ -88,6 +88,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,label.opt:focus-wi
 .opt input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--red);flex:none}
 .opt:has(input:checked){border-color:var(--red);background:var(--soft)}
 .opt.dis{opacity:.42;cursor:not-allowed;filter:grayscale(1)}
+.alt{display:flex;gap:10px;align-items:center;min-height:44px;margin-top:8px;font-size:15px;font-weight:600;cursor:pointer}.alt input{width:20px;height:20px;accent-color:var(--red)}
 .hint{font-size:14px;color:var(--mute);margin:8px 0 0}.hint.okk{color:var(--ok);font-weight:600}
 .err{display:none;color:var(--red);font-size:14px;margin:8px 0 0;clear:both}
 .bad .err{display:block}.bad{border-color:var(--red)!important}
@@ -114,7 +115,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,label.opt:focus-wi
           <div class="duo">
             <label class="opt"><input type="radio" name="wave" value="pre"><span><b>Đầu vào</b> (Pre-test)<br><small>Trước khi bắt đầu tập huấn</small></span></label>
             <label class="opt dis" id="o-post"><input type="radio" name="wave" value="post" disabled><span><b>Đầu ra</b> (Post-test)<br><small>Sau khi kết thúc tập huấn</small></span></label>
-          </div><p class="hint" id="post-hint">Phiếu đầu ra chỉ mở sau khi Thầy/Cô đã hoàn thành phiếu đầu vào. Nhập số điện thoại đã dùng ở phiếu đầu vào để mở.</p><p class="err" id="wave-err">Vui lòng chọn đợt khảo sát.</p></div>
+          </div><label class="alt" id="alt-w" hidden><input type="checkbox" id="alt"> Tôi đã làm phiếu đầu vào trên thiết bị khác</label><p class="hint" id="post-hint">Phiếu đầu ra chỉ mở sau khi Thầy/Cô đã hoàn thành phiếu đầu vào. Nhập số điện thoại đã dùng ở phiếu đầu vào để mở.</p><p class="err" id="wave-err">Vui lòng chọn đợt khảo sát.</p></div>
       </div>
       <div class="pg" data-p="1" hidden><div id="qlist"></div></div>
       <div class="pg" data-p="2" hidden>
@@ -347,15 +348,17 @@ let postOK=false,gateSeq=0,gateT=0;
 const phoneKey=v=>{const d=String(v||"").replace(/\D/g,"");return d.length>=9?d.slice(-9):""};
 const localPre=()=>{try{return JSON.parse(localStorage.getItem("ks-pre-done")||"[]")}catch(e){return[]}};
 const markPre=k=>{try{const a=localPre();if(!a.includes(k)){a.push(k);localStorage.setItem("ks-pre-done",JSON.stringify(a))}}catch(e){}};
-const setPost=(ok,msg,cls)=>{postOK=ok;const o=$("#o-post"),i=o.querySelector("input");i.disabled=!ok;o.classList.toggle("dis",!ok);
+const setPost=(ok,msg,cls)=>{postOK=ok;$("#alt-w").hidden=!phoneKey($("#phone").value)||(ok&&!$("#alt").checked);const o=$("#o-post"),i=o.querySelector("input");i.disabled=!ok;o.classList.toggle("dis",!ok);
   if(!ok&&i.checked){i.checked=false}const h=$("#post-hint");h.textContent=msg;h.className="hint"+(cls?" "+cls:"")};
 function checkGate(){const k=phoneKey($("#phone").value),seq=++gateSeq;
   if(!k){setPost(false,"Phiếu đầu ra chỉ mở sau khi Thầy/Cô đã hoàn thành phiếu đầu vào. Nhập số điện thoại đã dùng ở phiếu đầu vào để mở.");return}
+  if($("#alt").checked){setPost(true,"Thầy/Cô xác nhận đã làm phiếu đầu vào trên thiết bị khác. Có thể làm phiếu đầu ra.","okk");return}
   if(localPre().includes(k)){setPost(true,"Đã có phiếu đầu vào với số điện thoại này. Thầy/Cô có thể làm phiếu đầu ra.","okk");return}
-  if(!LIVE){setPost(false,"Chưa tìm thấy phiếu đầu vào của số điện thoại này. Thầy/Cô vui lòng làm phiếu đầu vào trước (trên chính thiết bị này).");return}
+  if(!LIVE){setPost(false,"Chưa tìm thấy phiếu đầu vào của số điện thoại này trên thiết bị. Nếu đã làm phiếu đầu vào trên máy khác, Thầy/Cô tích vào ô phía trên.");return}
   setPost(false,"Đang kiểm tra phiếu đầu vào…");
   remote("checkPre",k).then(f=>{if(seq!==gateSeq)return;if(f){markPre(k);setPost(true,"Đã có phiếu đầu vào với số điện thoại này. Thầy/Cô có thể làm phiếu đầu ra.","okk")}else setPost(false,"Chưa tìm thấy phiếu đầu vào của số điện thoại này. Thầy/Cô vui lòng làm phiếu đầu vào trước.")},
     ()=>{if(seq===gateSeq)setPost(false,"Không kiểm tra được phiếu đầu vào, vui lòng thử lại sau ít phút.")})}
+$("#alt").addEventListener("change",checkGate);
 $("#phone").addEventListener("input",()=>{clearTimeout(gateT);gateT=setTimeout(checkGate,450)});
 checkGate();
 progress();
