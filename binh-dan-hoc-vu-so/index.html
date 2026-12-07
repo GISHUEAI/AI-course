@@ -1075,5 +1075,26 @@ function upd(){var n=0;cs.forEach(function(c,i){if(c.checked)n++;st[i]=c.checked
 cs.forEach(function(c,i){c.checked=!!st[i];c.addEventListener('change',upd)});upd();})();
 </script>
 <script>document.querySelectorAll(".dd .menu a").forEach(function(a){a.addEventListener("click",function(){a.closest("details").open=false})});document.addEventListener("click",function(e){document.querySelectorAll(".dd[open]").forEach(function(d){if(!d.contains(e.target))d.open=false})});</script>
+<!-- NÚT VỀ ĐẦU TRANG -->
+<style>
+#totop{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:999;width:54px;height:54px;border:0;border-radius:50%;padding:0;cursor:pointer;background:#d7101f;color:#fff;box-shadow:0 10px 26px rgba(215,16,31,.38);display:grid;place-items:center;opacity:0;visibility:hidden;transform:translateY(16px) scale(.9);transition:opacity .25s,transform .25s,visibility .25s,background .2s}
+#totop.show{opacity:1;visibility:visible;transform:none}
+#totop:hover{background:#a30c18;transform:translateY(-3px)}
+#totop:focus-visible{outline:3px solid #ffc53d;outline-offset:3px}
+#totop svg.ring{position:absolute;inset:0;transform:rotate(-90deg)}
+#totop .tip{position:absolute;right:64px;white-space:nowrap;background:#10142a;color:#fff;font-size:13px;font-weight:700;padding:6px 10px;border-radius:8px;opacity:0;pointer-events:none;transition:opacity .2s}
+#totop:hover .tip{opacity:1}
+@media (max-width:600px){#totop{width:48px;height:48px}#totop .tip{display:none}}
+@media (prefers-reduced-motion:reduce){#totop{transition:none}}
+</style>
+<button id="totop" type="button" aria-label="Về đầu trang" title="Về đầu trang">
+<svg class="ring" viewBox="0 0 54 54" width="100%" height="100%" aria-hidden="true"><circle cx="27" cy="27" r="24" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="3"/><circle id="totop-p" cx="27" cy="27" r="24" fill="none" stroke="#ffc53d" stroke-width="3" stroke-linecap="round" stroke-dasharray="150.8" stroke-dashoffset="150.8"/></svg>
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position:relative"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+<span class="tip">Về đầu trang</span>
+</button>
+<script>(function(){var b=document.getElementById('totop'),p=document.getElementById('totop-p'),C=150.8;
+function u(){var y=window.scrollY||document.documentElement.scrollTop,h=document.documentElement.scrollHeight-window.innerHeight;b.classList.toggle('show',y>400);p.style.strokeDashoffset=C-(h>0?Math.min(y/h,1):0)*C}
+window.addEventListener('scroll',u,{passive:true});window.addEventListener('resize',u);u();
+b.addEventListener('click',function(){var r=window.matchMedia('(prefers-reduced-motion: reduce)').matches;window.scrollTo({top:0,behavior:r?'auto':'smooth'});if(history.replaceState&&location.hash)history.replaceState(null,'',location.pathname+location.search)});})();</script>
 </body>
 </html>
