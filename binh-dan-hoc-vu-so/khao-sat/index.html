@@ -87,6 +87,8 @@ button:focus-visible,input:focus-visible,select:focus-visible,label.opt:focus-wi
 .opt{display:flex;gap:12px;align-items:flex-start;padding:11px 12px;border:1px solid var(--line);border-radius:10px;margin-top:8px;cursor:pointer;clear:both;background:var(--bg)}
 .opt input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--red);flex:none}
 .opt:has(input:checked){border-color:var(--red);background:var(--soft)}
+.opt.dis{opacity:.42;cursor:not-allowed;filter:grayscale(1)}
+.hint{font-size:14px;color:var(--mute);margin:8px 0 0}.hint.okk{color:var(--ok);font-weight:600}
 .err{display:none;color:var(--red);font-size:14px;margin:8px 0 0;clear:both}
 .bad .err{display:block}.bad{border-color:var(--red)!important}
 .navb{position:sticky;bottom:0;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);display:flex;gap:10px;align-items:center;padding:12px 0;border-top:1px solid var(--line);margin-top:20px}
@@ -111,8 +113,8 @@ button:focus-visible,input:focus-visible,select:focus-visible,label.opt:focus-wi
         <div class="fld" id="w-wave"><span class="lb">Đợt khảo sát <span class="req">*</span></span>
           <div class="duo">
             <label class="opt"><input type="radio" name="wave" value="pre"><span><b>Đầu vào</b> (Pre-test)<br><small>Trước khi bắt đầu tập huấn</small></span></label>
-            <label class="opt"><input type="radio" name="wave" value="post"><span><b>Đầu ra</b> (Post-test)<br><small>Sau khi kết thúc tập huấn</small></span></label>
-          </div><p class="err">Vui lòng chọn đợt khảo sát.</p></div>
+            <label class="opt dis" id="o-post"><input type="radio" name="wave" value="post" disabled><span><b>Đầu ra</b> (Post-test)<br><small>Sau khi kết thúc tập huấn</small></span></label>
+          </div><p class="hint" id="post-hint">Phiếu đầu ra chỉ mở sau khi Thầy/Cô đã hoàn thành phiếu đầu vào. Nhập số điện thoại đã dùng ở phiếu đầu vào để mở.</p><p class="err" id="wave-err">Vui lòng chọn đợt khảo sát.</p></div>
       </div>
       <div class="pg" data-p="1" hidden><div id="qlist"></div></div>
       <div class="pg" data-p="2" hidden>
@@ -327,7 +329,7 @@ const radio=n=>{const e=document.querySelector(`input[name="${n}"]:checked`);ret
 const read=()=>({name:nt($("#name").value),unit:nt($("#unit").value),phone:nt($("#phone").value),loc:$("#loc").value===""?-1:+$("#loc").value,wave:radio("wave"),a:QS.map((_,i)=>+radio("q"+i)||0),need:$$('input[name="need"]:checked').map(e=>+e.value)});
 const setBad=(id,b)=>$(id).classList.toggle("bad",b);
 const check=p=>{const r=read();let ok=true,first=null;const mark=(id,b)=>{setBad(id,b);if(b){ok=false;first=first||id}};
-  if(p===0){mark("#w-name",!r.name);mark("#w-unit",!r.unit);mark("#w-phone",r.phone.replace(/\D/g,"").length<9);mark("#w-loc",r.loc<0);mark("#w-wave",!r.wave)}
+  if(p===0){mark("#w-name",!r.name);mark("#w-unit",!r.unit);mark("#w-phone",r.phone.replace(/\D/g,"").length<9);mark("#w-loc",r.loc<0);mark("#w-wave",!r.wave||(r.wave==="post"&&!postOK))}
   if(p===1)QS.forEach((_,i)=>mark("#w-q"+i,!r.a[i]));
   if(p===2)mark("#w-need",!r.need.length);
   if(!ok)$(first).scrollIntoView({behavior:"smooth",block:"center"});return ok};
@@ -340,12 +342,28 @@ $("#f").addEventListener("input",()=>{progress();saveDraft()});
 const saveDraft=()=>{try{localStorage.setItem("ks-draft",JSON.stringify(read()))}catch(e){}};
 (()=>{try{const d=JSON.parse(localStorage.getItem("ks-draft")||"null");if(!d)return;$("#name").value=d.name||"";$("#unit").value=d.unit||"";$("#phone").value=d.phone||"";if(d.loc>=0)$("#loc").value=d.loc;
   const setR=(n,v)=>{const e=document.querySelector(`input[name="${n}"][value="${v}"]`);if(e)e.checked=true};if(d.wave)setR("wave",d.wave);(d.a||[]).forEach((v,i)=>v&&setR("q"+i,v));(d.need||[]).forEach(v=>setR("need",v))}catch(e){}})();
+/* ---- Điều kiện: phải có phiếu đầu vào mới mở phiếu đầu ra ---- */
+let postOK=false,gateSeq=0,gateT=0;
+const phoneKey=v=>{const d=String(v||"").replace(/\D/g,"");return d.length>=9?d.slice(-9):""};
+const localPre=()=>{try{return JSON.parse(localStorage.getItem("ks-pre-done")||"[]")}catch(e){return[]}};
+const markPre=k=>{try{const a=localPre();if(!a.includes(k)){a.push(k);localStorage.setItem("ks-pre-done",JSON.stringify(a))}}catch(e){}};
+const setPost=(ok,msg,cls)=>{postOK=ok;const o=$("#o-post"),i=o.querySelector("input");i.disabled=!ok;o.classList.toggle("dis",!ok);
+  if(!ok&&i.checked){i.checked=false}const h=$("#post-hint");h.textContent=msg;h.className="hint"+(cls?" "+cls:"")};
+function checkGate(){const k=phoneKey($("#phone").value),seq=++gateSeq;
+  if(!k){setPost(false,"Phiếu đầu ra chỉ mở sau khi Thầy/Cô đã hoàn thành phiếu đầu vào. Nhập số điện thoại đã dùng ở phiếu đầu vào để mở.");return}
+  if(localPre().includes(k)){setPost(true,"Đã có phiếu đầu vào với số điện thoại này. Thầy/Cô có thể làm phiếu đầu ra.","okk");return}
+  if(!LIVE){setPost(false,"Chưa tìm thấy phiếu đầu vào của số điện thoại này. Thầy/Cô vui lòng làm phiếu đầu vào trước (trên chính thiết bị này).");return}
+  setPost(false,"Đang kiểm tra phiếu đầu vào…");
+  remote("checkPre",k).then(f=>{if(seq!==gateSeq)return;if(f){markPre(k);setPost(true,"Đã có phiếu đầu vào với số điện thoại này. Thầy/Cô có thể làm phiếu đầu ra.","okk")}else setPost(false,"Chưa tìm thấy phiếu đầu vào của số điện thoại này. Thầy/Cô vui lòng làm phiếu đầu vào trước.")},
+    ()=>{if(seq===gateSeq)setPost(false,"Không kiểm tra được phiếu đầu vào, vui lòng thử lại sau ít phút.")})}
+$("#phone").addEventListener("input",()=>{clearTimeout(gateT);gateT=setTimeout(checkGate,450)});
+checkGate();
 progress();
 
 const payload=r=>{const p={};p[nt(T.name)]=r.name;p[nt(T.unit)]=r.unit;p[nt(T.phone)]=r.phone;p[nt(T.loc)]=LOCS[r.loc];p[nt(T.wave)]=WAVES[r.wave];QS.forEach((q,i)=>p[nt(q[0])]=q[2][r.a[i]-1]);p[nt(NEED[0])]=r.need.map(k=>NEED[1][k]);return p};
 $("#f").addEventListener("submit",e=>{e.preventDefault();if(!check(0)){go(0);check(0);return}if(!check(1)){go(1);check(1);return}if(!check(2))return;
   const r=read();r.ts=stamp(new Date());const b=$("#sub");b.disabled=true;b.textContent="Đang gửi…";
-  const ok=()=>{try{localStorage.removeItem("ks-draft")}catch(x){}DATA.push(r);finish(r)};
+  const ok=()=>{try{localStorage.removeItem("ks-draft")}catch(x){}if(r.wave==="pre")markPre(phoneKey(r.phone));DATA.push(r);finish(r)};
   const fail=m=>{b.disabled=false;b.textContent="Gửi phiếu";$("#ferr").hidden=false;$("#ferr").textContent="Chưa gửi được phiếu: "+m+". Thầy/Cô vui lòng thử lại."};
   if(LIVE)remote("submitSurvey",payload(r)).then(ok,x=>fail(x&&x.message||"lỗi kết nối"));else sendForm(r).then(ok,()=>fail("không kết nối được Google Form, kiểm tra mạng Internet"))});
 function sendForm(r){const b=new URLSearchParams(),e=(id,v)=>b.append("entry."+id,v);
@@ -359,7 +377,7 @@ const finish=r=>{$("#f").hidden=true;$("#steps").hidden=true;const s=score(r);
   ${MODS.map(m=>{const v=score(r,m[3]);return`<div class="nd"><div><b>${m[0]}</b> ${esc(m[2])}<div class="bar" style="width:${(v/4*100).toFixed(1)}%"></div></div><div class="v">${fmt(v,1)}</div></div>`}).join("")}
   <p class="sub" style="margin-top:18px">${r.wave==="pre"?"Sau khi kết thúc tập huấn, Thầy/Cô vui lòng làm lại phiếu và chọn đợt “Đầu ra” với cùng số điện thoại để so sánh mức tiến bộ.":"Chúc Thầy/Cô ứng dụng hiệu quả năng lực số và AI vào công việc."}</p>
   <button class="pri" type="button" id="again">Điền phiếu mới</button></div>`;
-  $("#again").onclick=()=>{$("#f").reset();$$(".bad").forEach(x=>x.classList.remove("bad"));$("#f").hidden=false;$("#steps").hidden=false;$("#done").hidden=true;$("#sub").disabled=false;$("#sub").textContent="Gửi phiếu";go(0);progress()};
+  $("#again").onclick=()=>{$("#f").reset();$$(".bad").forEach(x=>x.classList.remove("bad"));$("#f").hidden=false;$("#steps").hidden=false;$("#done").hidden=true;$("#sub").disabled=false;$("#sub").textContent="Gửi phiếu";go(0);checkGate();progress()};
   window.scrollTo({top:0,behavior:"smooth"})};
 function stamp(d){const p=n=>String(n).padStart(2,"0");return`${p(d.getDate())}/${p(d.getMonth()+1)}/${d.getFullYear()} ${p(d.getHours())}:${p(d.getMinutes())}`}
 
