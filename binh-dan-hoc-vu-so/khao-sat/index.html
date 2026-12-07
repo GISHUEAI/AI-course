@@ -270,6 +270,12 @@ details{margin-top:20px;color:var(--mute);font-size:14px}
 .sch td:first-child{font-weight:800;color:var(--red);width:52px;text-align:center}
 .sch .reg{display:inline-block;font-size:12.5px;font-weight:800;color:var(--redk);background:var(--soft);border-radius:999px;padding:2px 10px;margin-bottom:4px}
 .sch .tbd{color:var(--mute);font-style:italic;min-width:92px}
+.sch{min-width:820px}
+.sch .wv{display:flex;flex-direction:column;gap:2px;font-size:14.5px;min-width:220px}
+.sch .wv+.wv{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}
+.sch .wv i{font-style:normal;color:var(--mute);font-weight:600}
+.sch .dt{color:var(--redk);font-size:15.5px}
+.sch .dp{display:block;margin-top:6px;font-size:13px;color:var(--mute);font-style:italic}
 .gvg{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
 .gvc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:10px;border-top:5px solid var(--red)}
 .gvc:nth-child(2){border-top-color:#ffc53d}.gvc:nth-child(3){border-top-color:#386eff}.gvc:nth-child(4){border-top-color:#10a37f}
@@ -277,11 +283,15 @@ details{margin-top:20px;color:var(--mute);font-size:14px}
 .gvc ol,.gvc ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
 .gvc .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:6px}
 .gvc code{font-size:13.5px;background:var(--soft);padding:2px 6px;border-radius:6px;word-break:break-all}
+.gvc .gvnote{background:var(--soft);border-radius:10px;padding:10px 12px;font-size:14.5px}
+.gvc .gvnote ol{margin-top:4px}
+.gvc a.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:10px;font-weight:600;text-decoration:none;border:1px solid var(--red)}
+.gvc a.btn.pri{background:var(--red);color:#fff}
 </style>
 <div class="wrap">
   <h2 class="ttl">Lịch tập huấn</h2>
-  <p class="sub">Tháng 12/2026 · Mỗi lớp tối đa 30 học viên. Thời gian cụ thể của từng lớp sẽ được cập nhật tại đây.</p>
-  <div class="scroll"><table class="sch"><thead><tr><th>STT</th><th>Khu vực / Địa điểm tập huấn</th><th>Thời gian</th></tr></thead><tbody id="schb"></tbody></table></div>
+  <p class="sub">Tháng 12/2026 · Mỗi lớp tối đa 30 học viên · Mỗi đợt học 2 ngày, ngày thứ 3 là ngày dự phòng · GV: giảng viên · TG: trợ giảng.</p>
+  <div class="scroll"><table class="sch"><thead><tr><th>STT</th><th>Khu vực / Địa điểm tập huấn</th><th>Đợt 1</th><th>Đợt 2</th></tr></thead><tbody id="schb"></tbody></table></div>
 </div>
 </section>
 <section id="v-gv" class="band" hidden>
@@ -289,11 +299,16 @@ details{margin-top:20px;color:var(--mute);font-size:14px}
   <h2 class="ttl">Dành cho Giảng viên</h2>
   <p class="sub">Hướng dẫn tổ chức khảo sát tại lớp và theo dõi kết quả trước – sau tập huấn.</p>
   <div class="gvg">
-    <div class="gvc"><h3>1. Tổ chức khảo sát tại lớp</h3>
-      <ol><li><b>Đầu buổi:</b> học viên làm <b>phiếu đầu vào</b> trước khi vào nội dung.</li>
-      <li><b>Cuối buổi:</b> học viên làm <b>phiếu đầu ra</b>.</li>
-      <li>Nhắc học viên dùng <b>cùng một số điện thoại/Zalo</b> cho cả hai lần để hệ thống ghép phiếu.</li>
-      <li>Kiểm tra học viên chọn <b>đúng địa điểm tập huấn</b> của lớp.</li></ol></div>
+    <div class="gvc"><h3>1. Chương trình tập huấn</h3>
+      <ol><li>Ổn định tổ chức, giới thiệu, khai mạc.</li>
+      <li>Khảo sát đánh giá kỹ năng NLS và AI <b>đầu vào</b> của học viên.</li>
+      <li>Triển khai các nội dung tập huấn kỹ năng NLS và AI.</li>
+      <li>Khảo sát đánh giá kỹ năng NLS và AI <b>đầu ra</b> của học viên.</li>
+      <li>Thảo luận, trao đổi và bế mạc.</li></ol>
+      <div class="gvnote"><b>Ghi chú:</b>
+      <ol><li>Lưu ý yêu cầu học viên <b>làm bài tập giữa hai đợt</b> tập huấn.</li>
+      <li>Trợ giảng <b>chụp ảnh toàn cảnh lớp học</b>, ảnh toàn thể học viên cùng giảng viên trên <b>Backdrop</b>.</li>
+      <li>Lưu lại một số <b>sản phẩm, kết quả ứng dụng</b> của học viên.</li></ol></div></div>
     <div class="gvc"><h3>2. Gửi phiếu cho học viên</h3>
       <p style="margin:0">Chia sẻ đường link dưới đây qua nhóm Zalo của lớp hoặc chiếu lên màn hình:</p>
       <code id="gvlink"></code>
@@ -305,7 +320,7 @@ details{margin-top:20px;color:var(--mute);font-size:14px}
       <div class="row"><button id="gvdash">Mở Dashboard thống kê</button></div></div>
     <div class="gvc"><h3>4. Tài liệu giảng dạy</h3>
       <ul><li>Bài giảng, slide và bài tập thực hành theo 6 mô-đun.</li><li>Mẫu báo cáo kết quả lớp tập huấn.</li></ul>
-      <p style="margin:0;color:var(--mute);font-style:italic">Đang cập nhật.</p></div>
+      <div class="row"><a class="btn pri" href="https://drive.google.com/drive/folders/1zXb8FMV0LPrZtJ5HUqtgyJ-rZXkQvt5F?usp=drive_link" target="_blank" rel="noopener noreferrer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>Tải tài liệu</a></div></div>
   </div>
 </div>
 </section>
@@ -313,7 +328,7 @@ details{margin-top:20px;color:var(--mute);font-size:14px}
 
 <script>
 {
-const LOCS=["(TP. HUẾ) Hội trường Đại học Huế, số 01 Điện Biên Phủ, P. Thuận Hóa","(KHU VỰC 3 - TP. HUẾ) TT GDNN-GDTX Khu vực 3, số 256 Thuận Hóa, P. Hương Thủy","(KHU VỰC 4 - A LƯỚI) TT Hội nghị & Tiệc cưới Bình Nhi Palace, số 05 Nguyễn Văn Hoạch, A Lưới 2","(Đông Hà - QUẢNG TRỊ) KS Golden Quảng Trị, số 297 Lê Duẩn","(Đồng Hới - QUẢNG TRỊ) KS Hòa Bình, số 52–54 Lý Thường Kiệt, Đồng Hới","(Hương Sơn - HÀ TĨNH) KS White, số 139 Hà Huy Tập, P. Thành Sen, TP Hà Tĩnh","(Hương Khê - HÀ TĨNH) KS White, số 139 Hà Huy Tập, P. Thành Sen, TP Hà Tĩnh","(Tây Hiếu - NGHỆ AN) KS Thương Nghiệp Thái Hòa, đường Trần Hưng Đạo, TX Thái Hòa","(Đô Lương - NGHỆ AN) KS Anh Thanh Đô, KĐT mới Vườn Xanh, Đô Lương","(Kon Tum - QUẢNG NGÃI) KS An Thái, số 39 Lý Thường Kiệt, Kon Tum","(Cẩm Thành - QUẢNG NGÃI) KS Hùng Vương, số 45 Hùng Vương, P. Cẩm Thành","(Tuy Phước - GIA LAI) KS Hải Âu, số 489 An Dương Vương, P. Quy Nhơn Nam","(Phù Mỹ - GIA LAI) KS Thảo Trinh, số 97 Võ Thị Sáu, Phù Mỹ"];
+const LOCS=["(TP. HUẾ) Hội trường Đại học Huế, số 01 Điện Biên Phủ, P. Thuận Hóa","(KHU VỰC 3 - TP. HUẾ) TT GDNN-GDTX Khu vực 3, số 256 Thuận Hóa, P. Hương Thủy","(KHU VỰC 4 - A LƯỚI) TT Hội nghị & Tiệc cưới Bình Nhi Palace, số 05 Nguyễn Văn Hoạch, A Lưới 2","(Đông Hà - QUẢNG TRỊ) KS Golden Quảng Trị, số 297 Lê Duẩn","(Đồng Hới - QUẢNG TRỊ) KS Hòa Bình, số 52–54 Lý Thường Kiệt, Đồng Hới","(Hương Sơn - HÀ TĨNH) KS White, số 139 Hà Huy Tập, P. Thành Sen, TP Hà Tĩnh","(Hương Khê - HÀ TĨNH) KS White, số 139 Hà Huy Tập, P. Thành Sen, TP Hà Tĩnh","(Tây Hiếu - NGHỆ AN) KS Thương Nghiệp Thái Hòa, đường Trần Hưng Đạo, TX Thái Hòa","(Đô Lương - NGHỆ AN) KS Anh Thanh Đô, KĐT mới Vườn Xanh, Đô Lương","(Kon Tum - QUẢNG NGÃI) KS An Thái, số 39 Lý Thường Kiệt, Kon Tum","(Cẩm Thành - QUẢNG NGÃI) KS Hùng Vương, số 45 Hùng Vương, P. Cẩm Thành","(Tuy Phước - GIA LAI) KS Hải Âu, số 489 An Dương Vương, P. Quy Nhơn Nam","(Phù Mỹ - GIA LAI) KS Thảo Trinh, số 97 Võ Thị Sáu, Phù Mỹ","(TP. ĐÀ NẴNG) KS Biển Vàng, số 118 Phạm Văn Đồng, P. An Hải, TP Đà Nẵng"];
 const WAVES={pre:"Pre-test (Khảo sát đầu vào)",post:"Post-test (Khảo sát đầu ra)"};
 const T={name:"Họ và tên",unit:"Đơn vị công tác",phone:"Số điện thoại/ZALO",loc:"Địa điểm tập huấn",wave:"Đợt khảo sát"};
 const MODS=[["M1","Tổ chức dạy học, giáo dục nghề nghiệp trong môi trường số","Dạy học số",[0,1,2]],["M2","Kiểm tra, đánh giá năng lực nghề trong môi trường số","Đánh giá số",[3,4,5]],["M3","Trao quyền, hòa nhập và phát triển năng lực số cho người học","Phát triển người học",[6,7,8]],["M4","Kỹ năng công nghệ số và an toàn trong giáo dục nghề nghiệp","Kỹ năng & an toàn số",[9,10,11]],["M5","Giao tiếp, hợp tác và phát triển chuyên môn số","Hợp tác & chuyên môn",[12,13,14]],["M6","Ứng dụng trí tuệ nhân tạo có trách nhiệm","Ứng dụng AI",[15,16,17,18,19]]];
@@ -371,7 +386,9 @@ $("#mode").innerHTML=LIVE?"<b>Đã kết nối hệ thống khảo sát.</b> Phi
 const TABS=["form","dash","lich","gv"];
 const show=v=>{TABS.forEach(t=>{$("#v-"+t).hidden=v!==t;$("#t-"+t).setAttribute("aria-selected",v===t)});$("#mode").hidden=v!=="form";if(v==="dash")openDash();try{sessionStorage.setItem("ks-tab",v)}catch(e){}};
 TABS.forEach(t=>$("#t-"+t).onclick=()=>show(t));
-$("#schb").innerHTML=LOCS.map((l,i)=>{const m=l.match(/^\(([^)]+)\)\s*(.*)$/)||[,"",l];return`<tr><td>${i+1}</td><td><span class="reg">${esc(m[1])}</span><br>${esc(m[2])}</td><td class="tbd">Đang cập nhật</td></tr>`}).join("");
+const SCHED=[{"reg": "Khu vực 3 – TP Huế", "dd": "TT GDNN-GDTX Khu vực 3, số 256 Thuận Hóa, P. Hương Thủy, TP Huế", "d1": [["05–06/12", "PGS.TS. Nguyễn Quang Tuấn (IDTER)", "ThS. Trần Thị Thùy Hương (HUAF)"]], "dp1": "07/12", "d2": [["11–12/12", "TS. Nguyễn Đăng Bình (ĐHKH)", "PGS.TS. Trần Thị Hoàng Đông (HUAF)"]], "dp2": "13/12"}, {"reg": "Khu vực 4 (A Lưới) – TP Huế", "dd": "TT Hội nghị & Tiệc cưới Bình Nhi Palace, số 05 Nguyễn Văn Hoạch, A Lưới 2, TP Huế", "d1": [["05/12", "TS. Trần Văn Long (ĐHSP)", "PGS.TS. Trần Thị Hoàng Đông (HUAF)"], ["06/12", "TS. Nguyễn Thị Hà Phương (HUET)", "ThS. Nguyễn Tiến Thịnh (HUET)"]], "dp1": "07/12", "d2": [["18–19/12", "TS. Nguyễn Thị Hà Phương (HUET)", "ThS. Nguyễn Tiến Thịnh (HUET)"]], "dp2": "20/12"}, {"reg": "GV nguồn tại Huế – TP Huế", "dd": "Hội trường Đại học Huế, số 01 Điện Biên Phủ, P. Thuận Hóa, TP Huế", "d1": [["11–12/12", "PGS.TS. Nguyễn Quang Tuấn (IDTER)", "ThS. Tôn Nữ Phương Mai (IDTER)"]], "dp1": "13/12", "d2": [["18–19/12", "PGS.TS. Nguyễn Quang Tuấn (IDTER)", "ThS. Tôn Nữ Phương Mai (IDTER)"]], "dp2": "20/12"}, {"reg": "Đông Hà – Quảng Trị", "dd": "KS Golden Quảng Trị, số 297 Lê Duẩn, tỉnh Quảng Trị", "d1": [["08–09/12", "TS. Nguyễn Duy Ngọc Tân (HUAF)", "ThS. Tạ Phước Ánh (HUAF)"]], "dp1": "10/12", "d2": [["14–15/12", "TS. Lê Chí Hùng Cường (HUAF)", "Đặng Văn Vinh (HUAF)"]], "dp2": "16/12"}, {"reg": "Đồng Hới – Quảng Trị", "dd": "KS Hòa Bình, số 52-54 Lý Thường Kiệt, Đồng Hới, tỉnh Quảng Trị", "d1": [["11–12/12", "TS. Nguyễn Duy Ngọc Tân (HUAF)", "ThS. Tạ Phước Ánh (HUAF)"]], "dp1": "13/12", "d2": [["17–18/12", "TS. Lê Chí Hùng Cường (HUAF)", "Đặng Văn Vinh (HUAF)"]], "dp2": "19/12"}, {"reg": "Hương Sơn – Hà Tĩnh", "dd": "KS White, 139 Hà Huy Tập, P. Thành Sen, TP Hà Tĩnh", "d1": [["09–10/12", "TS. Nguyễn Thị Hà Phương (HUET)", "ThS. Nguyễn Tiến Thịnh (HUET)"]], "dp1": "11/12", "d2": [["15–16/12", "PGS.TS. Nguyễn Quang Tuấn (IDTER)", "ThS. Tôn Nữ Phương Mai (IDTER)"]], "dp2": "17/12"}, {"reg": "Hương Khê – Hà Tĩnh", "dd": "KS White, 139 Hà Huy Tập, P. Thành Sen, TP Hà Tĩnh", "d1": [["12–13/12", "TS. Nguyễn Thị Hà Phương (HUET)", "ThS. Nguyễn Tiến Thịnh (HUET)"]], "dp1": "14/12", "d2": [["18–19/12", "ThS. Nguyễn Thanh Nam (VP ĐHH)", "Nguyễn Hoàng Nguyên (IDTER)"]], "dp2": "20/12"}, {"reg": "Tây Hiếu – Nghệ An", "dd": "KS Thương Nghiệp Thái Hòa, đường Trần Hưng Đạo, TX Thái Hòa, Nghệ An", "d1": [["09–10/12", "ThS. Nguyễn Thanh Nam (VP ĐHH)", "TS. Trần Đình Long (CĐ Việt Đức)"]], "dp1": "11/12", "d2": [["15–16/12", "TS. Nguyễn Duy Ngọc Tân (HUAF)", "ThS. Tạ Phước Ánh (HUAF)"]], "dp2": "17/12"}, {"reg": "Đô Lương – Nghệ An", "dd": "KS Anh Thanh Đô, KĐT mới Vườn Xanh, Đô Lương, Nghệ An", "d1": [["12–13/12", "ThS. Nguyễn Thanh Nam (VP ĐHH)", "ThS. Lê Thị Ni Tend (ĐHH)"]], "dp1": "14/12", "d2": [["18–19/12", "TS. Nguyễn Duy Ngọc Tân (HUAF)", "ThS. Tạ Phước Ánh (HUAF)"]], "dp2": "20/12"}, {"reg": "Đà Nẵng", "dd": "KS Biển Vàng, số 118 Phạm Văn Đồng, An Hải, Sơn Trà, Đà Nẵng", "d1": [["08–09/12", "PGS.TS. Nguyễn Quang Tuấn (IDTER)", "ThS. Tôn Nữ Phương Mai (IDTER)"]], "dp1": "10/12", "d2": [["14–15/12", "TS. Nguyễn Đăng Bình (ĐHKH)", "PGS.TS. Trần Thị Hoàng Đông (HUAF)"]], "dp2": "16/12"}, {"reg": "Kon Tum – Quảng Ngãi", "dd": "KS An Thái, 39 Lý Thường Kiệt, Kon Tum, Quảng Ngãi", "d1": [["09–10/12", "TS. Nguyễn Thị Hiển (ĐHSP)", "TS. Nguyễn Ngọc Truyền (HUAF)"]], "dp1": "11/12", "d2": [["14–15/12", "PGS.TS. Võ Viết Minh Nhật (ĐHH)", "ThS. Hồ Minh Trí (HUET)"]], "dp2": "16/12"}, {"reg": "Cẩm Thành – Quảng Ngãi", "dd": "KS Hùng Vương, số 45 Hùng Vương, P. Cẩm Thành, Quảng Ngãi", "d1": [["11–12/12", "TS. Nguyễn Thị Hiển (ĐHSP)", "TS. Nguyễn Ngọc Truyền (HUAF)"]], "dp1": "13/12", "d2": [["17–18/12", "TS. Nguyễn Đăng Bình (ĐHKH)", "PGS.TS. Trần Thị Hoàng Đông (HUAF)"]], "dp2": "19/12"}, {"reg": "Tuy Phước – Gia Lai", "dd": "KS Hải Âu, 489 An Dương Vương, P. Quy Nhơn Nam, Gia Lai", "d1": [["09–10/12", "ThS. Trần Thị Thùy Hương (HUAF)", "TS. Cao Thị Thuyết (HUAF)"]], "dp1": "11/12", "d2": [["15–16/12", "TS. Hồ Quốc Dũng", "Hồ Thị Ngọc Khánh"]], "dp2": "17/12"}, {"reg": "Phù Mỹ – Gia Lai", "dd": "KS Thảo Trinh, số 97 Võ Thị Sáu, Phù Mỹ, Gia Lai", "d1": [["12–13/12", "ThS. Trần Thị Thùy Hương (HUAF)", "TS. Cao Thị Thuyết (HUAF)"]], "dp1": "14/12", "d2": [["18–19/12", "TS. Hồ Quốc Dũng", "Hồ Thị Ngọc Khánh"]], "dp2": "20/12"}];
+const wv=(a,dp)=>a.map(x=>`<div class="wv"><b class="dt">${esc(x[0])}/2026</b><span><i>GV:</i> ${esc(x[1])}</span><span><i>TG:</i> ${esc(x[2])}</span></div>`).join("")+`<span class="dp">Dự phòng: ${esc(dp)}/2026</span>`;
+$("#schb").innerHTML=SCHED.map((r,i)=>`<tr><td>${i+1}</td><td><span class="reg">${esc(r.reg)}</span><br>${esc(r.dd)}</td><td>${wv(r.d1,r.dp1)}</td><td>${wv(r.d2,r.dp2)}</td></tr>`).join("");
 {const u=location.origin+location.pathname;$("#gvlink").textContent=u;
 $("#gvcopy").onclick=async()=>{try{await navigator.clipboard.writeText(u);$("#gvmsg").textContent="Đã sao chép link phiếu."}catch(e){$("#gvmsg").textContent="Trình duyệt chặn sao chép, hãy chọn và sao chép link ở trên."}};
 $("#gvopen").onclick=()=>{show("form");scrollTo(0,0)};$("#gvdash").onclick=()=>{show("dash");scrollTo(0,0)};}
