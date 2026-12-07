@@ -448,7 +448,7 @@ $("#gvopen").onclick=()=>{show("form");scrollTo(0,0)};$("#gvdash").onclick=()=>{
 /* ---------- Form ---------- */
 const PROV=[["HUẾ","#6b21a8","#f3e8ff"],["QUẢNG TRỊ","#0369a1","#e0f2fe"],["HÀ TĨNH","#15803d","#dcfce7"],["NGHỆ AN","#c2410c","#ffedd5"],["QUẢNG NGÃI","#a16207","#fef3c7"],["GIA LAI","#0f766e","#ccfbf1"],["ĐÀ NẴNG","#be185d","#fce7f3"]];
 const locInfo=i=>{const l=LOCS[i],m=l.match(/^\(([^)]+)\)\s*(.*)$/)||[,l,""],tag=m[1],pv=PROV.find(x=>tag.toUpperCase().includes(x[0]))||(/A LƯỚI/i.test(tag)?PROV[0]:["KHÁC","#475569","#e2e8f0"]);
-  const parts=tag.split(" - "),name=parts.length>1&&tag.toUpperCase().includes(pv[0])?parts[0].trim():tag.replace(" - "," – ").trim();const prov=pv[0]==="HUẾ"?"TP. HUẾ":pv[0]==="ĐÀ NẴNG"?"TP. Đà Nẵng":pv[0];return{name:name.toUpperCase()===prov.toUpperCase()?m[2].split(",")[0]:name,prov,addr:m[2],c:pv[1],b:pv[2]}};
+  const parts=tag.split(" - "),name=parts.length>1&&tag.toUpperCase().includes(pv[0])?parts[0].trim():tag.replace(" - "," – ").trim();const prov=pv[0]==="HUẾ"?"TP. HUẾ":pv[0]==="ĐÀ NẴNG"?"TP. Đà Nẵng":pv[0];return{name:pv[0]==="ĐÀ NẴNG"?"TP. Đà Nẵng":name.toUpperCase()===prov.toUpperCase()?m[2].split(",")[0]:name,prov,addr:m[2],c:pv[1],b:pv[2]}};
 const lcard=(i,inp)=>{const o=locInfo(i);return`<label class="lcard" style="--lc:${o.c};--lb:${o.b}">${inp?`<input type="radio" name="locr" value="${i}">`:""}<span class="tick"></span><span><span class="chip">${esc(o.prov)}</span><b>${esc(o.name)}</b><small>${esc(o.addr)}</small></span></label>`};
 $("#locs").innerHTML=LOCS.map((_,i)=>lcard(i,true)).join("");
 const syncLoc=()=>{const v=$("#loc").value;$$('input[name="locr"]').forEach(e=>{e.checked=e.value===v;e.closest(".lcard").classList.toggle("on",e.value===v)})};
