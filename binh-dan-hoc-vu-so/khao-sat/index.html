@@ -511,7 +511,7 @@ $("#f").addEventListener("submit",e=>{e.preventDefault();if(!check(0)){go(0);che
   const r=read();r.ts=stamp(new Date());const b=$("#sub");b.disabled=true;b.textContent="Đang gửi…";
   const ok=()=>{try{localStorage.removeItem("ks-draft")}catch(x){}if(r.wave==="pre")markPre(phoneKey(r.phone));DATA.push(r);finish(r)};
   const fail=m=>{b.disabled=false;b.textContent="Gửi phiếu";$("#ferr").hidden=false;$("#ferr").textContent="Chưa gửi được phiếu: "+m+". Thầy/Cô vui lòng thử lại."};
-  if(LIVE)remote("submitSurvey",payload(r)).then(ok,x=>fail(x&&x.message||"lỗi kết nối"));else sendForm(r).then(ok,()=>fail("không kết nối được Google Form, kiểm tra mạng Internet"))});
+  if(GAS)remote("submitSurvey",payload(r)).then(ok,x=>fail(x&&x.message||"lỗi kết nối"));else sendForm(r).then(ok,()=>fail("không kết nối được Google Form, kiểm tra mạng Internet"))});
 function sendForm(r){const b=new URLSearchParams(),e=(id,v)=>b.append("entry."+id,v);
   e(ENTRY.name,r.name);e(ENTRY.unit,r.unit);e(ENTRY.phone,r.phone);e(ENTRY.loc,FORM_LOCS[r.loc]);e(ENTRY.wave,WAVES[r.wave]);
   QS.forEach((q,i)=>e(ENTRY.q[i],q[2][r.a[i]-1]));r.need.forEach(k=>e(ENTRY.need,NEED[1][k]));
