@@ -324,10 +324,10 @@ details{margin-top:20px;color:var(--mute);font-size:14px}
 .hvsub .hvsubn{margin:0;color:var(--mute);font-size:15px}
 .hvbtns{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
 .hvbtns a,.hvbtns span{display:flex;align-items:center;gap:10px;min-height:52px;padding:8px 14px;border-radius:10px;font-weight:600;text-decoration:none;font-size:15px;line-height:1.3}
-.hvbtns a{background:var(--red);color:#fff;border:1px solid var(--red)}.hvbtns a:hover{filter:brightness(.92)}
-.hvbtns span{background:var(--soft);color:var(--mute);border:1px dashed var(--line);cursor:not-allowed}
+.hvbtns a{background:var(--pc);color:#fff;border:1px solid var(--pc);box-shadow:0 6px 16px color-mix(in srgb,var(--pc) 35%,transparent)}.hvbtns a:hover{filter:brightness(.92)}
+.hvbtns span{background:color-mix(in srgb,var(--pc) 8%,#fff);color:#3a3a46;border:1px dashed color-mix(in srgb,var(--pc) 55%,#fff);border-left:5px solid var(--pc);cursor:not-allowed}
 .hvbtns b{flex:none;min-width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:13px;background:rgba(255,255,255,.22)}
-.hvbtns span b{background:#fff}
+.hvbtns span b{background:var(--pc);color:#fff}
 .hvbtns small{display:block;font-weight:500;font-size:12.5px;opacity:.85}
 </style>
 <div class="wrap">
@@ -476,8 +476,10 @@ const PAL=["#f6c3bd","#bfdcf7","#cfeebb","#ecd2f5","#fde3a0","#bdebe0","#fccc9e"
 const pn=n=>{const i=PCOL[pkeyN(n)];if(i===undefined)return esc(n);return`<button type="button" class="pn" data-p="${i}" style="background:${PAL[i%PAL.length]}" title="Bấm để lọc các lớp của người này">${esc(n)}</button>`};
 const wv=(a,dp)=>{const st=a[0][0].split(/[–\/]/)[0];const one=a.length===1;return`<b class="dt">${esc(st)}–${esc(dp)}/2026</b>`+a.map(x=>`<div class="wv">${one?"":`<b class="sd">Ngày ${esc(x[0])}</b>`}<span><i>GV:</i> ${pn(x[1])}</span><span><i>TG:</i> ${pn(x[2])}</span></div>`).join("")};
 /* Nộp bài tập: dán link nộp bài của từng lớp vào NOP (theo thứ tự STT trong Lịch tập huấn) */
-const NOP={1:"",2:"",3:"",4:"",5:"",6:"",7:"",8:"",9:"",10:"",11:"",12:"",13:"",14:""};
-$("#hvbtns").innerHTML=SCHED.map((r,i)=>{const u=NOP[i+1];return u?`<a href="${esc(u)}" target="_blank" rel="noopener noreferrer"><b>${i+1}</b><span style="all:unset">${esc(r.reg)}</span></a>`:`<span title="Link nộp bài đang cập nhật"><b>${i+1}</b><span style="all:unset">${esc(r.reg)}<small>Đang cập nhật</small></span></span>`}).join("");
+const NOP={1:"",2:"",3:"",4:"",5:"",6:"",7:"",8:"",9:"",10:"https://drive.google.com/drive/folders/18e4FBFC7Qv9L1Cd0vmUHa18dYxUhEvHe?usp=sharing",11:"",12:"",13:"",14:""};
+const PROVC={"TP Huế":"#7e22ce","Quảng Trị":"#b91c1c","Hà Tĩnh":"#047857","Nghệ An":"#1d4ed8","Đà Nẵng":"#0e7490","Quảng Ngãi":"#a16207","Gia Lai":"#be185d"};
+const provOf=r=>r.reg.split("–").pop().trim();
+$("#hvbtns").innerHTML=SCHED.map((r,i)=>{const u=NOP[i+1],c=PROVC[provOf(r)]||"#d7101f";return u?`<a href="${esc(u)}" target="_blank" rel="noopener noreferrer" style="--pc:${c}"><b>${i+1}</b><span style="all:unset">${esc(r.reg)}</span></a>`:`<span title="Link nộp bài đang cập nhật" style="--pc:${c}"><b>${i+1}</b><span style="all:unset">${esc(r.reg)}<small>Đang cập nhật</small></span></span>`}).join("");
 $("#schb").innerHTML=SCHED.map((r,i)=>`<tr><td>${i+1}</td><td><span class="reg">${esc(r.reg)}</span><br>${esc(r.dd)}</td><td>${wv(r.d1,r.dp1)}</td><td>${wv(r.d2,r.dp2)}</td></tr>`).join("");
 let pSel=null;const pApply=()=>{$$("#schb tr").forEach(tr=>tr.classList.toggle("dim",pSel!==null&&!tr.querySelector(`.pn[data-p="${pSel}"]`)));$$("#schb .pn").forEach(b=>b.classList.toggle("on",b.dataset.p===pSel));const f=$("#pnf");f.classList.toggle("show",pSel!==null);if(pSel!==null){const n=$$("#schb tr").filter(tr=>!tr.classList.contains("dim")).length,nm=Object.keys(PCOL).find(k=>String(PCOL[k])===pSel);$("#pnft").innerHTML=`Đang xem lịch của <b>${esc(nm)}</b>: ${n} lớp.`}};
 $("#schb").addEventListener("click",e=>{const b=e.target.closest(".pn");if(!b)return;pSel=pSel===b.dataset.p?null:b.dataset.p;pApply()});
