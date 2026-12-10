@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GISHue Noel AI Pro 2026 – Bộ mã lệnh sáng tạo hình ảnh Giáng sinh bằng AI</title>
+<meta name="description" content="30 mã lệnh, 6 nhóm chủ đề, đa nền tảng: bộ quy ước mã lệnh và prompt mẫu tạo ảnh Giáng sinh bằng ChatGPT Image, Gemini/Nano Banana, Midjourney.">
+<meta property="og:title" content="GISHue Noel AI Pro 2026">
+<meta property="og:description" content="Bộ mã lệnh sáng tạo hình ảnh Giáng sinh bằng AI – 30 mã lệnh, 6 nhóm chủ đề.">
+<meta property="og:image" content="assets/gishueai-noel.jpg">
+<meta name="theme-color" content="#0E1B16">
+<link rel="icon" href="assets/avatar-noel.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;1,600&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0E1B16;--bg2:#0B1712;--card:#15271F;--card2:#1D3A2C;--line:#26402F;--line2:#3A5A47;--gold:#E3C27A;--gold2:#F5DFA8;--red:#C8323C;--red2:#B3262F;--text:#F4EFE6;--soft:#D6DDD6;--muted:#B8C2B9;--serif:'Playfair Display',Georgia,serif;--mono:ui-monospace,Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Be Vietnam Pro',system-ui,sans-serif;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--gold)}a:hover{color:var(--gold2)}
+button{font-family:inherit}
+:focus-visible{outline:3px solid var(--gold2);outline-offset:3px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+[id]{scroll-margin-top:110px}
+@media (max-width:860px){[id]{scroll-margin-top:180px}}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
+/* header */
+.hd{position:sticky;top:0;z-index:40;background:rgba(14,27,22,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.hd .wrap{padding-top:12px;padding-bottom:12px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 16px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text);font-family:var(--serif);font-weight:800;font-size:20px}
+.logo span{color:var(--gold)}
+.hd nav{order:2;display:flex;flex-wrap:wrap;gap:4px 20px;font-size:15px}
+.hd nav a{color:var(--soft);text-decoration:none;padding:6px 0}
+.hd nav a:hover{color:var(--gold)}
+.me{order:3;display:flex;align-items:center;gap:10px;text-decoration:none;white-space:nowrap;background:var(--card);border:1px solid var(--line2);border-radius:999px;padding:4px 18px 4px 4px}
+.me img{width:68px;height:68px;border-radius:50%;object-fit:cover;border:2px solid var(--gold);display:block}
+.me b{font-family:var(--serif);font-weight:800;font-size:clamp(16px,1.6vw,21px);color:var(--gold)}
+@media (max-width:860px){.me{order:2}.hd nav{order:3;width:100%;gap:2px 16px;font-size:14px}.me img{width:54px;height:54px}.logo{font-size:18px}}
+@media (max-width:400px){.logo .lt{display:none}}
+/* hero */
+.hero{background:radial-gradient(ellipse at 70% 30%,#1B3A2B 0%,var(--bg2) 60%);border-bottom:1px solid var(--line);position:relative;overflow:hidden}
+.hero .wrap{padding-top:72px;padding-bottom:56px;display:flex;flex-wrap:wrap;align-items:center;gap:48px}
+.hero-l{flex:999 1 520px;min-width:0;display:flex;flex-direction:column;gap:22px}
+.hero-r{flex:1 1 320px;min-width:0;display:flex;justify-content:center}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{font-size:13px;font-weight:700;letter-spacing:.08em;padding:6px 14px;border-radius:999px}
+h1{margin:0;font-family:var(--serif);font-weight:800;font-size:clamp(44px,7vw,84px);line-height:1.04;letter-spacing:-.01em}
+h1 span,h2 span{color:var(--gold)}
+.lead{margin:0;font-size:22px;font-weight:600}
+.sub{margin:0;font-size:17px;color:var(--muted);max-width:620px}
+.tagline{margin:0;font-family:var(--serif);font-style:italic;font-size:18px;color:var(--gold)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 26px;border-radius:10px;font-weight:700;text-decoration:none;cursor:pointer;border:1px solid var(--gold);font-size:16px}
+.btn-p{background:var(--gold);color:#14110A}.btn-p:hover{background:var(--gold2);color:#14110A}
+.btn-o{background:transparent;color:var(--gold)}.btn-o:hover{background:#2A2416}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;padding-bottom:56px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 24px}
+.stat b{display:block;font-family:var(--serif);font-size:40px;font-weight:800;color:var(--gold);line-height:1.1}
+.stat span{color:var(--muted)}
+.tree{width:100%;max-width:380px;height:auto}
+.tree .tw{animation:tw 2.4s ease-in-out infinite alternate}
+.tree .tw:nth-child(2n){animation-delay:.8s}.tree .tw:nth-child(3n){animation-delay:1.6s}
+@keyframes tw{from{opacity:.55}to{opacity:1}}
+/* sections */
+section.s{padding-top:80px}
+.eyebrow{margin:0 0 8px;color:var(--gold);font-weight:700;letter-spacing:.1em;font-size:14px}
+h2{margin:0 0 12px;font-family:var(--serif);font-size:clamp(32px,4.4vw,44px);line-height:1.15}
+.intro{margin:0 0 28px;color:var(--muted);max-width:720px}
+.note{display:flex;gap:16px;align-items:flex-start;background:#2A2416;border:1px solid #5A4B2A;border-radius:14px;padding:20px 24px;margin-top:40px}
+.note p{margin:0;color:#F1E6CC}.note strong{color:var(--gold2)}
+.expert{display:flex;flex-direction:column;gap:16px;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:40px}
+.expert h2{white-space:nowrap;margin:0;font-size:clamp(36px,5vw,52px)}
+.expert .org{margin:0;color:var(--muted)}
+.expert blockquote{margin:4px 0 0;font-family:var(--serif);font-style:italic;font-size:20px;color:var(--gold2);max-width:720px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{border:1px solid var(--line2);border-radius:999px;padding:6px 14px;font-size:14px}
+.tabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:24px}
+.chip-btn{min-height:44px;padding:10px 18px;border-radius:999px;border:1px solid var(--line2);background:var(--card);color:var(--text);font-size:15px;font-weight:600;cursor:pointer}
+.chip-btn[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#14110A}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.card{text-align:left;cursor:pointer;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:20px;color:var(--text);display:flex;flex-direction:column;gap:8px;min-height:132px;transition:border-color .2s,transform .2s}
+.card:hover{transform:translateY(-2px);border-color:var(--line2)}
+.card.on{background:var(--card2);border-color:var(--gold)}
+.card .c{font-family:var(--mono);font-size:18px;font-weight:700;color:var(--gold)}
+.card .d{font-size:15px;color:var(--soft)}
+.card .t{margin-top:auto;font-size:13px;font-weight:700;color:#8FA197}
+.card.on .t{color:var(--gold)}
+.builder{display:flex;flex-wrap:wrap;gap:24px}
+.panel{flex:1 1 420px;min-width:0;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px;display:flex;flex-direction:column;gap:22px}
+.panel h3{margin:0 0 10px;font-size:16px}.panel h3 small{font-weight:400;color:var(--muted);font-size:14px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--line2);background:var(--card);color:var(--text);font-weight:700;cursor:pointer;font-family:var(--mono)}
+.opt small{display:block;font-family:'Be Vietnam Pro',sans-serif;font-weight:500;font-size:12px}
+.opt[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#14110A}
+.out{flex:1 1 460px;min-width:0;background:var(--bg2);border:1px solid var(--gold);border-radius:18px;padding:28px;display:flex;flex-direction:column;gap:16px}
+.out-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;font-weight:700;font-size:18px}
+.combo{font-family:var(--mono);font-size:15px;color:var(--gold);background:var(--card);border-radius:10px;padding:12px 14px;overflow-wrap:anywhere}
+.prompt{font-size:15px;color:#E6ECE6;white-space:pre-wrap;line-height:1.7;background:var(--card);border-radius:10px;padding:16px;overflow-wrap:anywhere;margin:0;font-family:inherit}
+.cur-code{font-family:var(--mono);font-size:22px;font-weight:700;color:var(--gold)}
+.hint{margin:0;font-size:14px;color:var(--muted)}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.box b{display:block;color:var(--gold);margin-bottom:6px}.box div{font-size:15px;color:var(--soft)}
+.head-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:28px}
+.samples{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:20px}
+.sample{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:12px}
+.sample header{display:flex;align-items:center;gap:12px}
+.sample .no{font-family:var(--serif);font-size:32px;font-weight:800;color:#E86A72;line-height:1}
+.sample h3{margin:0;font-size:20px}
+.sample .combo{font-size:14px;background:var(--bg2);padding:8px 12px;border-radius:8px}
+.sample p{margin:0;font-size:15px;color:var(--soft);font-style:italic}
+.sample .btn{margin-top:auto;align-self:flex-start;min-height:44px;padding:10px 18px}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.steps li{background:var(--card);border-top:4px solid var(--gold);border-radius:14px;padding:22px}
+.steps li:last-child{border-top-color:var(--red)}
+.steps b{display:block;font-family:var(--serif);font-size:30px;font-weight:800;color:var(--gold)}
+.steps li:last-child b{color:#E86A72}
+.steps strong{display:block;margin:4px 0 6px}.steps span{font-size:15px;color:var(--muted)}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:14px}
+table{width:100%;border-collapse:collapse;min-width:640px;font-size:15px}
+caption{caption-side:top;text-align:left;padding:0 0 12px;color:var(--muted);font-size:14px}
+thead tr{background:var(--card2)}
+th,td{text-align:left;padding:14px 20px;vertical-align:top}
+thead th{color:var(--gold2)}
+tbody tr{border-top:1px solid var(--line)}
+td{color:var(--soft)}
+tbody th{width:28%}
+.sw{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
+.sw i{display:inline-block;width:16px;height:16px;border-radius:4px;vertical-align:-3px;margin-right:6px}
+footer{margin-top:88px;background:var(--bg2);border-top:1px solid var(--line);text-align:center}
+footer .wrap{padding-top:56px;padding-bottom:56px;display:flex;flex-direction:column;align-items:center;gap:12px}
+footer .ft{font-family:var(--serif);font-size:clamp(26px,4vw,34px);font-weight:800}
+footer .sl{font-family:var(--serif);font-style:italic;font-size:18px;color:var(--gold)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(160%);opacity:0;visibility:hidden;background:var(--gold);color:#14110A;font-weight:700;padding:12px 22px;border-radius:999px;transition:transform .25s,opacity .25s,visibility .25s;z-index:60}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1;visibility:visible}
+.snow-tg{position:fixed;right:16px;bottom:16px;z-index:55;min-height:44px;padding:8px 14px;border-radius:999px;border:1px solid var(--line2);background:rgba(21,39,31,.9);color:var(--soft);font-size:13px;font-weight:600;cursor:pointer}
+@media (max-width:600px){.hero .wrap{padding-top:40px}.expert{padding:24px}.panel,.out{padding:20px}section.s{padding-top:60px}}
+</style>
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+
+<header class="hd">
+<div class="wrap">
+<a class="logo" href="#top">
+<svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><polygon points="16,3 26,17 20,17 28,28 4,28 12,17 6,17" fill="#2F7A55"/><circle cx="16" cy="3" r="2.5" fill="#E3C27A"/></svg>
+<span style="color:var(--text)">GISHue</span><span class="lt">Noel AI Pro</span>
+</a>
+<a class="me" href="#chuyen-gia" aria-label="GISHueAI – chuyên gia AI">
+<img src="assets/avatar-noel.jpg" alt="Ảnh chân dung Noel của GISHueAI" width="68" height="68">
+<b>GISHueAI</b>
+</a>
+<nav aria-label="Mục lục">
+<a href="#chuyen-gia">Chuyên gia</a>
+<a href="#ma-lenh">30 mã lệnh</a>
+<a href="#tao-prompt">Tạo prompt</a>
+<a href="#prompt-nen">Prompt nền</a>
+<a href="#prompt-mau">Prompt mẫu</a>
+<a href="#quy-trinh">Quy trình</a>
+<a href="#tieu-chuan">Tiêu chuẩn</a>
+</nav>
+</div>
+</header>
+
+<main id="top">
+<section class="hero">
+<div class="wrap">
+<div class="hero-l">
+<div class="pills">
+<span class="pill" style="background:var(--red2);color:#fff">30 MÃ LỆNH</span>
+<span class="pill" style="background:var(--card2)">6 NHÓM CHỦ ĐỀ</span>
+<span class="pill" style="background:#3A3220;color:var(--gold2)">ĐA NỀN TẢNG</span>
+</div>
+<h1>GISHue<br><span>Noel AI Pro</span> 2026</h1>
+<p class="lead">Bộ mã lệnh sáng tạo hình ảnh Giáng sinh bằng AI</p>
+<p class="sub">Tra cứu nhanh, kết hợp mã lệnh với tỷ lệ khung hình, phong cách và hiệu ứng để tạo ảnh Noel cho cá nhân, gia đình và truyền thông trên ChatGPT Image, Gemini/Nano Banana và Midjourney.</p>
+<p class="tagline">Sáng tạo – Cá nhân hóa – Lan tỏa sắc màu Giáng sinh</p>
+<div class="cta">
+<a class="btn btn-p" href="#tao-prompt">Tạo prompt ngay</a>
+<a class="btn btn-o" href="#ma-lenh">Xem 30 mã lệnh</a>
+</div>
+</div>
+<div class="hero-r">
+<svg class="tree" viewBox="0 0 360 420" aria-hidden="true">
+<circle cx="180" cy="200" r="170" fill="#13261D"/>
+<polygon points="180,40 250,150 215,150 280,250 235,250 305,360 55,360 125,250 80,250 145,150 110,150" fill="#1F5C40"/>
+<polygon points="180,40 250,150 215,150 280,250 235,250 305,360 180,360" fill="#2F7A55"/>
+<rect x="160" y="360" width="40" height="36" rx="4" fill="#6B4A2B"/>
+<polygon class="tw" points="180,10 188,30 210,30 192,42 199,63 180,50 161,63 168,42 150,30 172,30" fill="#E3C27A"/>
+<g><circle class="tw" cx="150" cy="140" r="9" fill="#C8323C"/><circle class="tw" cx="215" cy="200" r="10" fill="#E3C27A"/><circle class="tw" cx="130" cy="235" r="10" fill="#E3C27A"/><circle class="tw" cx="240" cy="290" r="11" fill="#C8323C"/><circle class="tw" cx="110" cy="320" r="10" fill="#C8323C"/><circle class="tw" cx="190" cy="300" r="9" fill="#F4EFE6"/><circle class="tw" cx="175" cy="110" r="7" fill="#F4EFE6"/></g>
+<path d="M118 172 Q180 196 238 168 M95 272 Q180 300 262 268" stroke="#F5DFA8" stroke-width="3" fill="none" stroke-dasharray="2 9" stroke-linecap="round"/>
+<rect x="40" y="370" width="54" height="40" rx="5" fill="#C8323C"/><rect x="63" y="370" width="8" height="40" fill="#E3C27A"/>
+<rect x="268" y="376" width="50" height="34" rx="5" fill="#E3C27A"/><rect x="289" y="376" width="8" height="34" fill="#C8323C"/>
+</svg>
+</div>
+</div>
+<div class="wrap stats">
+<div class="stat"><b>30</b><span>mã lệnh theo quy ước GISHue</span></div>
+<div class="stat"><b>6</b><span>nhóm chủ đề sáng tạo</span></div>
+<div class="stat"><b>17</b><span>tham số tỷ lệ, phong cách, hiệu ứng</span></div>
+<div class="stat"><b>6</b><span>prompt mẫu chuyên sâu</span></div>
+</div>
+</section>
+
+<div class="wrap">
+<div class="note">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#E3C27A" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="flex:none;margin-top:2px"><circle cx="12" cy="12" r="10"/><line x1="12" y1="11" x2="12" y2="17"/><line x1="12" y1="7" x2="12" y2="7.5"/></svg>
+<p><strong>Lưu ý:</strong> Các mã /noel… là tên gọi tắt theo quy ước GISHue, không phải slash command có sẵn trong các nền tảng AI. Khi dùng, hãy nhập mã lệnh kèm yêu cầu hoặc sao chép prompt tương ứng vào công cụ tạo ảnh.</p>
+</div>
+</div>
+
+<section class="s wrap" id="chuyen-gia">
+<div class="expert">
+<p class="eyebrow" style="margin:0">CHUYÊN GIA AI · TÁC GIẢ BỘ MÃ LỆNH</p>
+<h2>GISHue<span>AI</span></h2>
+<p class="org">Viện Chuyển đổi số và Học liệu, Đại học Huế</p>
+<p style="margin:0;color:var(--soft);max-width:720px">Chuyên gia về công nghệ địa không gian, GIS, viễn thám, GeoAI và trí tuệ nhân tạo; báo cáo viên các chương trình đào tạo năng lực số và ứng dụng AI cho cán bộ, giảng viên, giáo viên và cộng đồng.</p>
+<blockquote>“AI không thay thế con người; AI giúp con người suy nghĩ, sáng tạo, học tập, nghiên cứu, ra quyết định và hành động hiệu quả hơn.”</blockquote>
+<div class="chips"><span>GeoAI</span><span>GIS và viễn thám</span><span>AI tạo sinh</span><span>Năng lực số</span><span>Chuyển đổi số</span></div>
+</div>
+</section>
+
+<section class="s wrap" id="ma-lenh">
+<p class="eyebrow">01 · DANH MỤC</p>
+<h2>30 mã lệnh trong 6 nhóm chủ đề</h2>
+<p class="intro">Chọn nhóm, bấm vào một mã để đưa vào khung tạo prompt bên dưới.</p>
+<div class="tabs" id="tabs" role="group" aria-label="Nhóm chủ đề"></div>
+<div class="cards" id="cards"></div>
+</section>
+
+<section class="s wrap" id="tao-prompt">
+<p class="eyebrow">02 · BỘ THAM SỐ MỞ RỘNG</p>
+<h2>Ghép mã lệnh thành prompt hoàn chỉnh</h2>
+<p class="intro">Kết hợp mã lệnh chính với tỷ lệ khung hình, phong cách và hiệu ứng. Prompt được ghép sẵn theo chuẩn GISHue Noel 2026 để dán vào công cụ tạo ảnh.</p>
+<div class="builder">
+<div class="panel">
+<div>
+<div style="font-size:14px;color:var(--muted);margin-bottom:6px">Mã lệnh đang chọn</div>
+<div class="cur-code" id="curCode"></div>
+<div style="font-size:15px;color:var(--soft)" id="curDesc"></div>
+</div>
+<div><h3>Tỷ lệ khung hình</h3><div class="opts" id="ratios" role="group" aria-label="Tỷ lệ khung hình"></div></div>
+<div><h3>Phong cách <small>(chọn nhiều)</small></h3><div class="opts" id="styles" role="group" aria-label="Phong cách"></div></div>
+<div><h3>Hiệu ứng <small>(chọn nhiều)</small></h3><div class="opts" id="effects" role="group" aria-label="Hiệu ứng"></div></div>
+</div>
+<div class="out">
+<div class="out-h"><span>Prompt của bạn</span><button type="button" class="btn btn-p" id="copyBuilt" style="min-height:44px;padding:10px 20px">Sao chép prompt</button></div>
+<div class="combo" id="combo"></div>
+<pre class="prompt" id="prompt"></pre>
+<p class="hint">Bổ sung mô tả nhân vật, trang phục, bối cảnh và chữ cần xuất hiện trước khi tạo ảnh.</p>
+</div>
+</div>
+</section>
+
+<section class="s wrap" id="prompt-nen">
+<p class="eyebrow">03 · PROMPT NỀN</p>
+<div class="head-row">
+<div style="flex:1 1 520px;min-width:0">
+<h2>Prompt nền chuẩn GISHue Noel 2026</h2>
+<p class="intro" style="margin:0">Dùng làm phần chỉ dẫn chung; bổ sung chủ thể, bối cảnh và phong cách theo từng mã lệnh.</p>
+</div>
+<button type="button" class="btn btn-o" id="copyBase">Sao chép prompt nền</button>
+</div>
+<div class="grid3" id="base"></div>
+</section>
+
+<section class="s wrap" id="prompt-mau">
+<p class="eyebrow">04 · PROMPT MẪU</p>
+<h2>Sáu prompt mẫu chuyên sâu</h2>
+<p class="intro">Sao chép và dùng ngay, hoặc thay chủ thể và bối cảnh cho phù hợp.</p>
+<div class="samples" id="samples"></div>
+</section>
+
+<section class="s wrap" id="quy-trinh">
+<p class="eyebrow">05 · QUY TRÌNH</p>
+<h2>5 bước sử dụng đề xuất</h2>
+<ol class="steps" style="margin-top:28px">
+<li><b>1</b><strong>Chọn mã lệnh</strong><span>Xác định loại ảnh: chân dung, poster, ảnh sản phẩm hay phong cảnh.</span></li>
+<li><b>2</b><strong>Chuẩn bị ảnh tham chiếu</strong><span>Cần giữ nhận diện khuôn mặt hoặc sản phẩm thì tải ảnh gốc chất lượng tốt lên.</span></li>
+<li><b>3</b><strong>Kết hợp tham số</strong><span>Chọn tỷ lệ khung hình, phong cách và hiệu ứng theo mục đích sử dụng.</span></li>
+<li><b>4</b><strong>Bổ sung nội dung</strong><span>Mô tả nhân vật, trang phục, bối cảnh, ánh sáng, bố cục và chữ cần có.</span></li>
+<li><b>5</b><strong>Tạo và kiểm duyệt</strong><span>Kiểm tra khuôn mặt, bàn tay, vật thể, chính tả, logo, bố cục, tỷ lệ trước khi dùng.</span></li>
+</ol>
+</section>
+
+<section class="s wrap" id="tieu-chuan">
+<p class="eyebrow">06 · CHẤT LƯỢNG</p>
+<h2 style="margin-bottom:28px">Tiêu chuẩn chất lượng và nhận diện</h2>
+<div class="tbl">
+<table>
+<caption>Bảng 1. Tiêu chuẩn chất lượng và nhận diện GISHue Noel AI Pro 2026</caption>
+<thead><tr><th scope="col">Tiêu chí</th><th scope="col">Quy định / Khuyến nghị</th></tr></thead>
+<tbody>
+<tr><th scope="row">Nhận diện thương hiệu</th><td>Ưu tiên phong cách hiện đại, sáng tạo, thẩm mỹ cao. Chỉ chèn chữ ký hoặc logo GISHue khi người dùng yêu cầu.</td></tr>
+<tr><th scope="row">Bảo toàn khuôn mặt</th><td>Khi có ảnh tham chiếu, giữ đặc điểm nhận diện, tỷ lệ khuôn mặt và biểu cảm tự nhiên; không tự ý thay đổi danh tính.</td></tr>
+<tr><th scope="row">Màu sắc</th><td><div class="sw"><span><i style="background:#C8323C"></i>Đỏ Giáng sinh</span><span><i style="background:#2F7A55"></i>Xanh emerald</span><span><i style="background:#E3C27A"></i>Vàng champagne</span><span><i style="background:#F7F7F2"></i>Trắng tuyết</span><span>– có thể điều chỉnh theo concept.</span></div></td></tr>
+<tr><th scope="row">Chữ tiếng Việt</th><td>Chỉ yêu cầu AI tạo chữ khi thật cần. Kiểm tra kỹ dấu tiếng Việt trước khi xuất bản; có thể thêm chữ ở khâu hậu kỳ.</td></tr>
+<tr><th scope="row">Tính nhất quán</th><td>Với bộ ảnh nhiều cảnh, giữ cùng nhân vật, trang phục, đạo cụ, bối cảnh và hướng ánh sáng bằng ảnh tham chiếu hoặc mô tả cố định.</td></tr>
+<tr><th scope="row">Bản quyền và quyền sử dụng</th><td>Chỉ dùng ảnh, logo, chân dung và tài sản thương hiệu khi có quyền hoặc được phép sử dụng.</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="wrap">
+<div class="ft">GISHue <span style="color:var(--gold)">Noel AI Pro</span> 2026</div>
+<div class="sl">Sáng tạo không giới hạn – Lan tỏa sắc màu Giáng sinh</div>
+<a href="#top" style="margin-top:12px;color:var(--muted);font-size:14px">Về đầu trang</a>
+</div>
+</footer>
+
+<button type="button" class="snow-tg" id="snowTg" aria-pressed="true">❄ Tắt tuyết</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+'use strict';
+var GROUPS=[
+{name:'Chân dung Noel',items:[['/noelportrait','Chân dung cá nhân phong cách Noel sang trọng.','An elegant luxury Christmas portrait of the subject'],['/noelselfie','Ảnh selfie Giáng sinh thời trang.','A stylish fashionable Christmas selfie'],['/noelcouple','Ảnh đôi tình yêu mùa Giáng sinh.','A romantic Christmas couple photo'],['/noelfamily','Ảnh gia đình sum vầy bên cây thông.','A warm family reunion photo beside a decorated Christmas tree'],['/noelkids','Ảnh trẻ em phong cách Noel đáng yêu.','An adorable Christmas-themed photo of children'],['/noelfashion','Ảnh thời trang mùa đông cao cấp.','A high-end winter fashion editorial photo with Christmas mood']]},
+{name:'Chibi và 3D',items:[['/noelchibi','Nhân vật chibi 3D đáng yêu.','An adorable 3D chibi Christmas character'],['/noelpixar','Phong cách hoạt hình 3D điện ảnh.','A cinematic 3D animated-film style Christmas scene'],['/noelavatar3d','Avatar Noel 3D cá nhân hóa.','A personalized 3D Christmas avatar'],['/noeltoy','Mô hình nhân vật Noel dạng đồ chơi.','A collectible toy figure of a Christmas character'],['/noeldoll','Nhân vật búp bê Giáng sinh.','A charming Christmas doll character'],['/noelminiature','Thế giới Noel thu nhỏ.','A detailed miniature Christmas world diorama']]},
+{name:'Poster và thiết kế',items:[['/noelposter','Poster Giáng sinh chuyên nghiệp.','A professional Christmas poster design'],['/noelcard','Thiệp chúc mừng Giáng sinh.','An elegant Christmas greeting card design'],['/noel2026','Poster Merry Christmas 2026.','A Merry Christmas 2026 poster with the exact headline "MERRY CHRISTMAS 2026"'],['/noelbanner','Banner truyền thông Noel.','A Christmas communication banner design'],['/noeltypography','Nghệ thuật chữ 3D Noel.','Festive 3D Christmas typography art'],['/noelinfographic','Infographic chủ đề Giáng sinh.','A clean Christmas-themed infographic layout']]},
+{name:'Quảng cáo và thương hiệu',items:[['/noelads','Ảnh quảng cáo sản phẩm mùa Noel.','A Christmas season product advertising image'],['/noelcoffee','Quảng cáo cà phê Giáng sinh.','A premium Christmas coffee advertising photograph'],['/noelproduct','Chụp ảnh sản phẩm concept Noel.','A Christmas-concept product photograph'],['/noelbrand','Thiết kế truyền thông thương hiệu Noel.','A Christmas brand communication visual'],['/noelcommercial','Hình ảnh quảng cáo thương mại cao cấp.','A high-end commercial Christmas advertising visual']]},
+{name:'Không gian và phong cảnh',items:[['/noelwonderland','Thế giới thần tiên Giáng sinh.','A magical Christmas wonderland'],['/noelvillage','Ngôi làng Noel phủ tuyết.','A snow-covered Christmas village'],['/noelinterior','Không gian nội thất Giáng sinh.','A cozy Christmas interior space'],['/noelstreet','Phố Giáng sinh lung linh.','A sparkling Christmas street at dusk'],['/noelnight','Đêm Giáng sinh huyền ảo.','A mystical Christmas night scene']]},
+{name:'Sáng tạo điện ảnh',items:[['/noelcinema','Hình ảnh Giáng sinh phong cách điện ảnh.','A cinematic Christmas film still'],['/noelstoryboard','Bộ ảnh storyboard kể chuyện Noel.','A Christmas storytelling storyboard sequence with consistent characters']]}
+];
+var RATIOS=[['4:5','Facebook, Instagram dọc'],['9:16','Story, TikTok, Reels'],['1:1','Avatar, bài vuông'],['16:9','Banner, slide, video']];
+var STYLES=[['/luxury','Sang trọng, cao cấp','luxurious premium look'],['/cinematic','Phong cách điện ảnh','cinematic lighting and film-still composition'],['/photoreal','Chân thực như ảnh chụp','photorealistic, like a real photograph'],['/3d','Thiết kế 3D','polished 3D render'],['/chibi','Hoạt hình chibi','cute chibi cartoon style'],['/vintage','Cổ điển','vintage classic Christmas style'],['/minimal','Tối giản','minimal clean design'],['/futuristic','Công nghệ tương lai','futuristic technology aesthetic']];
+var EFFECTS=[['/snowfall','Tuyết rơi','gentle falling snow'],['/goldenlight','Ánh sáng vàng ấm','warm golden light'],['/bokeh','Đốm sáng hậu cảnh','sparkling bokeh lights in the background'],['/glow','Phát sáng','soft luminous glow'],['/8k','Độ chi tiết cao','extremely high detail, 8K quality']];
+var BASE=[['Mục tiêu','Create a stunning Christmas 2026 visual artwork with premium cinematic quality.'],['Phong cách','Luxury Christmas aesthetic, cinematic lighting, photorealistic details, sophisticated composition, beautiful festive atmosphere.'],['Bối cảnh','Beautifully decorated Christmas trees, glowing fairy lights, snowflakes, elegant ornaments, wrapped gifts, warm golden illumination and magical winter atmosphere.'],['Bảng màu','Christmas red, emerald green, champagne gold, snow white.'],['Chất lượng','Ultra-detailed, realistic textures, professional photography, high visual quality, balanced lighting, depth of field.'],['Bố cục','Professional visual hierarchy, aesthetically balanced layout, premium commercial photography.'],['Bảo toàn danh tính',"When a reference portrait is uploaded, preserve the original person's facial identity, facial proportions and recognizable features. Do not arbitrarily change the face."],['Chữ trong ảnh','If text is requested, use accurate Vietnamese spelling and diacritics. Do not generate random or meaningless text.'],['Yêu cầu loại trừ','Avoid distorted faces, extra fingers, incorrect anatomy, blurry details, unwanted logos, watermarks and misspelled text.']];
+var SAMPLES=[['01','Chân dung Noel cao cấp','/noelportrait /luxury /cinematic /snowfall 4:5',"Create a premium cinematic Christmas portrait based on the uploaded reference photo. Preserve the person's recognizable facial identity and facial proportions. Dress the subject in elegant winter clothing, with a softly snowing forest, warm golden bokeh lights and refined festive decorations. Professional portrait photography, natural skin texture, realistic lighting, sophisticated composition, vertical 4:5. No text, no watermark."],['02','Chibi Noel 3D','/noelchibi /3d /snowfall 4:5','Create an adorable high-quality 3D chibi Christmas character with a large expressive head, sparkling eyes and a joyful expression. Dress the character in a festive Santa-inspired winter outfit. Add snowflakes, wrapped gifts and a decorated Christmas tree. Detailed 3D materials, soft cinematic lighting, polished render, vertical 4:5.'],['03','Poster Merry Christmas 2026','/noel2026 /luxury /goldenlight 4:5','Design an elegant Christmas 2026 greeting poster. Feature a beautifully illuminated Christmas tree, gold ornaments, wrapped gifts and a refined red, emerald green and champagne-gold palette. Place the exact headline "MERRY CHRISTMAS 2026" clearly and correctly. Premium graphic design, strong visual hierarchy, balanced negative space, vertical 4:5.'],['04','Quảng cáo cà phê Noel','/noelcoffee /commercial /cinematic 4:5','Create a premium Christmas coffee advertising photograph. Show an elegant steaming cup of freshly brewed coffee as the hero product, with subtle Christmas ornaments, pine branches, warm fairy lights and a cozy festive atmosphere. Commercial studio lighting, realistic steam, rich product detail, premium composition, vertical 4:5. Keep packaging and any supplied brand marks accurate.'],['05','Noel công nghệ','/noeltech /futuristic /glow 9:16','Create a futuristic Christmas scene featuring a luminous holographic Christmas tree, cyan and electric-blue neon accents, subtle digital particles and elegant data-inspired light trails. Sophisticated technology aesthetic, immersive depth, cinematic glow, high detail, vertical 9:16. Avoid random text and logos.'],['06','Thế giới Noel','/noelwonderland /cinematic /snowfall 9:16','Create a magical cinematic Christmas wonderland: a charming snow-covered village, warm glowing windows, a grand decorated Christmas tree and gentle snowfall under a deep winter night sky. Rich atmospheric depth, inviting golden light, realistic snow textures, enchanting film-still composition, vertical 9:16. No text, no watermark.']];
+
+var st={group:0,code:'/noelportrait',ratio:'4:5',styles:['/luxury','/cinematic'],effects:['/snowfall']};
+var $=function(id){return document.getElementById(id)};
+function el(tag,attrs,html){var e=document.createElement(tag);for(var k in attrs){if(k==='on')e.addEventListener('click',attrs[k]);else e.setAttribute(k,attrs[k])}if(html!=null)e.innerHTML=html;return e}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+var ALL=[].concat.apply([],GROUPS.map(function(g){return g.items}));
+
+var toastT;
+function toast(msg){var t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(function(){t.classList.remove('show')},1800)}
+function copy(text,btn){
+  var done=function(){toast('Đã sao chép vào bộ nhớ tạm');if(btn){var o=btn.textContent;btn.textContent='Đã sao chép ✓';setTimeout(function(){btn.textContent=o},1600)}};
+  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(text).then(done,function(){fallback(text);done()})}else{fallback(text);done()}
+}
+function fallback(text){var ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(ta)}
+
+function renderTabs(){var w=$('tabs');w.innerHTML='';GROUPS.forEach(function(g,i){w.appendChild(el('button',{type:'button','class':'chip-btn','aria-pressed':String(i===st.group),on:function(){st.group=i;renderTabs();renderCards()}},esc(String(i+1).padStart(2,'0')+' · '+g.name+' ('+g.items.length+')')))})}
+function renderCards(){var w=$('cards');w.innerHTML='';GROUPS[st.group].items.forEach(function(it){var on=it[0]===st.code;w.appendChild(el('button',{type:'button','class':'card'+(on?' on':''),'aria-pressed':String(on),on:function(){st.code=it[0];renderCards();renderBuilder();if(window.innerWidth<900)$('tao-prompt').scrollIntoView({behavior:'smooth'})}},'<span class="c">'+esc(it[0])+'</span><span class="d">'+esc(it[1])+'</span><span class="t">'+(on?'✓ Đang dùng trong prompt':'Bấm để chọn')+'</span>'))})}
+function opts(id,list,isOn,click,small){var w=$(id);w.innerHTML='';list.forEach(function(x){w.appendChild(el('button',{type:'button','class':'opt',title:x[1],'aria-pressed':String(isOn(x[0])),on:function(){click(x[0])}},esc(x[0])+(small?'<small>'+esc(x[1])+'</small>':'')))})}
+function toggle(arr,v){var i=arr.indexOf(v);if(i>=0)arr.splice(i,1);else arr.push(v)}
+function build(){
+  var cur=ALL.filter(function(i){return i[0]===st.code})[0]||ALL[0];
+  var sE=STYLES.filter(function(x){return st.styles.indexOf(x[0])>=0}).map(function(x){return x[2]});
+  var eE=EFFECTS.filter(function(x){return st.effects.indexOf(x[0])>=0}).map(function(x){return x[2]});
+  var combo=[st.code].concat(st.styles,st.effects,[st.ratio]).join(' ');
+  var p=[cur[2]+', Christmas 2026.'];
+  if(sE.length)p.push('Style: '+sE.join(', ')+'.');
+  if(eE.length)p.push('Effects: '+eE.join(', ')+'.');
+  p.push('Decorated Christmas trees, glowing fairy lights, elegant ornaments and wrapped gifts. Palette: Christmas red, emerald green, champagne gold, snow white.');
+  p.push('Ultra-detailed, realistic textures, balanced lighting, depth of field, professional visual hierarchy. Aspect ratio '+st.ratio+'.');
+  p.push("If a reference photo is uploaded, preserve the person's facial identity and proportions. If text is requested, use accurate Vietnamese spelling and diacritics.");
+  p.push('Avoid distorted faces, extra fingers, incorrect anatomy, blurry details, unwanted logos, watermarks and misspelled text.');
+  return {cur:cur,combo:combo,prompt:p.join('\n')};
+}
+function renderBuilder(){
+  var b=build();$('curCode').textContent=st.code;$('curDesc').textContent=b.cur[1];$('combo').textContent=b.combo;$('prompt').textContent=b.prompt;
+  opts('ratios',RATIOS,function(v){return v===st.ratio},function(v){st.ratio=v;renderBuilder()},true);
+  opts('styles',STYLES,function(v){return st.styles.indexOf(v)>=0},function(v){toggle(st.styles,v);renderBuilder()});
+  opts('effects',EFFECTS,function(v){return st.effects.indexOf(v)>=0},function(v){toggle(st.effects,v);renderBuilder()});
+}
+$('copyBuilt').addEventListener('click',function(){var b=build();copy(b.combo+'\n\n'+b.prompt,this)});
+$('copyBase').addEventListener('click',function(){copy(BASE.map(function(b){return b[1]}).join('\n'),this)});
+BASE.forEach(function(b){$('base').appendChild(el('div',{'class':'box'},'<b>'+esc(b[0])+'</b><div>'+esc(b[1])+'</div>'))});
+SAMPLES.forEach(function(s){
+  var a=el('article',{'class':'sample'},'<header><span class="no">'+s[0]+'</span><h3>'+esc(s[1])+'</h3></header><div class="combo">'+esc(s[2])+'</div><p>'+esc(s[3])+'</p>');
+  var btn=el('button',{type:'button','class':'btn btn-o'},'Sao chép prompt');btn.addEventListener('click',function(){copy(s[3],btn)});a.appendChild(btn);$('samples').appendChild(a);
+});
+renderTabs();renderCards();renderBuilder();
+
+/* ---------- Snowfall ---------- */
+var cv=$('snow'),ctx=cv.getContext('2d'),flakes=[],W=0,H=0,dpr=1,raf=0,last=0;
+var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var on=!reduce;
+try{if(localStorage.getItem('gishue-snow')==='off')on=false}catch(e){}
+function size(){dpr=Math.min(window.devicePixelRatio||1,2);W=window.innerWidth;H=window.innerHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);var n=Math.round(Math.min(160,Math.max(50,W*H/9000)));while(flakes.length<n)flakes.push(mk(true));flakes.length=n}
+function mk(any){var r=Math.random()*2.6+0.8;return{x:Math.random()*W,y:any?Math.random()*H:-10,r:r,vy:r*0.35+0.3,sw:Math.random()*Math.PI*2,ss:Math.random()*0.02+0.005,a:Math.random()*0.5+0.4}}
+function tick(t){
+  var dt=last?Math.min((t-last)/16.7,3):1;last=t;ctx.clearRect(0,0,W,H);
+  for(var i=0;i<flakes.length;i++){var f=flakes[i];f.sw+=f.ss*dt;f.y+=f.vy*dt;f.x+=Math.sin(f.sw)*0.5*dt;
+    if(f.y>H+10){flakes[i]=mk(false);continue}if(f.x>W+10)f.x=-10;if(f.x<-10)f.x=W+10;
+    ctx.beginPath();ctx.fillStyle='rgba(255,255,255,'+f.a+')';ctx.arc(f.x,f.y,f.r,0,6.283);ctx.fill()}
+  raf=requestAnimationFrame(tick)}
+function start(){if(raf)return;cv.style.display='';last=0;raf=requestAnimationFrame(tick)}
+function stop(){cancelAnimationFrame(raf);raf=0;ctx.clearRect(0,0,W,H);cv.style.display='none'}
+function setBtn(){var b=$('snowTg');b.setAttribute('aria-pressed',String(on));b.textContent=on?'❄ Tắt tuyết':'❄ Bật tuyết'}
+$('snowTg').addEventListener('click',function(){on=!on;try{localStorage.setItem('gishue-snow',on?'on':'off')}catch(e){}on?start():stop();setBtn()});
+window.addEventListener('resize',size);
+document.addEventListener('visibilitychange',function(){if(document.hidden)stop();else if(on)start()});
+size();setBtn();if(on)start();else cv.style.display='none';
+})();
+</script>
+</body>
+</html>
