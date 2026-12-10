@@ -43,6 +43,9 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #ffc5
 .dd .menu.wide{min-width:300px}
 @media(max-width:600px){nav[aria-label="Mục lục"]{position:relative}.dd{position:static}.dd .menu,.dd .menu.wide{left:0;right:0;min-width:0}}
 .crs{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+.new-badge{background:#d7101f;color:#fff;font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:2px 7px;border-radius:999px;line-height:1.4;box-shadow:0 0 0 0 rgba(215,16,31,.55);animation:nb 1.8s ease-out infinite}
+@keyframes nb{0%{box-shadow:0 0 0 0 rgba(215,16,31,.55)}70%{box-shadow:0 0 0 8px rgba(215,16,31,0)}100%{box-shadow:0 0 0 0 rgba(215,16,31,0)}}
+@media (prefers-reduced-motion:reduce){.new-badge{animation:none}}
 </style>
 </head>
 <body>
@@ -54,6 +57,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #ffc5
 <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px">
 <img src="assets/logo.jpg" alt="Đại học Huế – Viện Chuyển đổi số và Học liệu" style="width: min(560px, 100%); height: auto">
 <nav aria-label="Mục lục" style="display: flex; flex-wrap: wrap; gap: 4px; font-size: 15px; font-weight: 600">
+<a href="prompt-ai/" style="color: #10142a; text-decoration: none; padding: 10px 12px; border-radius: 10px; display: inline-flex; align-items: center; gap: 6px">Prompt AI <span class="new-badge">New</span></a>
 <a href="#cong-cu" style="color: #10142a; text-decoration: none; padding: 10px 12px; border-radius: 10px">Công cụ AI</a>
 <a href="#chuan-bi" style="color: #10142a; text-decoration: none; padding: 10px 12px; border-radius: 10px">Chuẩn bị</a>
 <a href="#ca-nhan-hoa" style="color: #10142a; text-decoration: none; padding: 10px 12px; border-radius: 10px">Cá nhân hóa</a>
