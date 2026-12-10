@@ -294,6 +294,15 @@ details{margin-top:20px;color:var(--mute);font-size:14px}
 .pnf{display:none;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 12px;font-size:15px}
 .pnf.show{display:flex}
 .pnf button{min-height:36px;padding:0 14px}
+.sch td.st-done{background:#f4f5f4}.sch td.st-done>*{opacity:.55;filter:grayscale(1)}.sch td.st-done>.stb{opacity:1;filter:none}
+.sch td.st-live{background:#fff4f2;box-shadow:inset 3px 0 0 var(--red)}
+.sch tr.done td{background:#f4f5f4}.sch tr.done td>*{opacity:.55;filter:grayscale(1)}.sch tr.done td>.stb{opacity:1;filter:none}
+.stb{display:inline-flex;align-items:center;gap:5px;margin:0 0 6px;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap}
+.stb.done{background:#e2e8e4;color:#3f5a4a;border:1px solid #c5d3ca}
+.stb.live{background:var(--red);color:#fff}.stb.live:before{content:"";width:7px;height:7px;border-radius:50%;background:#fff;animation:stp 1.2s infinite}
+.stb.next{background:#eef4ff;color:#1d4ed8;border:1px solid #bfd3fb}
+@keyframes stp{50%{opacity:.25}}
+.stleg{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:0 0 12px;font-size:13px;color:var(--mute)}.stleg .stb{margin:0}
 .sch .dp{display:block;margin-top:6px;font-size:13px;color:var(--mute);font-style:italic}
 .gvg{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
 .gvc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:10px;border-top:5px solid var(--red)}
@@ -311,6 +320,7 @@ details{margin-top:20px;color:var(--mute);font-size:14px}
 <div class="wrap">
   <div class="lich-hd"><h2 class="ttl">Lịch tập huấn</h2><a class="lich-btn" href="https://drive.google.com/file/d/1d1htTHfOsIfYpUDbxDZkAUnKG9444WsO/view?usp=sharing" target="_blank" rel="noopener noreferrer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14M5 17a2 2 0 1 0 4 0M15 17a2 2 0 1 0 4 0M3 17v-5l2-5h11l3 5h2v5"/><path d="M3 12h18"/></svg>Lệnh điều xe</a></div>
   <p class="pnf" id="pnf" aria-live="polite"><span id="pnft"></span><button type="button" id="pnfx">Bỏ lọc</button></p>
+  <p class="stleg" id="stleg"></p>
   <div class="scroll"><table class="sch"><thead><tr><th>STT</th><th>Khu vực / Địa điểm tập huấn</th><th>Đợt 1</th><th>Đợt 2</th></tr></thead><tbody id="schb"></tbody></table></div>
 </div>
 </section>
@@ -486,7 +496,15 @@ const provOf=r=>r.reg.split("–").pop().trim();
 /* Tạm hoãn: các tỉnh chưa hoàn tất kế hoạch tập huấn (xóa tên tỉnh khỏi PAUSED để mở lại) */
 const PAUSED=["Nghệ An","Quảng Ngãi"],isPausedR=r=>PAUSED.includes(provOf(r)),isPausedL=i=>PAUSED.some(p=>LOCS[i].toUpperCase().includes(p.toUpperCase()));
 $("#hvbtns").innerHTML=SCHED.map((r,i)=>{const u=NOP[i+1],c=PROVC[provOf(r)]||"#d7101f";return isPausedR(r)?`<span class="paused" title="Tạm hoãn – đang hoàn tất kế hoạch" style="--pc:${c}"><b>${i+1}</b><span style="all:unset">${esc(r.reg)}<small>Tạm hoãn</small></span></span>`:u?`<a href="${esc(u)}" target="_blank" rel="noopener noreferrer" style="--pc:${c}"><b>${i+1}</b><span style="all:unset">${esc(r.reg)}</span></a>`:`<span title="Link nộp bài đang cập nhật" style="--pc:${c}"><b>${i+1}</b><span style="all:unset">${esc(r.reg)}<small>Đang cập nhật</small></span></span>`}).join("");
-$("#schb").innerHTML=SCHED.map((r,i)=>`<tr${isPausedR(r)?' class="paused"':""}><td>${i+1}</td><td><span class="reg">${esc(r.reg)}</span><br>${esc(r.dd)}${isPausedR(r)?'<br><span class="pz">Tạm hoãn – đang hoàn tất kế hoạch</span>':""}</td><td>${wv(r.d1,r.dp1)}</td><td>${wv(r.d2,r.dp2)}</td></tr>`).join("");
+/* Trạng thái đợt theo ngày dạy (theo đồng hồ máy người xem; thử ngày khác bằng ?today=2026-12-15): đã qua / đang diễn ra / sắp tới (≤3 ngày) */
+const TODAY=(()=>{const q=new URLSearchParams(location.search).get("today"),d=q?new Date(q+"T12:00:00"):new Date();return new Date(d.getFullYear(),d.getMonth(),d.getDate())})();
+const wRange=a=>{let lo=null,hi=null;a.forEach(x=>{const m=String(x[0]).match(/(\d+)(?:\s*[–-]\s*(\d+))?\/(\d+)/);if(!m)return;const s=new Date(2026,m[3]-1,+m[1]),e=new Date(2026,m[3]-1,+(m[2]||m[1]));if(!lo||s<lo)lo=s;if(!hi||e>hi)hi=e});return[lo,hi]};
+const wSt=a=>{const[lo,hi]=wRange(a);if(!lo)return"";if(TODAY>hi)return"done";if(TODAY>=lo)return"live";return(lo-TODAY)/864e5<=3?"next":""};
+const STB={done:'<span class="stb done">✓ Đã tập huấn</span>',live:'<span class="stb live">Đang diễn ra</span>',next:'<span class="stb next">Sắp diễn ra</span>'};
+$("#stleg").innerHTML=`Trạng thái tính theo ngày hôm nay (${TODAY.toLocaleDateString("vi-VN")}): ${STB.live} ${STB.next} ${STB.done}`;
+$("#schb").innerHTML=SCHED.map((r,i)=>{const pz=isPausedR(r),s1=pz?"":wSt(r.d1),s2=pz?"":wSt(r.d2),all=s1==="done"&&s2==="done";
+  const cell=(a,dp,st)=>`<td${st&&!all?` class="st-${st}"`:""}>${st&&!all?STB[st]:""}${wv(a,dp)}</td>`;
+  return`<tr${pz?' class="paused"':all?' class="done"':""}><td>${i+1}</td><td>${all?'<span class="stb done">✓ Đã hoàn thành 2 đợt</span><br>':""}<span class="reg">${esc(r.reg)}</span><br>${esc(r.dd)}${pz?'<br><span class="pz">Tạm hoãn – đang hoàn tất kế hoạch</span>':""}</td>${cell(r.d1,r.dp1,s1)}${cell(r.d2,r.dp2,s2)}</tr>`}).join("");
 let pSel=null;const pApply=()=>{$$("#schb tr").forEach(tr=>tr.classList.toggle("dim",pSel!==null&&!tr.querySelector(`.pn[data-p="${pSel}"]`)));$$("#schb .pn").forEach(b=>b.classList.toggle("on",b.dataset.p===pSel));const f=$("#pnf");f.classList.toggle("show",pSel!==null);if(pSel!==null){const n=$$("#schb tr").filter(tr=>!tr.classList.contains("dim")).length,nm=Object.keys(PCOL).find(k=>String(PCOL[k])===pSel);$("#pnft").innerHTML=`Đang xem lịch của <b>${esc(nm)}</b>: ${n} lớp.`}};
 $("#schb").addEventListener("click",e=>{const b=e.target.closest(".pn");if(!b)return;pSel=pSel===b.dataset.p?null:b.dataset.p;pApply()});
 $("#pnfx").onclick=()=>{pSel=null;pApply()};
