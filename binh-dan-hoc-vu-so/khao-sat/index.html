@@ -641,19 +641,28 @@ function bcf(a,b,x){const T=1e-30,qab=a+b,qap=a+1,qam=a-1;let c=1,d=1-qab*x/qap;
 function ibeta(a,b,x){if(x<=0)return 0;if(x>=1)return 1;const bt=Math.exp(lgam(a+b)-lgam(a)-lgam(b)+a*Math.log(x)+b*Math.log(1-x));return x<(a+1)/(a+b+2)?bt*bcf(a,b,x)/a:1-bt*bcf(b,a,1-x)/b}
 const pval=(t,df)=>ibeta(df/2,.5,df/(df+t*t));
 
+/* Chỉ giữ phiếu SAU CÙNG của mỗi người (theo SĐT) trên mỗi đợt */
+function tsVal(t){t=String(t||"").trim();if(!t)return NaN;if(/^\d{4}-\d{2}-\d{2}/.test(t))return Date.parse(t);
+  const m=t.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})(?:[ ,T]+(\d{1,2}):(\d{2})(?::(\d{2}))?)?/);if(!m)return Date.parse(t);
+  let d=+m[1],mo=+m[2];if(mo>12&&d<=12){const x=d;d=mo;mo=x}return new Date(+m[3],mo-1,d,+(m[4]||0),+(m[5]||0),+(m[6]||0)).getTime()}
+function latest(arr){const mp=new Map();arr.forEach((r,i)=>{const k=pkey(r)+"#"+r.wave,o=mp.get(k);
+  if(!o){mp.set(k,{r,i});return}const a=tsVal(o.r.ts),b=tsVal(r.ts);if(!(Number.isFinite(a)&&Number.isFinite(b))||b>=a)mp.set(k,{r,i})});
+  return[...mp.values()].sort((x,y)=>x.i-y.i).map(x=>x.r)}
+let VIEW=[];
 function pairs(recs){const pre=new Map(),post=new Map();recs.forEach(r=>(r.wave==="pre"?pre:post).set(pkey(r),r));const out=[];pre.forEach((r,k)=>{if(post.has(k))out.push([r,post.get(k)])});return out}
 const dist=(rs,i)=>{const c=[0,0,0,0];let n=0;rs.forEach(r=>{if(r.a[i]){c[r.a[i]-1]++;n++}});return{p:c.map(x=>n?x/n:0),n}};
 
-function render(){const f=$("#floc").value,recs=DATA.filter(r=>f==="all"||r.loc===+f);
+function render(){VIEW=latest(DATA);const f=$("#floc").value,recs=VIEW.filter(r=>f==="all"||r.loc===+f);
   const pre=recs.filter(r=>r.wave==="pre"),post=recs.filter(r=>r.wave==="post");
   const sPre=pre.map(r=>score(r)).filter(Number.isFinite),sPost=post.map(r=>score(r)).filter(Number.isFinite),mPre=mean(sPre),mPost=mean(sPost);
   const pr=pairs(recs),diffs=pr.map(([a,b])=>score(b)-score(a)).filter(Number.isFinite);
   const where=f==="all"?"toàn chương trình":locShort(+f);
-  if(!recs.length){$("#dh").textContent="Chưa có phiếu nào";$("#dsub").textContent=`Phạm vi: ${where}.`;["#kp","#mods","#lv","#pt","#qd","#needs"].forEach(s=>$(s).innerHTML=`<div class="empty">Chưa có dữ liệu cho lựa chọn này.</div>`);renderLoc();renderList();return}
+  const dupN=DATA.length-VIEW.length,dupT=dupN>0?` Chỉ tính phiếu sau cùng của mỗi người trên mỗi đợt (đã bỏ ${dupN} phiếu làm lại).`:" Chỉ tính phiếu sau cùng của mỗi người trên mỗi đợt.";
+  if(!recs.length){$("#dh").textContent="Chưa có phiếu nào";$("#dsub").textContent=`Phạm vi: ${where}.`+dupT;["#kp","#mods","#lv","#pt","#qd","#needs"].forEach(s=>$(s).innerHTML=`<div class="empty">Chưa có dữ liệu cho lựa chọn này.</div>`);renderLoc();renderList();return}
   $("#dh").textContent=pre.length&&post.length?`Chỉ số năng lực số ${mPost>=mPre?"tăng":"giảm"} từ ${fmt(mPre)} lên ${fmt(mPost)} sau tập huấn`:pre.length?`Đã nhận ${pre.length} phiếu đầu vào, đang chờ phiếu đầu ra`:`Đã nhận ${post.length} phiếu đầu ra`;
   const mods=MODS.map(m=>[mean(pre.map(r=>score(r,m[3])).filter(Number.isFinite)),mean(post.map(r=>score(r,m[3])).filter(Number.isFinite))]);
   const best=mods.map((v,i)=>[v[1]-v[0],i]).filter(x=>Number.isFinite(x[0])).sort((a,b)=>b[0]-a[0])[0];
-  $("#dsub").textContent=`Phạm vi: ${where}. Thang 1–4.`+(best?` Mô-đun tiến bộ nhiều nhất: ${MODS[best[1]][0]} ${MODS[best[1]][2]} (+${fmt(best[0])}).`:"");
+  $("#dsub").textContent=`Phạm vi: ${where}. Thang 1–4.`+(best?` Mô-đun tiến bộ nhiều nhất: ${MODS[best[1]][0]} ${MODS[best[1]][2]} (+${fmt(best[0])}).`:"")+dupT;
   const imp=diffs.filter(d=>d>0).length;
   $("#kp").innerHTML=[["Phiếu đầu vào",pre.length,""],["Phiếu đầu ra",post.length,pre.length?`${pc(post.length/pre.length)} so với đầu vào`:""],["Học viên ghép cặp",pr.length,""],["Chỉ số đầu vào",fmt(mPre),LV[lvl(mPre)]||""],["Chỉ số đầu ra",fmt(mPost),Number.isFinite(mPost-mPre)?`${mPost-mPre>=0?"+":""}${fmt(mPost-mPre)} điểm`:""],["Học viên tiến bộ",diffs.length?pc(imp/diffs.length):"–",diffs.length?`${imp}/${diffs.length} cặp`:""]].map(k=>`<div><small>${k[0]}</small><b>${esc(k[1])}</b><em>${esc(k[2])}</em></div>`).join("");
   const X=v=>Number.isFinite(v)?((v-1)/3*100).toFixed(2):null;
@@ -670,13 +679,13 @@ function render(){const f=$("#floc").value,recs=DATA.filter(r=>f==="all"||r.loc=
   const nb=pre.length?pre:post,cnt=NEED[1].map((o,j)=>[o,nb.filter(r=>r.need.includes(j)).length/(nb.length||1)]).sort((a,b)=>b[1]-a[1]),mx=cnt[0][1]||1;
   $("#needs").innerHTML=cnt.map(([o,p])=>`<div class="nd"><div>${esc(o)}<div class="bar" style="width:${(p/mx*100).toFixed(1)}%"></div></div><div class="v">${pc(p)}</div></div>`).join("");
   renderLoc();renderList()}
-function renderLoc(){const rows=LOCS.map((_,i)=>{const r=DATA.filter(x=>x.loc===i),a=r.filter(x=>x.wave==="pre").map(x=>score(x)),b=r.filter(x=>x.wave==="post").map(x=>score(x));return[i,a.length,b.length,mean(a),mean(b)]}).filter(r=>r[1]+r[2]);
+function renderLoc(){const rows=LOCS.map((_,i)=>{const r=VIEW.filter(x=>x.loc===i),a=r.filter(x=>x.wave==="pre").map(x=>score(x)),b=r.filter(x=>x.wave==="post").map(x=>score(x));return[i,a.length,b.length,mean(a),mean(b)]}).filter(r=>r[1]+r[2]);
   $("#tloc").innerHTML=`<thead><tr><th>Địa điểm</th><th class="n">Đầu vào</th><th class="n">Đầu ra</th><th class="n">TB vào</th><th class="n">TB ra</th><th class="n">Chênh lệch</th></tr></thead><tbody>${rows.map(r=>{const d=r[4]-r[3];return`<tr><td>${esc(locShort(r[0]))}</td><td class="n">${r[1]}</td><td class="n">${r[2]}</td><td class="n">${fmt(r[3])}</td><td class="n">${fmt(r[4])}</td><td class="n ${d>=0?"up":"dn"}">${Number.isFinite(d)?(d>=0?"+":"")+fmt(d):"–"}</td></tr>`}).join("")||`<tr><td colspan="6">Chưa có dữ liệu</td></tr>`}</tbody>`}
-function renderList(){const f=$("#floc").value,q=nt($("#q").value).toLowerCase();const rs=DATA.filter(r=>(f==="all"||r.loc===+f)&&(!q||(r.name+" "+r.unit).toLowerCase().includes(q))).slice().reverse();
+function renderList(){const f=$("#floc").value,q=nt($("#q").value).toLowerCase();const rs=VIEW.filter(r=>(f==="all"||r.loc===+f)&&(!q||(r.name+" "+r.unit).toLowerCase().includes(q))).slice().reverse();
   $("#tres").innerHTML=`<thead><tr><th>Thời gian</th><th>Họ và tên</th><th>Đơn vị</th><th>Địa điểm</th><th>Đợt</th><th class="n">Chỉ số</th><th>Mức</th></tr></thead><tbody>${rs.slice(0,200).map(r=>{const s=score(r);return`<tr><td>${esc(r.ts)}</td><td>${esc(r.name)}</td><td>${esc(r.unit)}</td><td>${esc(locShort(r.loc))}</td><td>${r.wave==="pre"?"Đầu vào":"Đầu ra"}</td><td class="n">${fmt(s)}</td><td>${Number.isFinite(s)?LV[lvl(s)]:"–"}</td></tr>`}).join("")||`<tr><td colspan="7">Không có phiếu phù hợp</td></tr>`}</tbody>`+(rs.length>200?`<caption style="caption-side:bottom;padding-top:8px;color:var(--mute);font-size:13px">Hiển thị 200/${rs.length} phiếu mới nhất</caption>`:"")}
 $("#copy").onclick=async()=>{const q=v=>`"${String(v??"").replace(/"/g,'""')}"`;const head=["Thời gian","Họ và tên","Đơn vị","Điện thoại","Địa điểm","Đợt",...MODS.map(m=>m[0]),"Chỉ số","Mức"];
-  const lines=[head.map(q).join(",")].concat(DATA.map(r=>{const s=score(r);return[r.ts,r.name,r.unit,r.phone,locShort(r.loc),r.wave==="pre"?"Đầu vào":"Đầu ra",...MODS.map(m=>fmt(score(r,m[3]))),fmt(s),Number.isFinite(s)?LV[lvl(s)]:""].map(q).join(",")}));
-  try{await navigator.clipboard.writeText(lines.join("\n"));$("#tmsg").textContent=`Đã sao chép ${DATA.length} dòng, dán vào Excel/Google Sheet.`}catch(e){$("#tmsg").textContent="Trình duyệt chặn sao chép."}};
+  const lines=[head.map(q).join(",")].concat(latest(DATA).map(r=>{const s=score(r);return[r.ts,r.name,r.unit,r.phone,locShort(r.loc),r.wave==="pre"?"Đầu vào":"Đầu ra",...MODS.map(m=>fmt(score(r,m[3]))),fmt(s),Number.isFinite(s)?LV[lvl(s)]:""].map(q).join(",")}));
+  try{await navigator.clipboard.writeText(lines.join("\n"));$("#tmsg").textContent=`Đã sao chép ${latest(DATA).length} dòng, dán vào Excel/Google Sheet.`}catch(e){$("#tmsg").textContent="Trình duyệt chặn sao chép."}};
 
 let start="form";try{start=sessionStorage.getItem("ks-tab")||"form"}catch(e){}
 show(TABS.includes(start)?start:"form");
