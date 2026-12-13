@@ -39,6 +39,12 @@ button:focus-visible,input:focus-visible,select:focus-visible,label.opt:focus-wi
 .org{font-size:14px;opacity:.9;font-weight:500}
 .top h1{font-size:clamp(26px,4.2vw,42px);font-weight:800;max-width:24ch}
 .prog{font-size:15px;opacity:.92;max-width:80ch}
+.mq{margin-top:14px;overflow:hidden;border-radius:999px;background:rgba(0,0,0,.28);border:1px solid rgba(255,197,61,.55);box-shadow:0 0 0 3px rgba(255,197,61,.12),0 0 18px rgba(255,197,61,.25)}
+.mq-t{display:flex;width:max-content;animation:mq 28s linear infinite}.mq:hover .mq-t{animation-play-state:paused}
+.mq-i{flex:none;padding:8px 48px 8px 0;white-space:nowrap;font-weight:700;font-size:clamp(14px,1.6vw,17px);letter-spacing:.2px;color:#ffd666;text-shadow:0 1px 2px rgba(0,0,0,.35)}
+.mq-i:first-child{padding-left:48px}.mq-i b{color:#fff;margin:0 6px}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.mq-t{animation:none;width:auto}.mq-i{white-space:normal;padding:8px 16px;text-align:center}.mq-i[aria-hidden]{display:none}}
 .tabs{display:flex;gap:4px;margin-top:16px;overflow-x:auto;scrollbar-width:none}.tabs button{white-space:nowrap;flex:none}
 @media(max-width:480px){.tabs button{padding:0 12px;font-size:15px}}
 .tabs button{background:transparent;border:0;color:#fff;border-radius:10px 10px 0 0;opacity:.85;padding:0 20px}
@@ -60,6 +66,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,label.opt:focus-wi
   <div class="wrap">
     <h1>Năng lực số và ứng dụng AI trong giáo dục nghề nghiệp</h1>
     <div class="prog">Chương trình bồi dưỡng năng lực chuyển đổi số và ứng dụng trí tuệ nhân tạo cho đội ngũ nhà giáo giáo dục nghề nghiệp vùng đồng bào dân tộc thiểu số và miền núi khu vực miền Trung</div>
+    <div class="mq" role="marquee" aria-label="Trân trọng cảm ơn quý thầy cô ở các cơ sở giáo dục nghề nghiệp đã đồng hành cùng với Đại học Huế"><div class="mq-t"><span class="mq-i"><b>★</b> Trân trọng cảm ơn quý thầy cô ở các cơ sở giáo dục nghề nghiệp đã đồng hành cùng với Đại học Huế <b>★</b></span><span class="mq-i" aria-hidden="true"><b>★</b> Trân trọng cảm ơn quý thầy cô ở các cơ sở giáo dục nghề nghiệp đã đồng hành cùng với Đại học Huế <b>★</b></span></div></div>
     <nav class="tabs" role="tablist">
       <button role="tab" id="t-form" aria-selected="true">Phiếu khảo sát</button>
       <button role="tab" id="t-hv" aria-selected="false">Dành cho Học viên</button>
