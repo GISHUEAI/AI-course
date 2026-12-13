@@ -185,7 +185,30 @@ button:focus-visible,input:focus-visible,select:focus-visible,label.opt:focus-wi
 .nd .bar{height:10px;border-radius:5px;background:var(--red);margin-top:4px}
 .nd .v{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
 table{width:100%;border-collapse:collapse;font-size:14px}
-@media(min-width:601px){#tres tr.g1 td{border-top:2px solid #c9ced6;border-bottom:0}}#tres tr.g2 td{background:#fafafa}#tres tr.miss td:not(.stt){color:var(--mute)}#tres tr.miss .wv{opacity:.45}#tres .stt{text-align:center;width:3em;font-weight:700;vertical-align:middle;background:#fff!important;border-right:1px solid var(--line)}@media(max-width:600px){#tres td.stt{text-align:start;border-right:0}#tres td.stt::before{content:"STT"}}@media(max-width:600px){#tres tr.g1{border-top:2px solid #c9ced6;border-bottom:1px dashed var(--line)}#tres tr.g2{background:#fafafa}}#tres .wv{display:inline-block;padding:1px 8px;border-radius:10px;font-size:12px;font-weight:600;color:#fff;white-space:nowrap}#tres .wv.pre{background:var(--pre)}#tres .wv.post{background:var(--red)}
+#tres{border-collapse:collapse}#tres th{white-space:nowrap}
+#tres tbody.pp{border-top:2px solid var(--line)}
+#tres tbody.pp:hover td{background:color-mix(in srgb,var(--red) 4%,transparent)}
+#tres tr.rin td{border-bottom:1px dashed var(--line)}
+#tres tr.rout td{border-bottom:0}
+#tres td.sp{vertical-align:middle;border-bottom:0!important}
+#tres td.stt{text-align:center;width:3em;font-weight:700;color:var(--mute)}
+#tres .who b{display:block;font-weight:700}#tres .who small{display:block;color:var(--mute);font-size:12.5px;line-height:1.35}
+#tres .wv{display:inline-block;min-width:5.6em;text-align:center;padding:2px 8px;border-radius:10px;font-size:12px;font-weight:700;color:#fff;white-space:nowrap}
+#tres .wv.pre{background:var(--pre)}#tres .wv.post{background:var(--red)}
+#tres tr.miss td:not(.sp){color:var(--mute)}#tres tr.miss .wv{opacity:.4}
+#tres .sc{font-weight:700;font-variant-numeric:tabular-nums}
+#tres .dl{display:inline-block;font-weight:700;font-variant-numeric:tabular-nums;padding:2px 8px;border-radius:8px;white-space:nowrap}
+#tres .dl.up{color:light-dark(#0b7a3b,#5fd08f);background:light-dark(#e6f5ec,#15301f)}#tres .dl.dn{color:var(--redk);background:color-mix(in srgb,var(--red) 10%,transparent)}#tres .dl.eq,#tres .dl.na{color:var(--mute)}
+@media(max-width:600px){#tres thead{display:none}#tres{display:block}#tres caption{display:block;width:100%;text-align:center}
+#tres tbody.pp{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;padding:12px 0}#tres tr{display:contents}
+#tres td{display:block;border:0!important;padding:0!important;background:none!important}#tres td::before{content:none!important}
+#tres td.stt{order:1;width:auto;text-align:start;color:var(--ink);align-self:flex-start}#tres td.stt::after{content:"."}
+#tres td.who{order:2;flex:1 1 0;min-width:0}
+#tres td.loc{order:3;flex:1 1 100%;font-size:12.5px;margin-bottom:4px}#tres td.loc::before{content:"Địa điểm: "!important;color:var(--mute)}
+#tres tr.rin td:not(.sp){order:4}#tres tr.rout td{order:6}
+#tres td.tm{flex:1 1 100%;color:var(--mute);font-size:11.5px}#tres td.tm::before{content:"Nộp lúc: "!important;color:var(--mute)}
+#tres tr.rin td.tm{padding-bottom:6px!important;border-bottom:1px dashed var(--line)!important}
+#tres td.chg{order:8;flex:1 1 100%;font-size:12.5px;margin-top:4px}#tres td.chg::before{content:"Thay đổi: "!important;color:var(--mute)}}
 th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
 th{font-size:13px;color:var(--mute);font-weight:600}
 td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
@@ -260,7 +283,7 @@ details{margin-top:20px;color:var(--mute);font-size:14px}
       </div>
       <div class="card">
         <div class="tool" style="justify-content:space-between;margin-bottom:10px"><p class="tcap" style="margin:0">Bảng 2. Danh sách phiếu đã nhận</p><input class="srch" id="q" placeholder="Tìm theo tên, đơn vị…" aria-label="Tìm phiếu"></div>
-        <div class="scroll"><table class="stack" id="tres"></table></div>
+        <div class="scroll"><table id="tres"></table></div>
       </div>
       <details><summary>Cách tính điểm</summary><p>Mỗi câu 1–20 quy đổi A = 1, B = 2, C = 3, D = 4. Điểm mô-đun là trung bình các câu trong mô-đun; chỉ số năng lực số là trung bình 20 câu. Mức năng lực: dưới 1,75 Chưa hình thành; 1,75–2,49 Cơ bản; 2,50–3,24 Khá; từ 3,25 Thành thạo. Phiếu đầu vào và đầu ra được ghép theo số điện thoại (9 chữ số cuối), lấy phiếu gần nhất mỗi đợt; kiểm định t ghép cặp hai phía, α = 0,05. Nhập CSV: trong Google Sheet phản hồi chọn Tệp → Tải xuống → CSV, rồi chọn tệp ở nút “Nhập CSV”.</p></details>
     </div>
@@ -683,13 +706,15 @@ function render(){VIEW=latest(DATA);const f=$("#floc").value,recs=VIEW.filter(r=
 function renderLoc(){const rows=LOCS.map((_,i)=>{const r=VIEW.filter(x=>x.loc===i),a=r.filter(x=>x.wave==="pre").map(x=>score(x)),b=r.filter(x=>x.wave==="post").map(x=>score(x));return[i,a.length,b.length,mean(a),mean(b)]}).filter(r=>r[1]+r[2]);
   $("#tloc").innerHTML=`<thead><tr><th>Địa điểm</th><th class="n">Đầu vào</th><th class="n">Đầu ra</th><th class="n">TB vào</th><th class="n">TB ra</th><th class="n">Chênh lệch</th></tr></thead><tbody>${rows.map(r=>{const d=r[4]-r[3];return`<tr><td>${esc(locShort(r[0]))}</td><td class="n">${r[1]}</td><td class="n">${r[2]}</td><td class="n">${fmt(r[3])}</td><td class="n">${fmt(r[4])}</td><td class="n ${d>=0?"up":"dn"}">${Number.isFinite(d)?(d>=0?"+":"")+fmt(d):"–"}</td></tr>`}).join("")||`<tr><td colspan="6">Chưa có dữ liệu</td></tr>`}</tbody>`}
 function renderList(){const f=$("#floc").value,q=nt($("#q").value).toLowerCase();const rs=VIEW.filter(r=>(f==="all"||r.loc===+f)&&(!q||(r.name+" "+r.unit).toLowerCase().includes(q)));
-  /* Nhóm theo học viên: dòng trên Đầu vào, dòng dưới Đầu ra; học viên có phiếu mới nhất lên đầu */
+  /* Mỗi học viên 2 dòng: dòng trên = Đầu vào, dòng dưới = Đầu ra; học viên có phiếu mới nhất lên đầu */
   const g=new Map();rs.forEach((r,i)=>{const k=pkey(r);if(!g.has(k))g.set(k,{pre:null,post:null,last:i});const o=g.get(k);o[r.wave]=r;o.last=i});
   const gs=[...g.values()].sort((a,b)=>b.last-a.last),MAXG=150,show=gs.slice(0,MAXG);
-  const row=(r,first,no,n)=>{const s=score(r),pre=r.wave==="pre";return`<tr class="${first?"g1":"g2"}">${first?`<td class="stt"${n>1?` rowspan="${n}"`:""}>${no}</td>`:""}<td>${esc(r.ts)}</td><td>${esc(r.name)}</td><td>${esc(r.unit)}</td><td>${esc(locShort(r.loc))}</td><td><span class="wv ${pre?"pre":"post"}">${pre?"Đầu vào":"Đầu ra"}</span></td><td class="n">${fmt(s)}</td><td>${Number.isFinite(s)?LV[lvl(s)]:"–"}</td></tr>`};
-  const miss=(ref,w,first,no)=>`<tr class="${first?"g1":"g2"} miss">${first?`<td class="stt" rowspan="2">${no}</td>`:""}<td>–</td><td>${esc(ref.name)}</td><td>${esc(ref.unit)}</td><td>${esc(locShort(ref.loc))}</td><td><span class="wv ${w}">${w==="pre"?"Đầu vào":"Đầu ra"}</span></td><td class="n">–</td><td><i>Chưa làm</i></td></tr>`;
-  const body=show.map((o,gi)=>{const ref=o.pre||o.post;return(o.pre?row(o.pre,true,gi+1,2):miss(ref,"pre",true,gi+1))+(o.post?row(o.post,false,gi+1,2):miss(ref,"post",false,gi+1))}).join("");
-  $("#tres").innerHTML=`<thead><tr><th class="stt">STT</th><th>Thời gian</th><th>Họ và tên</th><th>Đơn vị</th><th>Địa điểm</th><th>Đợt</th><th class="n">Chỉ số</th><th>Mức</th></tr></thead><tbody>${body||`<tr><td colspan="8">Không có phiếu phù hợp</td></tr>`}</tbody>`+(gs.length>MAXG?`<caption style="caption-side:bottom;padding-top:8px;color:var(--mute);font-size:13px">Hiển thị ${MAXG}/${gs.length} học viên mới nhất</caption>`:"")}
+  const wcell=(r,w)=>{const lab=w==="pre"?"Đầu vào":"Đầu ra";if(!r)return`<td><span class="wv ${w}">${lab}</span></td><td class="n">–</td><td><i>Chưa làm</i></td><td class="tm">–</td>`;
+    const s=score(r);return`<td><span class="wv ${w}">${lab}</span></td><td class="n sc">${fmt(s)}</td><td>${Number.isFinite(s)?LV[lvl(s)]:"–"}</td><td class="tm">${esc(r.ts)}</td>`};
+  const chg=o=>{const a=o.pre&&score(o.pre),b=o.post&&score(o.post);if(!(Number.isFinite(a)&&Number.isFinite(b)))return`<span class="dl na">–</span>`;const d=b-a,c=Math.abs(d)<.005?"eq":d>0?"up":"dn";return`<span class="dl ${c}">${d>0?"+":d<0?"−":"±"}${fmt(Math.abs(d))}</span>`};
+  const body=show.map((o,gi)=>{const ref=o.pre||o.post;
+    return`<tbody class="pp"><tr class="rin${o.pre?"":" miss"}"><td class="sp stt" rowspan="2">${gi+1}</td><td class="sp who" rowspan="2"><b>${esc(ref.name)}</b><small>${esc(ref.unit)}</small></td><td class="sp loc" rowspan="2">${esc(locShort(ref.loc))}</td>${wcell(o.pre,"pre")}<td class="sp chg n" rowspan="2">${chg(o)}</td></tr><tr class="rout${o.post?"":" miss"}">${wcell(o.post,"post")}</tr></tbody>`}).join("");
+  $("#tres").innerHTML=`<thead><tr><th class="stt">STT</th><th>Họ và tên – Đơn vị</th><th>Địa điểm</th><th>Đợt</th><th class="n">Chỉ số</th><th>Mức</th><th>Thời gian nộp</th><th class="n">Thay đổi</th></tr></thead>${body||`<tbody><tr><td colspan="8">Không có phiếu phù hợp</td></tr></tbody>`}`+(gs.length>MAXG?`<caption style="caption-side:bottom;padding-top:8px;color:var(--mute);font-size:13px">Hiển thị ${MAXG}/${gs.length} học viên mới nhất</caption>`:"")}
 $("#copy").onclick=async()=>{const q=v=>`"${String(v??"").replace(/"/g,'""')}"`;const head=["Thời gian","Họ và tên","Đơn vị","Điện thoại","Địa điểm","Đợt",...MODS.map(m=>m[0]),"Chỉ số","Mức"];
   const lines=[head.map(q).join(",")].concat(latest(DATA).map(r=>{const s=score(r);return[r.ts,r.name,r.unit,r.phone,locShort(r.loc),r.wave==="pre"?"Đầu vào":"Đầu ra",...MODS.map(m=>fmt(score(r,m[3]))),fmt(s),Number.isFinite(s)?LV[lvl(s)]:""].map(q).join(",")}));
   try{await navigator.clipboard.writeText(lines.join("\n"));$("#tmsg").textContent=`Đã sao chép ${latest(DATA).length} dòng, dán vào Excel/Google Sheet.`}catch(e){$("#tmsg").textContent="Trình duyệt chặn sao chép."}};
