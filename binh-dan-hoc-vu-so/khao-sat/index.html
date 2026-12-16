@@ -375,6 +375,23 @@ details{margin-top:20px;color:var(--mute);font-size:14px}
 .hvdl{display:inline-flex;align-items:center;justify-content:center;gap:10px;align-self:flex-start;min-height:52px;padding:10px 24px;border-radius:12px;background:var(--red);color:#fff;font-weight:800;font-size:16px;text-decoration:none;box-shadow:0 8px 20px color-mix(in srgb,var(--red) 35%,transparent)}.hvdl:hover{filter:brightness(.92)}
 .hvcopy{display:flex;gap:10px;align-items:flex-start;margin:0;padding:12px 14px;border-radius:10px;background:#fff6e5;border:1px solid #f3d29a;border-left:5px solid #d98a00;color:#5a3a00;font-size:14.5px;line-height:1.55}.hvcopy svg{flex:none;margin-top:1px}
 @media(max-width:600px){.hvdl{align-self:stretch}}
+.hvtl{margin:0 0 28px}
+.hvtlg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:20px;align-items:start}
+.hvtll,.hvtlr{display:flex;flex-direction:column;gap:12px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:18px}
+.hvtl h4{margin:0;font-size:17px;font-weight:800;display:flex;align-items:center;gap:8px}
+.hvtll .hvsubn{margin:0;color:var(--mute);font-size:15px}
+.ytc{color:#ff0000;display:inline-flex}
+.hvplay{position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#000}.hvplay iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.hvvl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.hvvl a,.hvvl span.vx{display:flex;align-items:center;gap:10px;min-height:46px;padding:8px 12px;border-radius:10px;font-weight:600;font-size:15px;line-height:1.35;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line)}
+.hvvl a:hover{border-color:#ff0000}.hvvl a.on{border-color:#ff0000;background:color-mix(in srgb,#ff0000 7%,var(--card))}
+.hvvl span.vx{border-style:dashed;cursor:not-allowed;color:var(--mute)}
+.hvvl b{flex:none;width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:13px;color:#fff;background:#ff0000}
+.hvvl span.vx b{background:var(--pre)}
+.hvvl small{margin-left:auto;flex:none;font-size:12px;font-weight:600;color:var(--mute)}
+@media(max-width:820px){.hvtlg{grid-template-columns:1fr}}
+.hvvl a>span,.hvvl .vx>span{flex:1;min-width:0}
+@media(max-width:600px){.hvvl a,.hvvl span.vx{flex-wrap:wrap;row-gap:2px}.hvvl small{flex-basis:100%;margin-left:38px}}
 .hvbtns{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
 .hvbtns a,.hvbtns span{display:flex;align-items:center;gap:10px;min-height:52px;padding:8px 14px;border-radius:10px;font-weight:600;text-decoration:none;font-size:15px;line-height:1.3}
 .hvbtns a{background:var(--pc);color:#fff;border:1px solid var(--pc);box-shadow:0 6px 16px color-mix(in srgb,var(--pc) 35%,transparent)}.hvbtns a:hover{filter:brightness(.92)}
@@ -385,6 +402,7 @@ details{margin-top:20px;color:var(--mute);font-size:14px}
 </style>
 <div class="wrap">
   <h2 class="ttl">Dành cho Học viên</h2>
+  <div class="hvsub hvtl" id="tai-lieu"><h3><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--red)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>Tài liệu &amp; Video học tập</h3><div class="hvtlg"><div class="hvtll"><h4>Tài liệu tập huấn</h4><p class="hvsubn">Tài liệu Tập huấn AI dùng cho học viên các lớp.</p><a class="hvdl" href="https://hueuni-my.sharepoint.com/:f:/g/personal/nguyenquangtuan_hueuni_edu_vn/cgov8GPGw8UPTaXZ_xH6pNBfEgUDT3KTrsvYKvu6t_KOuI4Gkg" target="_blank" rel="noopener"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>Tải tài liệu</a><p class="hvcopy" role="note"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#d98a00" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z M12 8v5 M12 16h.01"/></svg><span>Tài liệu do tập thể tác giả Giảng viên Đại học Huế biên soạn, anh chị học viên sử dụng có trách nhiệm, các hình thức sử dụng tài liệu có giao dịch thương mại đều vi phạm bản quyền và phải chịu trách nhiệm trước quy định của pháp luật.</span></p></div><div class="hvtlr" id="video-hoc-tap"><h4><span class="ytc"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15.1V8.9l5.8 3.1z"/></svg></span>Video học tập</h4><div class="hvplay" id="hvplay" hidden></div><ol class="hvvl" id="hvvl"></ol></div></div></div>
   <p class="sub"><b>Bài tập giao nộp trước khi tập huấn Đợt 2</b></p>
   <div class="hvbrand" role="note"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#a15c00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8z M7 7h.01"/></svg><span><b>Yêu cầu chung:</b> tất cả sản phẩm <b>sử dụng thương hiệu của đơn vị</b> (tên, logo, màu sắc nhận diện của cơ quan/đơn vị nơi Thầy/Cô công tác).</span></div>
   <div class="gvg">
@@ -393,7 +411,6 @@ details{margin-top:20px;color:var(--mute);font-size:14px}
     <div class="gvc hvc"><div class="hvi"><span class="hvn"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h20v14H2z M8 21h8 M12 17v4 M10 7l5 3-5 3z"/></svg></span><h3>3. Video thuyết trình</h3></div><span class="qty">01 video</span><p>Hoàn thiện 01 video thuyết trình trọn vẹn.</p></div>
     <div class="gvc hvc"><div class="hvi"><span class="hvn"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z M12 6v6l4 2"/></svg></span><h3>4. Video 30 giây</h3></div><span class="qty">01 video</span><p>Sản xuất 01 video ngắn, thời lượng 30 giây.</p></div>
   </div>
-  <div class="hvsub" id="tai-lieu"><h3><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--red)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>Tài liệu tập huấn</h3><p class="hvsubn">Tài liệu Tập huấn AI dùng cho học viên các lớp.</p><a class="hvdl" href="https://hueuni-my.sharepoint.com/:f:/g/personal/nguyenquangtuan_hueuni_edu_vn/cgov8GPGw8UPTaXZ_xH6pNBfEgUDT3KTrsvYKvu6t_KOuI4Gkg" target="_blank" rel="noopener"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>Tải tài liệu</a><p class="hvcopy" role="note"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#d98a00" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z M12 8v5 M12 16h.01"/></svg><span>Tài liệu do tập thể tác giả Giảng viên Đại học Huế biên soạn, anh chị học viên sử dụng có trách nhiệm, các hình thức sử dụng tài liệu có giao dịch thương mại đều vi phạm bản quyền và phải chịu trách nhiệm trước quy định của pháp luật.</span></p></div>
   <div class="hvsub" id="nop-bai"><h3><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--red)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>Nộp bài tập</h3><p class="hvsubn">Chọn đúng lớp tập huấn của mình để nộp đủ 4 sản phẩm.</p><div class="hvbtns" id="hvbtns"></div></div>
 </div>
 </section>
@@ -532,6 +549,20 @@ const PCOL={};SCHED.forEach(r=>["d1","d2"].forEach(k=>r[k].forEach(x=>[x[1],x[2]
 const PAL=["#f6c3bd","#bfdcf7","#cfeebb","#ecd2f5","#fde3a0","#bdebe0","#fccc9e","#cfd3fa","#e4f0a0","#f7c0d8","#b3e1ee","#e5d0b6","#c9e6c9","#e7c2ee","#fff0b8","#bcd3f3","#f2cccc","#d5eab0","#d9cdf4","#f4d7bd","#b9e6d1","#eebfbf","#cbd9e6"];
 const pn=n=>{const i=PCOL[pkeyN(n)];if(i===undefined)return esc(n);return`<button type="button" class="pn" data-p="${i}" style="background:${PAL[i%PAL.length]}" title="Bấm để lọc các lớp của người này">${esc(n)}</button>`};
 const wv=(a,dp)=>{const st=a[0][0].split(/[–\/]/)[0];const one=a.length===1;return`<b class="dt">${esc(st)}–${esc(dp)}/2026</b>`+a.map(x=>`<div class="wv">${one?"":`<b class="sd">Ngày ${esc(x[0])}</b>`}<span><i>GV:</i> ${pn(x[1])}</span>${x[3]?`<span><i>GV2:</i> ${pn(x[3])}</span>`:""}<span><i>TG:</i> ${pn(x[2])}</span></div>`).join("")};
+/* Video học tập: dán link YouTube vào u (theo đúng thứ tự 1–7) */
+const VIDEO=[
+ {t:"Hướng dẫn khai thác công cụ dự án (ChatGPT Project)",u:""},
+ {t:"Kỹ thuật giao tiếp với AI tạo sinh",u:""},
+ {t:"Hướng dẫn biên soạn bài giảng",u:""},
+ {t:"Hướng dẫn tạo Google Form",u:""},
+ {t:"Hướng dẫn tạo bài kiểm tra",u:""},
+ {t:"Hướng dẫn tạo Mini game",u:""},
+ {t:"Hướng dẫn tạo truyện tranh",u:""}
+];
+{const ytId=u=>{const m=String(u).match(/(?:youtu\.be\/|[?&]v=|\/(?:embed|shorts|live)\/)([\w-]{11})/);return m?m[1]:""};
+const L=document.getElementById("hvvl"),P=document.getElementById("hvplay");
+L.innerHTML=VIDEO.map((v,i)=>v.u?`<li><a href="${esc(v.u)}" target="_blank" rel="noopener noreferrer" data-i="${i}"><b>${i+1}</b><span>${esc(v.t)}</span><small>▶ Xem</small></a></li>`:`<li><span class="vx" title="Video đang cập nhật"><b>${i+1}</b><span>${esc(v.t)}</span><small>Đang cập nhật</small></span></li>`).join("");
+L.addEventListener("click",e=>{const a=e.target.closest("a[data-i]");if(!a)return;const id=ytId(VIDEO[+a.dataset.i].u);if(!id)return;e.preventDefault();P.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0" title="${esc(VIDEO[+a.dataset.i].t)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;P.hidden=false;L.querySelectorAll("a.on").forEach(x=>x.classList.remove("on"));a.classList.add("on");P.scrollIntoView({behavior:"smooth",block:"nearest"})})}
 /* Nộp bài tập: dán link nộp bài của từng lớp vào NOP (theo thứ tự STT trong Lịch tập huấn) */
 const NOP={1:"https://drive.google.com/drive/folders/1ouUBEn_00dgKTPFbk5R6zym39vM53FNl?usp=sharing",2:"https://drive.google.com/drive/folders/1U-IT0wa2mlfRtkp0D9KHxArXd3dSnFfj?usp=sharing",3:"https://drive.google.com/drive/folders/12RZbZ-4cJq9O-7l-6q_pbxwy-vJT-P8V?usp=sharing",4:"https://drive.google.com/drive/mobile/folders/1wiE6yopKQtY9jaiwfO5_gXmDiRavjKon?usp=drive_link",5:"https://drive.google.com/drive/folders/1EyLCb0nhaG5tKQ1KLapGq4kox1ZSqBTK?usp=sharing",6:"https://drive.google.com/drive/folders/12CfdvbOLUuulPKD7B4QQO73sNG4NXjNB?usp=sharing",7:"https://drive.google.com/drive/folders/1y-Ri5AYJCxCdt_FWg97kINgiKCaVUpEc?usp=sharing",8:"",9:"",10:"https://drive.google.com/drive/folders/18e4FBFC7Qv9L1Cd0vmUHa18dYxUhEvHe?usp=sharing",11:"",12:"",13:"https://drive.google.com/drive/folders/1XrFD5tcFOh4DG5q80oqFiHKG6qltJe33?usp=sharing",14:"https://drive.google.com/drive/folders/1BjL5haORPCH_qahcuQC7i6m_NO0mBvr1?usp=sharing"};
 const PROVC={"TP Huế":"#7e22ce","Quảng Trị":"#b91c1c","Hà Tĩnh":"#047857","Nghệ An":"#1d4ed8","Đà Nẵng":"#0e7490","Quảng Ngãi":"#a16207","Gia Lai":"#be185d"};
