@@ -549,7 +549,7 @@ const PCOL={};SCHED.forEach(r=>["d1","d2"].forEach(k=>r[k].forEach(x=>[x[1],x[2]
 const PAL=["#f6c3bd","#bfdcf7","#cfeebb","#ecd2f5","#fde3a0","#bdebe0","#fccc9e","#cfd3fa","#e4f0a0","#f7c0d8","#b3e1ee","#e5d0b6","#c9e6c9","#e7c2ee","#fff0b8","#bcd3f3","#f2cccc","#d5eab0","#d9cdf4","#f4d7bd","#b9e6d1","#eebfbf","#cbd9e6"];
 const pn=n=>{const i=PCOL[pkeyN(n)];if(i===undefined)return esc(n);return`<button type="button" class="pn" data-p="${i}" style="background:${PAL[i%PAL.length]}" title="Bấm để lọc các lớp của người này">${esc(n)}</button>`};
 const wv=(a,dp)=>{const st=a[0][0].split(/[–\/]/)[0];const one=a.length===1;return`<b class="dt">${esc(st)}–${esc(dp)}/2026</b>`+a.map(x=>`<div class="wv">${one?"":`<b class="sd">Ngày ${esc(x[0])}</b>`}<span><i>GV:</i> ${pn(x[1])}</span>${x[3]?`<span><i>GV2:</i> ${pn(x[3])}</span>`:""}<span><i>TG:</i> ${pn(x[2])}</span></div>`).join("")};
-/* Video học tập: dán link YouTube vào u (theo đúng thứ tự 1–7) */
+/* Video học tập: dán link YouTube vào u (theo đúng thứ tự 1–8) */
 const VIDEO=[
  {t:"Hướng dẫn công cụ dự án (ChatGPT Project)",u:""},
  {t:"Kỹ thuật giao tiếp với AI tạo sinh",u:""},
@@ -557,7 +557,8 @@ const VIDEO=[
  {t:"Hướng dẫn tạo Google Form",u:""},
  {t:"Hướng dẫn tạo bài kiểm tra",u:""},
  {t:"Hướng dẫn tạo Mini game",u:""},
- {t:"Hướng dẫn tạo truyện tranh",u:""}
+ {t:"Hướng dẫn tạo truyện tranh",u:""},
+ {t:"Hướng dẫn sử dụng G-Classroom",u:""}
 ];
 {const ytId=u=>{const m=String(u).match(/(?:youtu\.be\/|[?&]v=|\/(?:embed|shorts|live)\/)([\w-]{11})/);return m?m[1]:""};
 const L=document.getElementById("hvvl"),P=document.getElementById("hvplay");
