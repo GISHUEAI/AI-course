@@ -134,6 +134,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,label.opt:focus-wi
       <div class="pg" data-p="1" hidden><div id="qlist"></div></div>
       <div class="pg" data-p="2" hidden>
         <fieldset class="q" id="w-need"><legend><span id="need-t"></span> <span class="req">*</span></legend><div id="need"></div><p class="err">Vui lòng chọn ít nhất một nội dung.</p></fieldset>
+        <div id="gvq" hidden></div>
       </div>
       <p class="fail" id="ferr" hidden></p>
       <div class="navb">
@@ -276,6 +277,14 @@ details{margin-top:20px;color:var(--mute);font-size:14px}
         <div class="lg"><span><i class="c1"></i>A</span><span><i class="c2"></i>B</span><span><i class="c3"></i>C</span><span><i class="c4"></i>D</span><span>Mỗi câu: thanh trên = đầu vào, thanh dưới = đầu ra</span></div>
         <div id="qd"></div>
         <p class="cap">Hình 3. Tỷ lệ phương án A–D của từng câu và điểm trung bình trước → sau</p>
+      </div>
+      <div class="card" id="m7c" style="margin-bottom:20px">
+        <h3 style="margin:0 0 4px">M7 – Năng lực giáo viên nguồn</h3>
+        <p class="sub" style="margin:0 0 10px">Lớp Giáo viên nguồn tại Hội trường Đại học Huế, phiếu đầu ra. Tính riêng, không cộng vào chỉ số năng lực số chung.</p>
+        <div id="m7s"></div>
+        <div class="lg"><span><i class="c1"></i>A</span><span><i class="c2"></i>B</span><span><i class="c3"></i>C</span><span><i class="c4"></i>D</span></div>
+        <div id="m7q"></div>
+        <p class="cap">Hình 3b. Tỷ lệ phương án A–D và điểm trung bình Câu 22–25 (M7)</p>
       </div>
       <div class="g2">
         <div class="card">
@@ -510,6 +519,15 @@ const QS=[
 ["Câu 18. Thầy/Cô đã sử dụng kỹ thuật đặt câu lệnh (Prompt Engineering) để yêu cầu AI thực hiện nhiệm vụ như thế nào?","Kỹ thuật đặt câu lệnh",["A. Chưa sử dụng câu lệnh để tương tác với AI.","B. Đặt câu hỏi hoặc yêu cầu đơn giản cho AI bằng ngôn ngữ tự nhiên.","C. Biết cung cấp bối cảnh, mục tiêu và yêu cầu cụ thể để AI tạo ra kết quả phù hợp.","D. Xây dựng câu lệnh có cấu trúc, xác định vai trò, bối cảnh, nhiệm vụ, yêu cầu đầu ra và tiêu chí đánh giá; biết điều chỉnh câu lệnh qua nhiều lượt tương tác."]],
 ["Câu 19. Thầy/Cô mong muốn hoặc đã ứng dụng AI vào những hoạt động nào trong giáo dục nghề nghiệp?","Ứng dụng AI trong GDNN",["A. Chưa có nhu cầu hoặc chưa xác định được hoạt động phù hợp để ứng dụng AI.","B. Hỗ trợ soạn thảo văn bản, tìm kiếm thông tin và chuẩn bị bài giảng.","C. Hỗ trợ thiết kế học liệu, xây dựng câu hỏi, bài tập và đánh giá người học.","D. Ứng dụng AI trong nhiều khâu như thiết kế bài giảng, mô phỏng tình huống nghề nghiệp, hướng dẫn thực hành, đánh giá và hỗ trợ cá nhân hóa học tập."]],
 ["Câu 20. Khi sử dụng nội dung do AI tạo ra, Thầy/Cô thường thực hiện những biện pháp nào để bảo đảm tính chính xác, an toàn và trách nhiệm?","Dùng AI có trách nhiệm",["A. Sử dụng kết quả AI tạo ra mà chưa thực hiện kiểm tra thường xuyên.","B. Đọc lại và chỉnh sửa nội dung trước khi sử dụng.","C. Kiểm chứng thông tin với các nguồn đáng tin cậy, đồng thời chú ý bảo vệ dữ liệu cá nhân.","D. Kiểm chứng độ chính xác, đối chiếu nguồn, kiểm soát dữ liệu đầu vào, tôn trọng bản quyền và bảo đảm tính minh bạch, đạo đức khi sử dụng AI."]]];
+/* M7 – Năng lực giáo viên nguồn: chỉ lớp GV nguồn tại Hội trường ĐHH (LOCS[0]), đợt Đầu ra, bắt buộc */
+const GV_LOC=0,M7=["M7","Năng lực giáo viên nguồn","GV nguồn"];
+const GQ=[
+["Câu 22. Sau khóa tập huấn, Thầy/Cô tự đánh giá khả năng tổ chức tập huấn lại nội dung năng lực số và AI cho giáo viên tại đơn vị như thế nào?","Tổ chức tập huấn lại",["A. Chưa đủ tự tin để tổ chức tập huấn lại.","B. Có thể chia sẻ một số nội dung cơ bản khi có sẵn tài liệu hướng dẫn.","C. Có thể tự tổ chức một buổi tập huấn hoàn chỉnh theo chương trình đã học.","D. Có thể điều chỉnh chương trình cho phù hợp với đơn vị và tổ chức tập huấn độc lập."]],
+["Câu 23. Thầy/Cô có thể xây dựng học liệu phục vụ tập huấn lại (bài trình bày, tài liệu hướng dẫn, bài thực hành, bộ câu lệnh mẫu) ở mức độ nào?","Xây dựng học liệu tập huấn",["A. Chưa tự xây dựng được, cần dùng nguyên tài liệu của khóa học.","B. Chỉnh sửa, bổ sung tài liệu khóa học cho phù hợp với đơn vị.","C. Tự xây dựng được bộ học liệu cơ bản, có dùng công cụ AI hỗ trợ.","D. Xây dựng được bộ học liệu hoàn chỉnh, có bài thực hành theo ngành nghề và chia sẻ trên nền tảng số."]],
+["Câu 24. Thầy/Cô có thể hướng dẫn, hỗ trợ đồng nghiệp ứng dụng AI vào giảng dạy ở mức độ nào?","Hỗ trợ đồng nghiệp ứng dụng AI",["A. Chưa thể hỗ trợ đồng nghiệp.","B. Hướng dẫn được thao tác cơ bản với một số công cụ AI.","C. Hướng dẫn được đồng nghiệp dùng AI để thiết kế bài giảng, đánh giá theo nghề và xử lý các lỗi thường gặp.","D. Kèm cặp đồng nghiệp và duy trì nhóm chia sẻ kinh nghiệm thường xuyên tại đơn vị."]],
+["Câu 25. Thầy/Cô có thể hướng dẫn đồng nghiệp sử dụng AI có trách nhiệm (kiểm chứng thông tin, bảo vệ dữ liệu người học, liêm chính học thuật) ở mức độ nào?","Hướng dẫn dùng AI có trách nhiệm",["A. Chưa nắm vững để hướng dẫn người khác.","B. Nhắc nhở được các nguyên tắc chung.","C. Hướng dẫn được quy trình kiểm chứng và bảo vệ dữ liệu bằng ví dụ cụ thể.","D. Đề xuất được quy định hoặc hướng dẫn sử dụng AI cho tổ bộ môn hoặc đơn vị."]]];
+const isGV=r=>r.loc===GV_LOC&&r.wave==="post";
+const gscore=r=>mean((r.g||[]).filter(x=>x>0));
 const NEED=["Câu 21. Thầy/Cô mong muốn được tập trung bồi dưỡng những nội dung nào trong chương trình? (Có thể chọn nhiều phương án)",["A. Kỹ năng sử dụng nền tảng số và tổ chức dạy học trong môi trường số.","B. Thiết kế bài giảng điện tử và học liệu số.","C. Kiểm tra, đánh giá năng lực nghề bằng công cụ số.","D. Kỹ năng công nghệ số và an toàn thông tin.","E. Ứng dụng ChatGPT, Gemini, Copilot và các công cụ AI.","F. Kỹ thuật xây dựng câu lệnh (Prompt Engineering).","G. Ứng dụng AI trong thiết kế bài tập, mô phỏng và đánh giá thực hành nghề.","H. Sử dụng AI có trách nhiệm, kiểm chứng thông tin và bảo vệ dữ liệu.","I. Nội dung khác."]];
 const LV=["Chưa hình thành","Cơ bản","Khá","Thành thạo"];
 /* ===== CẤU HÌNH LANDING PAGE =====
@@ -518,6 +536,7 @@ const LV=["Chưa hình thành","Cơ bản","Khá","Thành thạo"];
 const API_URL="https://script.google.com/macros/s/AKfycby7CiwadmbzUdBVP1Rp4sZ0QpcKgzWQTWEZMuk2QSlccV8tbJv7_zxpiEy3H58n7hJHMQ/exec";
 /* Gửi thẳng vào Google Form (không cần cài đặt): phiếu vào Form → Google Sheet phản hồi trên Google Drive */
 const FORM_URL="https://docs.google.com/forms/d/e/1FAIpQLSfRcGkAHh6qahjZjwphmVtE78Xmvbq4gbaPPCY88dGAa5nRPA/formResponse";
+const ENTRY_G=[0,0,0,0]; /* entry ID của Câu 22–25 trên Google Form – điền sau khi thêm câu hỏi vào Form */
 const ENTRY={name:486405968,unit:1864664619,phone:526652250,loc:1457168960,wave:332901198,need:1751580390,q:[360101694,107296191,11505429,1015208208,1292746819,1926383701,234044148,1940391043,2047823279,164161221,1506052065,1644151854,1886888355,130678635,1896076249,2006010851,568319347,210952999,551518380,840372590]};
 const GAS=typeof google!=="undefined"&&google.script&&google.script.run;
 const LIVE=!!(GAS||API_URL);
@@ -606,25 +625,26 @@ $("#lmask").addEventListener("click",e=>{if(e.target.id==="lmask")closeL(false)}
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("#lmask").hidden)closeL(false)});
 $("#qlist").innerHTML=MODS.map(m=>`<h3 class="mh"><span>${m[0]}</span>${esc(m[1])}</h3>`+m[3].map(i=>`<fieldset class="q" id="w-q${i}"><legend>${esc(QS[i][0])} <span class="req">*</span></legend>${QS[i][2].map((o,k)=>`<label class="opt"><input type="radio" name="q${i}" value="${k+1}"><span>${esc(o)}</span></label>`).join("")}<p class="err">Vui lòng chọn một phương án.</p></fieldset>`).join("")).join("");
 $("#need-t").textContent=NEED[0];
+$("#gvq").innerHTML=`<h3 class="mh"><span>${M7[0]}</span>${esc(M7[1])} <small style="font-weight:500;color:var(--mute)">(dành riêng cho lớp Giáo viên nguồn)</small></h3>`+GQ.map((q,i)=>`<fieldset class="q" id="w-g${i}"><legend>${esc(q[0])} <span class="req">*</span></legend>${q[2].map((o,k)=>`<label class="opt"><input type="radio" name="g${i}" value="${k+1}"><span>${esc(o)}</span></label>`).join("")}<p class="err">Vui lòng chọn một phương án.</p></fieldset>`).join("");
 $("#need").innerHTML=NEED[1].map((o,k)=>`<label class="opt"><input type="checkbox" name="need" value="${k}"><span>${esc(o)}</span></label>`).join("");
 let page=0;
 const radio=n=>{const e=document.querySelector(`input[name="${n}"]:checked`);return e?e.value:""};
-const read=()=>({name:nt($("#name").value),unit:nt($("#unit").value),phone:nt($("#phone").value),loc:$("#loc").value===""?-1:+$("#loc").value,wave:radio("wave"),a:QS.map((_,i)=>+radio("q"+i)||0),need:$$('input[name="need"]:checked').map(e=>+e.value)});
+const read=()=>({name:nt($("#name").value),unit:nt($("#unit").value),phone:nt($("#phone").value),loc:$("#loc").value===""?-1:+$("#loc").value,wave:radio("wave"),a:QS.map((_,i)=>+radio("q"+i)||0),need:$$('input[name="need"]:checked').map(e=>+e.value),g:GQ.map((_,i)=>+radio("g"+i)||0)});
 const setBad=(id,b)=>$(id).classList.toggle("bad",b);
 const check=p=>{const r=read();let ok=true,first=null;const mark=(id,b)=>{setBad(id,b);if(b){ok=false;first=first||id}};
   if(p===0){mark("#w-name",!r.name);mark("#w-unit",!r.unit);mark("#w-phone",r.phone.replace(/\D/g,"").length<9);mark("#w-loc",r.loc<0);mark("#w-wave",!r.wave||(r.wave==="post"&&!postOK))}
   if(p===1)QS.forEach((_,i)=>mark("#w-q"+i,!r.a[i]));
-  if(p===2)mark("#w-need",!r.need.length);
+  if(p===2){mark("#w-need",!r.need.length);if(isGV(r))GQ.forEach((_,i)=>mark("#w-g"+i,!r.g[i]))}
   if(!ok)$(first).scrollIntoView({behavior:"smooth",block:"center"});return ok};
-const progress=()=>{const r=read();const n=[r.name,r.unit,r.phone.replace(/\D/g,"").length>=9,r.loc>=0,r.wave].filter(Boolean).length+r.a.filter(x=>x).length+(r.need.length?1:0);$("#pct").textContent=`Đã trả lời ${n}/26`};
-const go=p=>{page=p;$$(".pg").forEach(e=>e.hidden=+e.dataset.p!==p);$$("#steps div").forEach((d,i)=>{d.className=i===p?"on":i<p?"done":""});$("#prev").hidden=p===0;$("#next").hidden=p===2;$("#sub").hidden=p!==2;$("#ferr").hidden=true;window.scrollTo({top:$("#v-form").offsetTop-10,behavior:"smooth"})};
+const progress=()=>{const r=read();const n=[r.name,r.unit,r.phone.replace(/\D/g,"").length>=9,r.loc>=0,r.wave].filter(Boolean).length+r.a.filter(x=>x).length+(r.need.length?1:0)+(isGV(r)?r.g.filter(x=>x).length:0);$("#pct").textContent=`Đã trả lời ${n}/${26+(isGV(r)?GQ.length:0)}`};
+const go=p=>{page=p;$("#gvq").hidden=!isGV(read());$$(".pg").forEach(e=>e.hidden=+e.dataset.p!==p);$$("#steps div").forEach((d,i)=>{d.className=i===p?"on":i<p?"done":""});$("#prev").hidden=p===0;$("#next").hidden=p===2;$("#sub").hidden=p!==2;$("#ferr").hidden=true;window.scrollTo({top:$("#v-form").offsetTop-10,behavior:"smooth"})};
 $("#next").onclick=()=>{if(check(page))go(page+1)};
 $("#prev").onclick=()=>go(page-1);
 $("#f").addEventListener("change",e=>{const w=e.target.closest(".fld,.q");if(w)w.classList.remove("bad");progress();saveDraft()});
 $("#f").addEventListener("input",()=>{progress();saveDraft()});
 const saveDraft=()=>{try{localStorage.setItem("ks-draft",JSON.stringify(read()))}catch(e){}};
 (()=>{try{const d=JSON.parse(localStorage.getItem("ks-draft")||"null");if(!d)return;$("#name").value=d.name||"";$("#unit").value=d.unit||"";$("#phone").value=d.phone||"";if(d.loc>=0)$("#loc").value=d.loc;
-  const setR=(n,v)=>{const e=document.querySelector(`input[name="${n}"][value="${v}"]`);if(e)e.checked=true};if(d.wave)setR("wave",d.wave);(d.a||[]).forEach((v,i)=>v&&setR("q"+i,v));(d.need||[]).forEach(v=>setR("need",v))}catch(e){}})();
+  const setR=(n,v)=>{const e=document.querySelector(`input[name="${n}"][value="${v}"]`);if(e)e.checked=true};if(d.wave)setR("wave",d.wave);(d.a||[]).forEach((v,i)=>v&&setR("q"+i,v));(d.need||[]).forEach(v=>setR("need",v));(d.g||[]).forEach((v,i)=>v&&setR("g"+i,v))}catch(e){}})();
 /* ---- Điều kiện: phải có phiếu đầu vào mới mở phiếu đầu ra ---- */
 let postOK=false,gateSeq=0,gateT=0;
 const phoneKey=v=>{const d=String(v||"").replace(/\D/g,"");return d.length>=9?d.slice(-9):""};
@@ -646,7 +666,7 @@ syncLoc();
 checkGate();
 progress();
 
-const payload=r=>{const p={};p[nt(T.name)]=r.name;p[nt(T.unit)]=r.unit;p[nt(T.phone)]=r.phone;p[nt(T.loc)]=FORM_LOCS[r.loc];p[nt(T.wave)]=WAVES[r.wave];QS.forEach((q,i)=>p[nt(q[0])]=q[2][r.a[i]-1]);p[nt(NEED[0])]=r.need.map(k=>NEED[1][k]);return p};
+const payload=r=>{const p={};p[nt(T.name)]=r.name;p[nt(T.unit)]=r.unit;p[nt(T.phone)]=r.phone;p[nt(T.loc)]=FORM_LOCS[r.loc];p[nt(T.wave)]=WAVES[r.wave];QS.forEach((q,i)=>p[nt(q[0])]=q[2][r.a[i]-1]);p[nt(NEED[0])]=r.need.map(k=>NEED[1][k]);if(isGV(r))GQ.forEach((q,i)=>p[nt(q[0])]=q[2][r.g[i]-1]);return p};
 $("#f").addEventListener("submit",e=>{e.preventDefault();if(!check(0)){go(0);check(0);return}if(!check(1)){go(1);check(1);return}if(!check(2))return;
   const r=read();r.ts=stamp(new Date());const b=$("#sub");b.disabled=true;b.textContent="Đang gửi…";
   const ok=()=>{try{localStorage.removeItem("ks-draft")}catch(x){}if(r.wave==="pre")markPre(phoneKey(r.phone));DATA.push(r);finish(r)};
@@ -655,12 +675,13 @@ $("#f").addEventListener("submit",e=>{e.preventDefault();if(!check(0)){go(0);che
 function sendForm(r){const b=new URLSearchParams(),e=(id,v)=>b.append("entry."+id,v);
   e(ENTRY.name,r.name);e(ENTRY.unit,r.unit);e(ENTRY.phone,r.phone);e(ENTRY.loc,FORM_LOCS[r.loc]);e(ENTRY.wave,WAVES[r.wave]);
   QS.forEach((q,i)=>e(ENTRY.q[i],q[2][r.a[i]-1]));r.need.forEach(k=>e(ENTRY.need,NEED[1][k]));
+  if(isGV(r))GQ.forEach((q,i)=>{if(ENTRY_G[i])e(ENTRY_G[i],q[2][r.g[i]-1])});
   b.append("fvv","1");b.append("pageHistory","0,1,2");
   return fetch(FORM_URL,{method:"POST",mode:"no-cors",body:b})}
 const finish=r=>{$("#f").hidden=true;$("#steps").hidden=true;const s=score(r);
   $("#done").hidden=false;$("#done").innerHTML=`<div class="res"><h2>Cảm ơn Thầy/Cô ${esc(r.name)}!</h2><p class="sub">Phiếu ${r.wave==="pre"?"đầu vào":"đầu ra"} đã được ghi nhận. Dưới đây là kết quả tự đánh giá của Thầy/Cô.</p>
   <div class="big">${fmt(s)}</div><p style="margin:6px 0 18px"><b>Chỉ số năng lực số</b> (thang 1–4) · mức <b>${LV[lvl(s)]}</b></p>
-  ${MODS.map(m=>{const v=score(r,m[3]);return`<div class="nd"><div><b>${m[0]}</b> ${esc(m[2])}<div class="bar" style="width:${(v/4*100).toFixed(1)}%"></div></div><div class="v">${fmt(v,1)}</div></div>`}).join("")}
+  ${MODS.map(m=>{const v=score(r,m[3]);return`<div class="nd"><div><b>${m[0]}</b> ${esc(m[2])}<div class="bar" style="width:${(v/4*100).toFixed(1)}%"></div></div><div class="v">${fmt(v,1)}</div></div>`}).join("")}${isGV(r)?(v=>`<div class="nd"><div><b>${M7[0]}</b> ${esc(M7[2])}<div class="bar" style="width:${(v/4*100).toFixed(1)}%"></div></div><div class="v">${fmt(v,1)}</div></div>`)(gscore(r)):""}
   <p class="sub" style="margin-top:18px">${r.wave==="pre"?"Sau khi kết thúc tập huấn, Thầy/Cô vui lòng làm lại phiếu và chọn đợt “Đầu ra” với cùng số điện thoại để so sánh mức tiến bộ.":"Chúc Thầy/Cô ứng dụng hiệu quả năng lực số và AI vào công việc."}</p>
   <button class="pri" type="button" id="again">Điền phiếu mới</button></div>`;
   $("#again").onclick=()=>{$("#f").reset();$$(".bad").forEach(x=>x.classList.remove("bad"));$("#f").hidden=false;$("#steps").hidden=false;$("#done").hidden=true;$("#sub").disabled=false;$("#sub").textContent="Gửi phiếu";go(0);$("#loc").value="";syncLoc();checkGate();progress()};
@@ -673,7 +694,7 @@ function fromObj(o,ts){const keys=Object.keys(o);const get=p=>{const k=keys.find
   const lv=nt(get(T.loc));let loc=LOCS.findIndex((l,k)=>nt(l)===lv||nt(FORM_LOCS[k])===lv);if(loc<0)loc=LOCS.findIndex(l=>lv&&lv.startsWith(nt(l).slice(0,12)));
   const w=String(get(T.wave));let nd=get("Câu 21.");
   nd=Array.isArray(nd)?nd.map(s=>letter(s,"ABCDEFGHI")-1).filter(x=>x>=0):[...String(nd||"").matchAll(/(?:^|[,;]\s*)([A-I])\.\s/g)].map(m=>"ABCDEFGHI".indexOf(m[1]));
-  return{ts:ts||String(get("Dấu thời gian")||get("Timestamp")||""),name:nt(get(T.name)),unit:nt(get(T.unit)),phone:nt(get("Số điện thoại")),loc,wave:/post/i.test(w)?"post":/pre/i.test(w)?"pre":"",a:QS.map((_,i)=>letter(get(`Câu ${i+1}.`),"ABCD")),need:nd}}
+  return{ts:ts||String(get("Dấu thời gian")||get("Timestamp")||""),name:nt(get(T.name)),unit:nt(get(T.unit)),phone:nt(get("Số điện thoại")),loc,wave:/post/i.test(w)?"post":/pre/i.test(w)?"pre":"",a:QS.map((_,i)=>letter(get(`Câu ${i+1}.`),"ABCD")),need:nd,g:GQ.map((_,i)=>letter(get(`Câu ${22+i}.`),"ABCD"))}}
 function parseCSV(t){const rows=[];let row=[],f="",q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}else if(c==='"')q=true;else if(c===","){row.push(f);f=""}else if(c==="\n"||c==="\r"){if(c==="\r"&&t[i+1]==="\n")i++;row.push(f);rows.push(row);row=[];f=""}else f+=c}if(f||row.length){row.push(f);rows.push(row)}return rows.filter(r=>r.some(x=>x.trim()))}
 $("#csv0").onchange=e=>$("#csv").onchange(e);
 $("#demo").onclick=()=>{DATA=demo();loaded=true;$("#nolive").hidden=true;$("#dash").hidden=false;$("#tmsg").textContent="Đang xem dữ liệu minh họa ngẫu nhiên, không phải dữ liệu thật.";render()};
@@ -686,7 +707,7 @@ function demo(){let s=20261205;const R=()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s
   const HO=["Nguyễn","Trần","Lê","Phạm","Hoàng","Hồ","Võ","Đặng","Bùi","Phan","Hà","Lương"],DEM=["Văn","Thị","Hữu","Minh","Thanh","Quang","Ngọc","Đức","Thu"],TEN=["An","Bình","Châu","Dũng","Hà","Hải","Hằng","Hiếu","Hoa","Hùng","Lan","Linh","Long","Mai","Nam","Nga","Phúc","Quân","Sơn","Tâm","Thảo","Trang","Tú","Vy","Y Đăm","Hồ Thị Xuân"];
   const UN=["Trường Cao đẳng nghề","Trung tâm GDNN-GDTX","Trường Trung cấp Dân tộc nội trú"],pk=a=>a[Math.floor(R()*a.length)],cl=x=>Math.max(1,Math.min(4,x));const out=[];
   LOCS.forEach((_,li)=>{const n=9+Math.floor(R()*9),day=1+li%10;for(let k=0;k<n;k++){const base=1.5+R()*1.0,gain=-.2+R()*1.25,name=`${pk(HO)} ${pk(DEM)} ${pk(TEN)}`,phone="09"+String(Math.floor(R()*1e8)).padStart(8,"0"),unit=`${pk(UN)} ${locShort(li).split(" - ").pop()}`;
-    const mk=(w,mu,hr)=>({ts:`${String(day).padStart(2,"0")}/12/2026 ${hr}:${String(Math.floor(R()*60)).padStart(2,"0")}`,name,unit,phone,loc:li,wave:w,a:QS.map((_,i)=>cl(Math.round(mu+(i>=15?(w==="pre"?-.45:.1):0)+(R()-.5)*1.5))),need:NEED[1].map((_,j)=>j).filter(j=>R()<[.35,.5,.42,.3,.72,.6,.58,.4,.05][j])});
+    const mk=(w,mu,hr)=>({ts:`${String(day).padStart(2,"0")}/12/2026 ${hr}:${String(Math.floor(R()*60)).padStart(2,"0")}`,name,unit,phone,loc:li,wave:w,a:QS.map((_,i)=>cl(Math.round(mu+(i>=15?(w==="pre"?-.45:.1):0)+(R()-.5)*1.5))),g:(li===GV_LOC&&w==="post")?GQ.map(()=>cl(Math.round(2.6+(R()-.3)*1.8))):[0,0,0,0],need:NEED[1].map((_,j)=>j).filter(j=>R()<[.35,.5,.42,.3,.72,.6,.58,.4,.05][j])});
     out.push(mk("pre",base,"07"));if(R()<.88)out.push(mk("post",base+gain,"16"))}});return out}
 
 /* ---------- Dashboard ---------- */
@@ -724,7 +745,7 @@ function render(){VIEW=latest(DATA);const f=$("#floc").value,recs=VIEW.filter(r=
   const pr=pairs(recs),diffs=pr.map(([a,b])=>score(b)-score(a)).filter(Number.isFinite);
   const where=f==="all"?"toàn chương trình":locShort(+f);
   const dupN=DATA.length-VIEW.length,dupT=dupN>0?` Chỉ tính phiếu sau cùng của mỗi người trên mỗi đợt (đã bỏ ${dupN} phiếu làm lại).`:" Chỉ tính phiếu sau cùng của mỗi người trên mỗi đợt.";
-  if(!recs.length){$("#dh").textContent="Chưa có phiếu nào";$("#dsub").textContent=`Phạm vi: ${where}.`+dupT;["#kp","#mods","#lv","#pt","#qd","#needs"].forEach(s=>$(s).innerHTML=`<div class="empty">Chưa có dữ liệu cho lựa chọn này.</div>`);renderLoc();renderList();return}
+  if(!recs.length){$("#dh").textContent="Chưa có phiếu nào";$("#dsub").textContent=`Phạm vi: ${where}.`+dupT;["#kp","#mods","#lv","#pt","#qd","#needs"].forEach(s=>$(s).innerHTML=`<div class="empty">Chưa có dữ liệu cho lựa chọn này.</div>`);renderM7();renderLoc();renderList();return}
   $("#dh").textContent=pre.length&&post.length?`Chỉ số năng lực số ${mPost>=mPre?"tăng":"giảm"} từ ${fmt(mPre)} lên ${fmt(mPost)} sau tập huấn`:pre.length?`Đã nhận ${pre.length} phiếu đầu vào, đang chờ phiếu đầu ra`:`Đã nhận ${post.length} phiếu đầu ra`;
   const mods=MODS.map(m=>[mean(pre.map(r=>score(r,m[3])).filter(Number.isFinite)),mean(post.map(r=>score(r,m[3])).filter(Number.isFinite))]);
   const best=mods.map((v,i)=>[v[1]-v[0],i]).filter(x=>Number.isFinite(x[0])).sort((a,b)=>b[0]-a[0])[0];
@@ -744,7 +765,14 @@ function render(){VIEW=latest(DATA);const f=$("#floc").value,recs=VIEW.filter(r=
   $("#qd").innerHTML=qi.map(i=>{const a=dist(pre,i),b=dist(post,i),ma=mean(pre.map(r=>r.a[i]).filter(x=>x)),mb=mean(post.map(r=>r.a[i]).filter(x=>x));return`<div class="qr"><div class="ql" title="${esc(QS[i][0])}"><b>Câu ${i+1}</b>${esc(QS[i][1])}</div><div class="qb">${mini(a)}${mini(b)}</div><div class="qv">${fmt(ma)} → <b>${fmt(mb)}</b></div></div>`}).join("");
   const nb=pre.length?pre:post,cnt=NEED[1].map((o,j)=>[o,nb.filter(r=>r.need.includes(j)).length/(nb.length||1)]).sort((a,b)=>b[1]-a[1]),mx=cnt[0][1]||1;
   $("#needs").innerHTML=cnt.map(([o,p])=>`<div class="nd"><div>${esc(o)}<div class="bar" style="width:${(p/mx*100).toFixed(1)}%"></div></div><div class="v">${pc(p)}</div></div>`).join("");
-  renderLoc();renderList()}
+  renderM7();renderLoc();renderList()}
+function renderM7(){const f=$("#floc").value,show=f==="all"||+f===GV_LOC;$("#m7c").hidden=!show;if(!show)return;
+  const rs=VIEW.filter(r=>isGV(r)&&(r.g||[]).some(x=>x));
+  if(!rs.length){$("#m7s").innerHTML="";$("#m7q").innerHTML=`<div class="empty" style="padding:20px">Chưa có phiếu đầu ra nào của lớp Giáo viên nguồn có trả lời Câu 22–25.</div>`;return}
+  const ss=rs.map(gscore).filter(Number.isFinite),m=mean(ss);
+  $("#m7s").innerHTML=`<p style="margin:0 0 10px">Số phiếu: <b>${rs.length}</b> · Điểm TB M7: <b>${fmt(m)}</b>/4 · Mức <b>${LV[lvl(m)]}</b></p>`;
+  const mini=d=>`<div class="mini">${d.map((p,i)=>p>0?`<span class="c${i+1}" style="width:${(p*100).toFixed(2)}%"></span>`:"").join("")}</div>`;
+  $("#m7q").innerHTML=GQ.map((q,i)=>{const v=rs.map(r=>r.g[i]).filter(x=>x),c=[0,0,0,0];v.forEach(x=>c[x-1]++);return`<div class="qr"><div class="ql" title="${esc(q[0])}"><b>Câu ${22+i}</b>${esc(q[1])}</div><div class="qb">${mini(c.map(x=>v.length?x/v.length:0))}</div><div class="qv"><b>${fmt(mean(v))}</b></div></div>`}).join("")}
 function renderLoc(){const rows=LOCS.map((_,i)=>{const r=VIEW.filter(x=>x.loc===i),a=r.filter(x=>x.wave==="pre").map(x=>score(x)),b=r.filter(x=>x.wave==="post").map(x=>score(x));return[i,a.length,b.length,mean(a),mean(b)]}).filter(r=>r[1]+r[2]);
   $("#tloc").innerHTML=`<thead><tr><th>Địa điểm</th><th class="n">Đầu vào</th><th class="n">Đầu ra</th><th class="n">TB vào</th><th class="n">TB ra</th><th class="n">Chênh lệch</th></tr></thead><tbody>${rows.map(r=>{const d=r[4]-r[3];return`<tr><td>${esc(locShort(r[0]))}</td><td class="n">${r[1]}</td><td class="n">${r[2]}</td><td class="n">${fmt(r[3])}</td><td class="n">${fmt(r[4])}</td><td class="n ${d>=0?"up":"dn"}">${Number.isFinite(d)?(d>=0?"+":"")+fmt(d):"–"}</td></tr>`}).join("")||`<tr><td colspan="6">Chưa có dữ liệu</td></tr>`}</tbody>`}
 function renderList(){const f=$("#floc").value,q=nt($("#q").value).toLowerCase();const rs=VIEW.filter(r=>(f==="all"||r.loc===+f)&&(!q||(r.name+" "+r.unit).toLowerCase().includes(q)));
@@ -757,8 +785,8 @@ function renderList(){const f=$("#floc").value,q=nt($("#q").value).toLowerCase()
   const body=show.map((o,gi)=>{const ref=o.pre||o.post;
     return`<tbody class="pp"><tr class="rin${o.pre?"":" miss"}"><td class="sp stt" rowspan="2">${gi+1}</td><td class="sp who" rowspan="2"><b>${esc(ref.name)}</b><small>${esc(ref.unit)}</small></td><td class="sp loc" rowspan="2">${esc(locShort(ref.loc))}</td>${wcell(o.pre,"pre")}<td class="sp chg n" rowspan="2">${chg(o)}</td></tr><tr class="rout${o.post?"":" miss"}">${wcell(o.post,"post")}</tr></tbody>`}).join("");
   $("#tres").innerHTML=`<thead><tr><th class="stt">STT</th><th>Họ và tên – Đơn vị</th><th>Địa điểm</th><th>Đợt</th><th class="n">Chỉ số</th><th>Mức</th><th>Thời gian nộp</th><th class="n">Thay đổi</th></tr></thead>${body||`<tbody><tr><td colspan="8">Không có phiếu phù hợp</td></tr></tbody>`}`+(gs.length>MAXG?`<caption style="caption-side:bottom;padding-top:8px;color:var(--mute);font-size:13px">Hiển thị ${MAXG}/${gs.length} học viên mới nhất</caption>`:"")}
-$("#copy").onclick=async()=>{const q=v=>`"${String(v??"").replace(/"/g,'""')}"`;const head=["Thời gian","Họ và tên","Đơn vị","Điện thoại","Địa điểm","Đợt",...MODS.map(m=>m[0]),"Chỉ số","Mức"];
-  const lines=[head.map(q).join(",")].concat(latest(DATA).map(r=>{const s=score(r);return[r.ts,r.name,r.unit,r.phone,locShort(r.loc),r.wave==="pre"?"Đầu vào":"Đầu ra",...MODS.map(m=>fmt(score(r,m[3]))),fmt(s),Number.isFinite(s)?LV[lvl(s)]:""].map(q).join(",")}));
+$("#copy").onclick=async()=>{const q=v=>`"${String(v??"").replace(/"/g,'""')}"`;const head=["Thời gian","Họ và tên","Đơn vị","Điện thoại","Địa điểm","Đợt",...MODS.map(m=>m[0]),"Chỉ số","Mức","M7 GV nguồn"];
+  const lines=[head.map(q).join(",")].concat(latest(DATA).map(r=>{const s=score(r);return[r.ts,r.name,r.unit,r.phone,locShort(r.loc),r.wave==="pre"?"Đầu vào":"Đầu ra",...MODS.map(m=>fmt(score(r,m[3]))),fmt(s),Number.isFinite(s)?LV[lvl(s)]:"",isGV(r)&&Number.isFinite(gscore(r))?fmt(gscore(r)):""].map(q).join(",")}));
   try{await navigator.clipboard.writeText(lines.join("\n"));$("#tmsg").textContent=`Đã sao chép ${latest(DATA).length} dòng, dán vào Excel/Google Sheet.`}catch(e){$("#tmsg").textContent="Trình duyệt chặn sao chép."}};
 
 let start="form";try{start=sessionStorage.getItem("ks-tab")||"form"}catch(e){}
