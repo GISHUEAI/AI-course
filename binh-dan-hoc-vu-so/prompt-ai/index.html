@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="vi">
+<html lang="vi" data-trend="noel">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -13,6 +13,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;1,600&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="../assets/trend-lich.js"></script>
+<script src="trend-noi-dung.js"></script>
 <style>
 :root{--bg:#0E1B16;--bg2:#0B1712;--card:#15271F;--card2:#1D3A2C;--line:#26402F;--line2:#3A5A47;--gold:#E3C27A;--gold2:#F5DFA8;--red:#C8323C;--red2:#B3262F;--text:#F4EFE6;--soft:#D6DDD6;--muted:#B8C2B9;--serif:'Playfair Display',Georgia,serif;--mono:ui-monospace,Menlo,Consolas,monospace}
 *{box-sizing:border-box}
@@ -136,6 +138,13 @@ footer .sl{font-family:var(--serif);font-style:italic;font-size:18px;color:var(-
 .toast.show{transform:translateX(-50%) translateY(0);opacity:1;visibility:visible}
 .snow-tg{position:fixed;right:16px;bottom:16px;z-index:55;min-height:44px;padding:8px 14px;border-radius:999px;border:1px solid var(--line2);background:rgba(21,39,31,.9);color:var(--soft);font-size:13px;font-weight:600;cursor:pointer}
 @media (max-width:600px){.hero .wrap{padding-top:40px}.expert{padding:24px}.panel,.out{padding:20px}section.s{padding-top:60px}}
+/* trend Chào năm mới */
+html[data-trend="nammoi"]{--bg:#0D1430;--bg2:#090F26;--card:#151F45;--card2:#22306A;--line:#2A3768;--line2:#465694;--red:#E0483E;--red2:#C43A31;--soft:#D8DDF0;--muted:#B6BFDC}
+[data-trend="nammoi"] .hd{background:rgba(13,20,48,.92)}
+[data-trend="nammoi"] .hero{background:radial-gradient(ellipse at 70% 30%,#26357A 0%,var(--bg2) 62%)}
+[data-trend="nammoi"] .card .t{color:#97A3CC}[data-trend="nammoi"] .card.on .t{color:var(--gold)}
+[data-trend="nammoi"] .prompt{color:#E8ECFA}
+[data-trend="nammoi"] .snow-tg{background:rgba(21,31,69,.92)}
 </style>
 </head>
 <body>
@@ -144,11 +153,11 @@ footer .sl{font-family:var(--serif);font-style:italic;font-size:18px;color:var(-
 <header class="hd">
 <div class="wrap">
 <a class="logo" href="#top">
-<svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><polygon points="16,3 26,17 20,17 28,28 4,28 12,17 6,17" fill="#2F7A55"/><circle cx="16" cy="3" r="2.5" fill="#E3C27A"/></svg>
-<span style="color:var(--text)">GISHue</span><span class="lt">Noel AI Pro</span>
+<span data-t="logoicon" style="display:flex"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><polygon points="16,3 26,17 20,17 28,28 4,28 12,17 6,17" fill="#2F7A55"/><circle cx="16" cy="3" r="2.5" fill="#E3C27A"/></svg></span>
+<span style="color:var(--text)">GISHue</span><span class="lt" data-t="logo">Noel AI Pro</span>
 </a>
 <a class="me" href="#chuyen-gia" aria-label="GISHueAI – chuyên gia AI">
-<img src="assets/avatar-noel.jpg" alt="Ảnh chân dung Noel của GISHueAI" width="68" height="68">
+<img id="meImg" src="assets/avatar-noel.jpg" alt="Ảnh chân dung Noel của GISHueAI" width="68" height="68">
 <b>GISHueAI</b>
 </a>
 <nav aria-label="Mục lục">
@@ -173,16 +182,16 @@ footer .sl{font-family:var(--serif);font-style:italic;font-size:18px;color:var(-
 <span class="pill" style="background:var(--card2)">6 NHÓM CHỦ ĐỀ</span>
 <span class="pill" style="background:#3A3220;color:var(--gold2)">ĐA NỀN TẢNG</span>
 </div>
-<h1>GISHue<br><span>Noel AI Pro</span> 2026</h1>
-<p class="lead">Bộ mã lệnh sáng tạo hình ảnh Giáng sinh bằng AI</p>
-<p class="sub">Tra cứu nhanh, kết hợp mã lệnh với tỷ lệ khung hình, phong cách và hiệu ứng để tạo ảnh Noel cho cá nhân, gia đình và truyền thông trên ChatGPT Image, Gemini/Nano Banana và Midjourney.</p>
-<p class="tagline">Sáng tạo – Cá nhân hóa – Lan tỏa sắc màu Giáng sinh</p>
+<h1 data-t="h1">GISHue<br><span>Noel AI Pro</span> 2026</h1>
+<p class="lead" data-t="lead">Bộ mã lệnh sáng tạo hình ảnh Giáng sinh bằng AI</p>
+<p class="sub" data-t="sub">Tra cứu nhanh, kết hợp mã lệnh với tỷ lệ khung hình, phong cách và hiệu ứng để tạo ảnh Noel cho cá nhân, gia đình và truyền thông trên ChatGPT Image, Gemini/Nano Banana và Midjourney.</p>
+<p class="tagline" data-t="tagline">Sáng tạo – Cá nhân hóa – Lan tỏa sắc màu Giáng sinh</p>
 <div class="cta">
 <a class="btn btn-p" href="#tao-prompt">Tạo prompt ngay</a>
 <a class="btn btn-o" href="#ma-lenh">Xem 30 mã lệnh</a>
 </div>
 </div>
-<div class="hero-r">
+<div class="hero-r" data-t="hero">
 <svg class="tree" viewBox="0 0 360 420" aria-hidden="true">
 <circle cx="180" cy="200" r="170" fill="#13261D"/>
 <polygon points="180,40 250,150 215,150 280,250 235,250 305,360 55,360 125,250 80,250 145,150 110,150" fill="#1F5C40"/>
@@ -207,7 +216,7 @@ footer .sl{font-family:var(--serif);font-style:italic;font-size:18px;color:var(-
 <div class="wrap">
 <div class="note">
 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#E3C27A" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="flex:none;margin-top:2px"><circle cx="12" cy="12" r="10"/><line x1="12" y1="11" x2="12" y2="17"/><line x1="12" y1="7" x2="12" y2="7.5"/></svg>
-<p><strong>Lưu ý:</strong> Các mã /noel… là tên gọi tắt theo quy ước GISHue, không phải slash command có sẵn trong các nền tảng AI. Khi dùng, hãy nhập mã lệnh kèm yêu cầu hoặc sao chép prompt tương ứng vào công cụ tạo ảnh.</p>
+<p><strong>Lưu ý:</strong> <span data-t="note">Các mã /noel… là tên gọi tắt</span> theo quy ước GISHue, không phải slash command có sẵn trong các nền tảng AI. Khi dùng, hãy nhập mã lệnh kèm yêu cầu hoặc sao chép prompt tương ứng vào công cụ tạo ảnh.</p>
 </div>
 </div>
 
@@ -233,7 +242,7 @@ footer .sl{font-family:var(--serif);font-style:italic;font-size:18px;color:var(-
 <section class="s wrap" id="tao-prompt">
 <p class="eyebrow">02 · BỘ THAM SỐ MỞ RỘNG</p>
 <h2>Ghép mã lệnh thành prompt hoàn chỉnh</h2>
-<p class="intro">Kết hợp mã lệnh chính với tỷ lệ khung hình, phong cách và hiệu ứng. Prompt được ghép sẵn theo chuẩn GISHue Noel 2026 để dán vào công cụ tạo ảnh.</p>
+<p class="intro">Kết hợp mã lệnh chính với tỷ lệ khung hình, phong cách và hiệu ứng. Prompt được ghép sẵn theo chuẩn <span data-t="std" style="color:inherit">GISHue Noel 2026</span> để dán vào công cụ tạo ảnh.</p>
 <div class="builder">
 <div class="panel">
 <div>
@@ -258,7 +267,7 @@ footer .sl{font-family:var(--serif);font-style:italic;font-size:18px;color:var(-
 <p class="eyebrow">03 · PROMPT NỀN</p>
 <div class="head-row">
 <div style="flex:1 1 520px;min-width:0">
-<h2>Prompt nền chuẩn GISHue Noel 2026</h2>
+<h2 data-t="baseh2">Prompt nền chuẩn GISHue Noel 2026</h2>
 <p class="intro" style="margin:0">Dùng làm phần chỉ dẫn chung; bổ sung chủ thể, bối cảnh và phong cách theo từng mã lệnh.</p>
 </div>
 <button type="button" class="btn btn-o" id="copyBase">Sao chép prompt nền</button>
@@ -290,12 +299,12 @@ footer .sl{font-family:var(--serif);font-style:italic;font-size:18px;color:var(-
 <h2 style="margin-bottom:28px">Tiêu chuẩn chất lượng và nhận diện</h2>
 <div class="tbl">
 <table>
-<caption>Bảng 1. Tiêu chuẩn chất lượng và nhận diện GISHue Noel AI Pro 2026</caption>
+<caption>Bảng 1. Tiêu chuẩn chất lượng và nhận diện <span data-t="std2">GISHue Noel AI Pro 2026</span></caption>
 <thead><tr><th scope="col">Tiêu chí</th><th scope="col">Quy định / Khuyến nghị</th></tr></thead>
 <tbody>
 <tr><th scope="row">Nhận diện thương hiệu</th><td>Ưu tiên phong cách hiện đại, sáng tạo, thẩm mỹ cao. Chỉ chèn chữ ký hoặc logo GISHue khi người dùng yêu cầu.</td></tr>
 <tr><th scope="row">Bảo toàn khuôn mặt</th><td>Khi có ảnh tham chiếu, giữ đặc điểm nhận diện, tỷ lệ khuôn mặt và biểu cảm tự nhiên; không tự ý thay đổi danh tính.</td></tr>
-<tr><th scope="row">Màu sắc</th><td><div class="sw"><span><i style="background:#C8323C"></i>Đỏ Giáng sinh</span><span><i style="background:#2F7A55"></i>Xanh emerald</span><span><i style="background:#E3C27A"></i>Vàng champagne</span><span><i style="background:#F7F7F2"></i>Trắng tuyết</span><span>– có thể điều chỉnh theo concept.</span></div></td></tr>
+<tr><th scope="row">Màu sắc</th><td><div class="sw" data-t="colors"><span><i style="background:#C8323C"></i>Đỏ Giáng sinh</span><span><i style="background:#2F7A55"></i>Xanh emerald</span><span><i style="background:#E3C27A"></i>Vàng champagne</span><span><i style="background:#F7F7F2"></i>Trắng tuyết</span><span>– có thể điều chỉnh theo concept.</span></div></td></tr>
 <tr><th scope="row">Chữ tiếng Việt</th><td>Chỉ yêu cầu AI tạo chữ khi thật cần. Kiểm tra kỹ dấu tiếng Việt trước khi xuất bản; có thể thêm chữ ở khâu hậu kỳ.</td></tr>
 <tr><th scope="row">Tính nhất quán</th><td>Với bộ ảnh nhiều cảnh, giữ cùng nhân vật, trang phục, đạo cụ, bối cảnh và hướng ánh sáng bằng ảnh tham chiếu hoặc mô tả cố định.</td></tr>
 <tr><th scope="row">Bản quyền và quyền sử dụng</th><td>Chỉ dùng ảnh, logo, chân dung và tài sản thương hiệu khi có quyền hoặc được phép sử dụng.</td></tr>
@@ -307,8 +316,8 @@ footer .sl{font-family:var(--serif);font-style:italic;font-size:18px;color:var(-
 
 <footer>
 <div class="wrap">
-<div class="ft">GISHue <span style="color:var(--gold)">Noel AI Pro</span> 2026</div>
-<div class="sl">Sáng tạo không giới hạn – Lan tỏa sắc màu Giáng sinh</div>
+<div class="ft" data-t="ft">GISHue <span style="color:var(--gold)">Noel AI Pro</span> 2026</div>
+<div class="sl" data-t="sl">Sáng tạo không giới hạn – Lan tỏa sắc màu Giáng sinh</div>
 <a href="#top" style="margin-top:12px;color:var(--muted);font-size:14px">Về đầu trang</a>
 <div data-visit hidden role="status" style="margin-top:6px;color:var(--muted)"></div>
 </div>
@@ -358,7 +367,21 @@ var EFFECTS=[['/snowfall','Tuyết rơi','gentle falling snow'],['/goldenlight',
 var BASE=[['Mục tiêu','Create a stunning Christmas 2026 visual artwork with premium cinematic quality.'],['Phong cách','Luxury Christmas aesthetic, cinematic lighting, photorealistic details, sophisticated composition, beautiful festive atmosphere.'],['Bối cảnh','Beautifully decorated Christmas trees, glowing fairy lights, snowflakes, elegant ornaments, wrapped gifts, warm golden illumination and magical winter atmosphere.'],['Bảng màu','Christmas red, emerald green, champagne gold, snow white.'],['Chất lượng','Ultra-detailed, realistic textures, professional photography, high visual quality, balanced lighting, depth of field.'],['Bố cục','Professional visual hierarchy, aesthetically balanced layout, premium commercial photography.'],['Bảo toàn danh tính',"When a reference portrait is uploaded, preserve the original person's facial identity, facial proportions and recognizable features. Do not arbitrarily change the face."],['Chữ trong ảnh','If text is requested, use accurate Vietnamese spelling and diacritics. Do not generate random or meaningless text.'],['Yêu cầu loại trừ','Avoid distorted faces, extra fingers, incorrect anatomy, blurry details, unwanted logos, watermarks and misspelled text.']];
 var SAMPLES=[['01','Chân dung Noel cao cấp','/noelportrait /luxury /cinematic /snowfall 4:5',"Create a premium cinematic Christmas portrait based on the uploaded reference photo. Preserve the person's recognizable facial identity and facial proportions. Dress the subject in elegant winter clothing, with a softly snowing forest, warm golden bokeh lights and refined festive decorations. Professional portrait photography, natural skin texture, realistic lighting, sophisticated composition, vertical 4:5. No text, no watermark."],['02','Chibi Noel 3D','/noelchibi /3d /snowfall 4:5','Create an adorable high-quality 3D chibi Christmas character with a large expressive head, sparkling eyes and a joyful expression. Dress the character in a festive Santa-inspired winter outfit. Add snowflakes, wrapped gifts and a decorated Christmas tree. Detailed 3D materials, soft cinematic lighting, polished render, vertical 4:5.'],['03','Poster Merry Christmas 2026','/noel2026 /luxury /goldenlight 4:5','Design an elegant Christmas 2026 greeting poster. Feature a beautifully illuminated Christmas tree, gold ornaments, wrapped gifts and a refined red, emerald green and champagne-gold palette. Place the exact headline "MERRY CHRISTMAS 2026" clearly and correctly. Premium graphic design, strong visual hierarchy, balanced negative space, vertical 4:5.'],['04','Quảng cáo cà phê Noel','/noelcoffee /commercial /cinematic 4:5','Create a premium Christmas coffee advertising photograph. Show an elegant steaming cup of freshly brewed coffee as the hero product, with subtle Christmas ornaments, pine branches, warm fairy lights and a cozy festive atmosphere. Commercial studio lighting, realistic steam, rich product detail, premium composition, vertical 4:5. Keep packaging and any supplied brand marks accurate.'],['05','Noel công nghệ','/noeltech /futuristic /glow 9:16','Create a futuristic Christmas scene featuring a luminous holographic Christmas tree, cyan and electric-blue neon accents, subtle digital particles and elegant data-inspired light trails. Sophisticated technology aesthetic, immersive depth, cinematic glow, high detail, vertical 9:16. Avoid random text and logos.'],['06','Thế giới Noel','/noelwonderland /cinematic /snowfall 9:16','Create a magical cinematic Christmas wonderland: a charming snow-covered village, warm glowing windows, a grand decorated Christmas tree and gentle snowfall under a deep winter night sky. Rich atmospheric depth, inviting golden light, realistic snow textures, enchanting film-still composition, vertical 9:16. No text, no watermark.']];
 
+/* Áp dụng trend theo lịch (../assets/trend-lich.js); Noel là nội dung gốc */
+var TR=(window.GISHUE_NOIDUNG||{})[window.GISHUE_TREND]||null;
+var YEAR='Christmas 2026',SCENE='Decorated Christmas trees, glowing fairy lights, elegant ornaments and wrapped gifts. Palette: Christmas red, emerald green, champagne gold, snow white.';
+if(TR){
+  document.title=TR.title;
+  document.querySelectorAll('[data-t]').forEach(function(e){var v=TR.T[e.getAttribute('data-t')];if(v!=null)e.innerHTML=v});
+  var mi=document.getElementById('meImg');mi.src=TR.avatar;mi.alt=TR.avatarAlt;
+  document.querySelector('link[rel="icon"]').href=TR.avatar;
+  document.querySelector('meta[name="theme-color"]').content=TR.themeColor;
+  GROUPS=TR.GROUPS;EFFECTS=TR.EFFECTS;SAMPLES=TR.SAMPLES;YEAR=TR.year;SCENE=TR.scene;
+  BASE.forEach(function(b){if(TR.BASE[b[0]])b[1]=TR.BASE[b[0]]});
+  STYLES.forEach(function(x){if(TR.STYLES[x[0]])x[2]=TR.STYLES[x[0]]});
+}
 var st={group:0,code:'/noelportrait',ratio:'4:5',styles:['/luxury','/cinematic'],effects:['/snowfall']};
+if(TR){st.code=TR.state.code;st.effects=TR.state.effects.slice()}
 var $=function(id){return document.getElementById(id)};
 function el(tag,attrs,html){var e=document.createElement(tag);for(var k in attrs){if(k==='on')e.addEventListener('click',attrs[k]);else e.setAttribute(k,attrs[k])}if(html!=null)e.innerHTML=html;return e}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
@@ -381,10 +404,10 @@ function build(){
   var sE=STYLES.filter(function(x){return st.styles.indexOf(x[0])>=0}).map(function(x){return x[2]});
   var eE=EFFECTS.filter(function(x){return st.effects.indexOf(x[0])>=0}).map(function(x){return x[2]});
   var combo=[st.code].concat(st.styles,st.effects,[st.ratio]).join(' ');
-  var p=[cur[2]+', Christmas 2026.'];
+  var p=[cur[2]+', '+YEAR+'.'];
   if(sE.length)p.push('Style: '+sE.join(', ')+'.');
   if(eE.length)p.push('Effects: '+eE.join(', ')+'.');
-  p.push('Decorated Christmas trees, glowing fairy lights, elegant ornaments and wrapped gifts. Palette: Christmas red, emerald green, champagne gold, snow white.');
+  p.push(SCENE);
   p.push('Ultra-detailed, realistic textures, balanced lighting, depth of field, professional visual hierarchy. Aspect ratio '+st.ratio+'.');
   p.push("If a reference photo is uploaded, preserve the person's facial identity and proportions. If text is requested, use accurate Vietnamese spelling and diacritics.");
   p.push('Avoid distorted faces, extra fingers, incorrect anatomy, blurry details, unwanted logos, watermarks and misspelled text.');
@@ -412,15 +435,25 @@ var on=!reduce;
 try{if(localStorage.getItem('gishue-snow')==='off')on=false}catch(e){}
 function size(){dpr=Math.min(window.devicePixelRatio||1,2);W=window.innerWidth;H=window.innerHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);var n=Math.round(Math.min(160,Math.max(50,W*H/9000)));while(flakes.length<n)flakes.push(mk(true));flakes.length=n}
 function mk(any){var r=Math.random()*2.6+0.8;return{x:Math.random()*W,y:any?Math.random()*H:-10,r:r,vy:r*0.35+0.3,sw:Math.random()*Math.PI*2,ss:Math.random()*0.02+0.005,a:Math.random()*0.5+0.4}}
+/* Pháo hoa cho trend năm mới */
+var FW=!!(TR&&TR.fx==='fireworks'),parts=[],wait=20,COL=['227,194,122','245,223,168','255,107,94','127,168,255','255,255,255'];
+function boom(){var x=W*(0.08+Math.random()*0.84),y=H*(0.1+Math.random()*0.35),c=COL[Math.random()*COL.length|0],n=W<600?28:44,v=W<600?1.7:2.5;for(var i=0;i<n;i++){var a=i/n*6.283,k=v*(0.55+Math.random()*0.5);parts.push({x:x,y:y,vx:Math.cos(a)*k,vy:Math.sin(a)*k,l:1,c:c})}}
+function tickFW(t){
+  var dt=last?Math.min((t-last)/16.7,3):1;last=t;ctx.clearRect(0,0,W,H);
+  if((wait-=dt)<=0){boom();wait=70+Math.random()*80}
+  ctx.lineWidth=1.8;ctx.lineCap='round';
+  parts=parts.filter(function(p){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vx*=Math.pow(0.985,dt);p.vy=p.vy*Math.pow(0.985,dt)+0.014*dt;p.l-=0.011*dt;if(p.l<=0)return false;
+    ctx.strokeStyle='rgba('+p.c+','+(p.l*0.8).toFixed(2)+')';ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(p.x-p.vx*5,p.y-p.vy*5);ctx.stroke();return true});
+  raf=requestAnimationFrame(tickFW)}
 function tick(t){
   var dt=last?Math.min((t-last)/16.7,3):1;last=t;ctx.clearRect(0,0,W,H);
   for(var i=0;i<flakes.length;i++){var f=flakes[i];f.sw+=f.ss*dt;f.y+=f.vy*dt;f.x+=Math.sin(f.sw)*0.5*dt;
     if(f.y>H+10){flakes[i]=mk(false);continue}if(f.x>W+10)f.x=-10;if(f.x<-10)f.x=W+10;
     ctx.beginPath();ctx.fillStyle='rgba(255,255,255,'+f.a+')';ctx.arc(f.x,f.y,f.r,0,6.283);ctx.fill()}
   raf=requestAnimationFrame(tick)}
-function start(){if(raf)return;cv.style.display='';last=0;raf=requestAnimationFrame(tick)}
+function start(){if(raf)return;cv.style.display='';last=0;raf=requestAnimationFrame(FW?tickFW:tick)}
 function stop(){cancelAnimationFrame(raf);raf=0;ctx.clearRect(0,0,W,H);cv.style.display='none'}
-function setBtn(){var b=$('snowTg');b.setAttribute('aria-pressed',String(on));b.textContent=on?'❄ Tắt tuyết':'❄ Bật tuyết'}
+function setBtn(){var b=$('snowTg');b.setAttribute('aria-pressed',String(on));b.textContent=on?(TR?TR.fxOff:'❄ Tắt tuyết'):(TR?TR.fxOn:'❄ Bật tuyết')}
 $('snowTg').addEventListener('click',function(){on=!on;try{localStorage.setItem('gishue-snow',on?'on':'off')}catch(e){}on?start():stop();setBtn()});
 window.addEventListener('resize',size);
 document.addEventListener('visibilitychange',function(){if(document.hidden)stop();else if(on)start()});
