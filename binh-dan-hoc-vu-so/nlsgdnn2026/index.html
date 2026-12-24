@@ -577,7 +577,7 @@ const pn=n=>{if(!n)return'<em style="color:#64748b">Đang cập nhật</em>';con
 const wv=(a,dp)=>{const st=a[0][0].split(/[–\/]/)[0];const one=a.length===1;return`<b class="dt">${esc(st)}–${esc(dp)}/2026</b>`+a.map(x=>`<div class="wv">${one?"":`<b class="sd">Ngày ${esc(x[0])}</b>`}<span><i>GV:</i> ${pn(x[1])}</span>${x[3]?`<span><i>GV2:</i> ${pn(x[3])}</span>`:""}<span><i>TG:</i> ${pn(x[2])}</span>${x[4]?`<span><i>TG:</i> ${pn(x[4])}</span>`:""}</div>`).join("")};
 /* Video học tập: dán link YouTube vào u (theo đúng thứ tự 1–8) */
 const VIDEO=[
- {t:"Hướng dẫn cá nhân hóa AI",u:""},
+ {t:"Hướng dẫn cá nhân hóa AI",u:"https://youtu.be/i2zhKRdm2vE"},
  {t:"Hướng dẫn công cụ dự án (ChatGPT Project)",u:""},
  {t:"Kỹ thuật giao tiếp với AI tạo sinh",u:"https://www.youtube.com/watch?v=cJaq2Dd4yHg"},
  {t:"Hướng dẫn biên soạn bài giảng",u:""},
