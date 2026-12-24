@@ -24,7 +24,7 @@ const CFG = {
   // Đường dẫn (đã chuẩn hóa) → tên hiển thị. Chỉ các trang trong danh sách này mới được đếm.
   PAGES: {
     '/binh-dan-hoc-vu-so/': 'Trang chủ',
-    '/binh-dan-hoc-vu-so/khao-sat/': 'Khảo sát',
+    '/binh-dan-hoc-vu-so/nlsgdnn2026/': 'Khảo sát',
     '/binh-dan-hoc-vu-so/prompt-ai/': 'Prompt AI'
   },
   KEY_TONG: 'TOAN_CUM',
