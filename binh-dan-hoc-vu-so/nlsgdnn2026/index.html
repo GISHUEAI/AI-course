@@ -76,6 +76,7 @@ f.addEventListener("submit",function(ev){ev.preventDefault();var x=v.value.trim(
   if(isMail){err(NO);v.select();return}
   return fetch(g.url,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({fn:"checkPre",arg:d.slice(-9)})}).then(function(r){return r.json()}).then(function(j){
    if(!j.ok)throw 0;if(j.data===true)pass();else{err(NO);v.select()}})}).catch(function(){err("Không kết nối được máy chủ, vui lòng thử lại sau ít phút.")})});
+document.addEventListener("DOMContentLoaded",function(){var out=document.getElementById("ng-out");if(out){out.hidden=false;out.onclick=function(){try{localStorage.removeItem(g.key)}catch(z){}location.reload()}}});
 if(document.documentElement.classList.contains("gated"))v.focus()})(window.NLS_GATE);</script>
 
 <style>
@@ -102,10 +103,13 @@ if(document.documentElement.classList.contains("gated"))v.focus()})(window.NLS_G
 .site .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
 .site img{width:300px;max-width:100%;height:auto;display:block}
 .site .lg0{flex:0 1 300px;background:none!important;padding:0!important}
+.site .sbtn{display:flex;gap:8px;flex-wrap:wrap}
+#ng-out{min-height:44px;padding:0 16px;border-radius:10px;border:1.5px solid #8f252c;background:#fff;color:#8f252c;font-weight:700;font-size:15px}
+#ng-out:hover{background:#fdecee}
 .site a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;background:#8f252c;color:#fff;text-decoration:none;font-weight:700;font-size:15px}
 .stripe{height:6px;background:linear-gradient(90deg,#d7101f 0%,#d7101f 55%,#ffc53d 55%,#ffc53d 75%,#386eff 75%)}
 </style>
-<div class="site"><div class="wrap"><a href="../" class="lg0"><img src="../assets/logo-dhh-v2.png" alt="Đại học Huế – Hue University"></a><a href="../">← Trang Bình dân học vụ số</a></div></div>
+<div class="site"><div class="wrap"><a href="../" class="lg0"><img src="../assets/logo-dhh-v2.png" alt="Đại học Huế – Hue University"></a><span class="sbtn"><a href="../">← Trang Bình dân học vụ số</a><button type="button" id="ng-out" hidden title="Thoát – lần sau phải nhập lại email hoặc số điện thoại">Thoát</button></span></div></div>
 <div class="stripe"></div>
 <header class="top">
   <div class="wrap">
