@@ -40,11 +40,8 @@ window.NLS_GATE={url:"https://script.google.com/macros/s/AKfycby7CiwadmbzUdBVP1R
 (function(g){if(!g.url)return;try{var t=JSON.parse(localStorage.getItem(g.key)||"null");if(t&&t.exp>Date.now())return}catch(e){}document.documentElement.classList.add("gated")})(window.NLS_GATE);
 </script>
 <style>
-html.gated body>*:not(#nls-gate):not(#snow):not(#snowTg){display:none!important}
-#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:60}
-#snowTg{position:fixed;left:max(16px,env(safe-area-inset-left));bottom:max(16px,env(safe-area-inset-bottom));z-index:61;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid #e3d6d8;background:rgba(255,255,255,.92);color:#8f252c;font-size:13px;font-weight:700;box-shadow:0 4px 14px rgba(0,0,0,.08);cursor:pointer}
-#snowTg:hover{background:#fff}
-@media (max-width:600px){#snowTg{bottom:max(92px,env(safe-area-inset-bottom))}}
+html.gated body>*:not(#nls-gate):not(#fx-cv):not(#fxTg):not(#fx-hny){display:none!important}
+@media (max-width:600px){#fxTg{bottom:max(92px,env(safe-area-inset-bottom))!important}#fx-hny{bottom:142px!important}}
 #nls-gate{display:none}
 html.gated #nls-gate{display:grid;min-height:100vh;place-items:center;padding:24px 16px;background:var(--bg)}
 #nls-gate .gc{width:100%;max-width:440px;background:var(--card);border:1px solid var(--line);border-top:5px solid var(--red);border-radius:16px;padding:28px 24px;box-shadow:0 10px 40px rgba(0,0,0,.08);text-align:center}
@@ -55,6 +52,8 @@ html.gated #nls-gate{display:grid;min-height:100vh;place-items:center;padding:24
 #nls-gate button{width:100%;margin-top:12px;min-height:48px}
 #nls-gate .ge{margin:12px 0 0;padding:10px 12px;border-radius:10px;font-weight:600;font-size:15px;color:#a30c18;background:#fdecee}
 #nls-gate .gn{margin:16px 0 0;font-size:13px}
+#nls-gate #ng-back{margin-top:10px;background:transparent;border:1px solid var(--line);color:var(--ink);font-weight:600}
+#nls-gate #ng-back:hover{background:var(--bg)}
 </style>
 </head>
 <body>
@@ -65,12 +64,14 @@ html.gated #nls-gate{display:grid;min-height:100vh;place-items:center;padding:24
 <label for="ng-v" class="sr" style="position:absolute;left:-9999px">Email hoặc số điện thoại</label>
 <input id="ng-v" type="text" inputmode="email" autocomplete="email" placeholder="Email hoặc số điện thoại" required>
 <button class="pri" type="submit" id="ng-b">Vào trang</button>
+<button type="button" id="ng-back">← Quay về trang trước</button>
 <p class="ge" id="ng-e" hidden></p>
 <p class="gn">Cần hỗ trợ? Liên hệ Ban tổ chức lớp tập huấn.</p>
 </form></div>
 <script>(function(g){if(!g.url)return;var f=document.getElementById("ng-f"),v=document.getElementById("ng-v"),b=document.getElementById("ng-b"),e=document.getElementById("ng-e");
 var err=function(m){e.textContent=m;e.hidden=false;b.disabled=false;b.textContent="Vào trang"};
 var NO="Bạn không có quyền truy cập vào trang này";
+document.getElementById("ng-back").onclick=function(){var r="";try{r=new URL(document.referrer).origin}catch(z){}if(r===location.origin&&history.length>1)history.back();else location.href="../"};
 var pass=function(){try{localStorage.setItem(g.key,JSON.stringify({exp:Date.now()+g.days*864e5}))}catch(z){}document.documentElement.classList.remove("gated");window.scrollTo(0,0)};
 var sha=function(t){return crypto.subtle.digest("SHA-256",new TextEncoder().encode(t)).then(function(a){return Array.from(new Uint8Array(a)).map(function(n){return n.toString(16).padStart(2,"0")}).join("")})};
 f.addEventListener("submit",function(ev){ev.preventDefault();var x=v.value.trim().toLowerCase(),isMail=x.indexOf("@")>=0,d=x.replace(/\D/g,"");
@@ -877,27 +878,7 @@ show(TABS.includes(start)?start:"form");
 function u(){var y=window.scrollY||document.documentElement.scrollTop,h=document.documentElement.scrollHeight-window.innerHeight;b.classList.toggle('show',y>400);p.style.strokeDashoffset=C-(h>0?Math.min(y/h,1):0)*C}
 window.addEventListener('scroll',u,{passive:true});window.addEventListener('resize',u);u();
 b.addEventListener('click',function(){var r=window.matchMedia('(prefers-reduced-motion: reduce)').matches;window.scrollTo({top:0,behavior:r?'auto':'smooth'});if(history.replaceState&&location.hash)history.replaceState(null,'',location.pathname+location.search)});})();</script>
-<canvas id="snow" aria-hidden="true"></canvas>
-<button type="button" id="snowTg" aria-pressed="true">❄ Tắt tuyết</button>
-<script>/* Tuyết rơi – bật/tắt, nhớ lựa chọn; tự tắt nếu máy đặt "giảm chuyển động" */
-(function(){var cv=document.getElementById("snow"),bt=document.getElementById("snowTg");if(!cv.getContext)return;
-var ctx=cv.getContext("2d"),F=[],W=0,H=0,D=1,raf=0,last=0,on=true;
-try{var v=localStorage.getItem("nls-snow");if(v==="off")on=false;else if(!v&&matchMedia("(prefers-reduced-motion: reduce)").matches)on=false}catch(e){}
-function size(){D=Math.min(window.devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*D;cv.height=H*D;ctx.setTransform(D,0,0,D,0,0);
- var n=Math.round(Math.min(110,W*H/11000));while(F.length<n)F.push(mk(true));F.length=n}
-function mk(any){var r=Math.random()*2.6+1.2;return{x:Math.random()*W,y:any?Math.random()*H:-10,r:r,vy:r*.35+.35,vx:Math.random()*.4-.2,p:Math.random()*6.28,a:Math.random()*.35+.55}}
-function draw(t){var dt=Math.min(50,t-(last||t))/16.7;last=t;ctx.clearRect(0,0,W,H);
- for(var i=0;i<F.length;i++){var f=F[i];f.p+=.01*dt;f.y+=f.vy*dt;f.x+=(f.vx+Math.sin(f.p)*.35)*dt;
-  if(f.y>H+10){F[i]=mk(false);continue}if(f.x>W+10)f.x=-10;else if(f.x<-10)f.x=W+10;
-  ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,6.283);ctx.fillStyle="rgba(150,182,218,"+f.a+")";ctx.fill();
-  ctx.beginPath();ctx.arc(f.x-f.r*.3,f.y-f.r*.3,f.r*.45,0,6.283);ctx.fillStyle="rgba(255,255,255,.9)";ctx.fill()}
- raf=requestAnimationFrame(draw)}
-function start(){cv.hidden=false;size();if(!raf){last=0;raf=requestAnimationFrame(draw)}}
-function stop(){cancelAnimationFrame(raf);raf=0;ctx.clearRect(0,0,W,H);cv.hidden=true}
-function btn(){bt.setAttribute("aria-pressed",String(on));bt.textContent=on?"❄ Tắt tuyết":"❄ Bật tuyết"}
-addEventListener("resize",function(){if(on)size()});
-document.addEventListener("visibilitychange",function(){if(!on)return;document.hidden?(cancelAnimationFrame(raf),raf=0):start()});
-bt.addEventListener("click",function(){on=!on;try{localStorage.setItem("nls-snow",on?"on":"off")}catch(e){}on?start():stop();btn()});
-btn();if(on)start();else cv.hidden=true})();</script>
+<script src="../assets/trend-lich.js"></script>
+<script src="../assets/hieu-ung-mua.js"></script>
 </body>
 </html>

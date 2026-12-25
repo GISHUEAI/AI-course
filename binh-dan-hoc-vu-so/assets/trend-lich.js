@@ -5,7 +5,7 @@
 (function(){
   var LICH=[
     {id:'noel',  tu:'2026-12-01'},
-    {id:'nammoi',tu:'2026-12-25'}
+    {id:'nammoi',tu:'2026-12-29'}   // tuyết Noel đến hết 28/12, từ 29/12 chào năm mới
   ];
   function now(){
     var t=Date.now(),id=LICH[0].id;
