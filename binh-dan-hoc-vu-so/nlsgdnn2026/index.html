@@ -64,10 +64,10 @@ html.gated #nls-gate{display:grid;min-height:100vh;place-items:center;padding:24
 <script>(function(g){if(!g.url)return;var f=document.getElementById("ng-f"),v=document.getElementById("ng-v"),b=document.getElementById("ng-b"),e=document.getElementById("ng-e");
 var err=function(m){e.textContent=m;e.hidden=false;b.disabled=false;b.textContent="Vào trang"};
 f.addEventListener("submit",function(ev){ev.preventDefault();var x=v.value.trim().toLowerCase(),d=x.replace(/\D/g,"");
- if(x.indexOf("@")>=0?!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(x):d.length<9){err("Vui lòng nhập email hoặc số điện thoại hợp lệ.");v.focus();return}
+ if(x.indexOf("@")>=0?!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(x):d.length<9){err("Bạn không có quyền truy cập vào trang này");v.focus();return}
  e.hidden=true;b.disabled=true;b.textContent="Đang kiểm tra…";
  fetch(g.url,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:"check",email:x})}).then(function(r){return r.json()}).then(function(j){
-  if(!j.ok)throw 0;if(!j.allowed){err("Bạn chưa đủ quyền truy cập.");v.select();return}
+  if(!j.ok)throw 0;if(!j.allowed){err("Bạn không có quyền truy cập vào trang này");v.select();return}
   try{localStorage.setItem(g.key,JSON.stringify({exp:Date.now()+g.days*864e5}))}catch(z){}
   document.documentElement.classList.remove("gated");window.scrollTo(0,0)}).catch(function(){err("Không kết nối được máy chủ, vui lòng thử lại sau ít phút.")})});
 if(document.documentElement.classList.contains("gated"))v.focus()})(window.NLS_GATE);</script>
