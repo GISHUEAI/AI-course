@@ -30,8 +30,47 @@ button:focus-visible,input:focus-visible,select:focus-visible,label.opt:focus-wi
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<script>
+/* ===== CỔNG TRUY CẬP (email hoặc số điện thoại) =====
+   Dán URL Web App của apps-script/kiem-tra-email.gs (…/exec) vào url. Để trống = tắt cổng. */
+window.NLS_GATE={url:"",days:7,key:"nls-gate"};
+(function(g){if(!g.url)return;try{var t=JSON.parse(localStorage.getItem(g.key)||"null");if(t&&t.exp>Date.now())return}catch(e){}document.documentElement.classList.add("gated")})(window.NLS_GATE);
+</script>
+<style>
+html.gated body>*:not(#nls-gate){display:none!important}
+#nls-gate{display:none}
+html.gated #nls-gate{display:grid;min-height:100vh;place-items:center;padding:24px 16px;background:var(--bg)}
+#nls-gate .gc{width:100%;max-width:440px;background:var(--card);border:1px solid var(--line);border-top:5px solid var(--red);border-radius:16px;padding:28px 24px;box-shadow:0 10px 40px rgba(0,0,0,.08);text-align:center}
+#nls-gate img{width:220px;max-width:70%;height:auto;margin:0 auto 14px;display:block}
+#nls-gate h1{font-size:22px;color:var(--red);margin:0 0 6px}
+#nls-gate p{margin:0 0 16px;color:var(--mute);font-size:15px}
+#nls-gate input{width:100%;min-height:48px;border:1px solid var(--line);border-radius:10px;padding:0 14px;background:var(--bg);text-align:center}
+#nls-gate button{width:100%;margin-top:12px;min-height:48px}
+#nls-gate .ge{margin:12px 0 0;padding:10px 12px;border-radius:10px;font-weight:600;font-size:15px;color:#a30c18;background:#fdecee}
+#nls-gate .gn{margin:16px 0 0;font-size:13px}
+</style>
 </head>
 <body>
+<div id="nls-gate" role="dialog" aria-modal="true" aria-labelledby="ng-t"><form class="gc" id="ng-f" novalidate>
+<img src="../assets/logo-dhh-v2.png" alt="Đại học Huế">
+<h1 id="ng-t">Năng lực số &amp; AI trong GDNN</h1>
+<p>Trang dành cho Thầy/Cô đã tham gia khảo sát đầu vào. Vui lòng nhập <b>email</b> hoặc <b>số điện thoại</b> đã khai báo để tiếp tục.</p>
+<label for="ng-v" class="sr" style="position:absolute;left:-9999px">Email hoặc số điện thoại</label>
+<input id="ng-v" type="text" inputmode="email" autocomplete="email" placeholder="Email hoặc số điện thoại" required>
+<button class="pri" type="submit" id="ng-b">Vào trang</button>
+<p class="ge" id="ng-e" hidden></p>
+<p class="gn">Cần hỗ trợ? Liên hệ Ban tổ chức lớp tập huấn.</p>
+</form></div>
+<script>(function(g){if(!g.url)return;var f=document.getElementById("ng-f"),v=document.getElementById("ng-v"),b=document.getElementById("ng-b"),e=document.getElementById("ng-e");
+var err=function(m){e.textContent=m;e.hidden=false;b.disabled=false;b.textContent="Vào trang"};
+f.addEventListener("submit",function(ev){ev.preventDefault();var x=v.value.trim().toLowerCase(),d=x.replace(/\D/g,"");
+ if(x.indexOf("@")>=0?!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(x):d.length<9){err("Vui lòng nhập email hoặc số điện thoại hợp lệ.");v.focus();return}
+ e.hidden=true;b.disabled=true;b.textContent="Đang kiểm tra…";
+ fetch(g.url,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:"check",email:x})}).then(function(r){return r.json()}).then(function(j){
+  if(!j.ok)throw 0;if(!j.allowed){err("Bạn chưa đủ quyền truy cập.");v.select();return}
+  try{localStorage.setItem(g.key,JSON.stringify({exp:Date.now()+g.days*864e5}))}catch(z){}
+  document.documentElement.classList.remove("gated");window.scrollTo(0,0)}).catch(function(){err("Không kết nối được máy chủ, vui lòng thử lại sau ít phút.")})});
+if(document.documentElement.classList.contains("gated"))v.focus()})(window.NLS_GATE);</script>
 
 <style>
 .top{background:linear-gradient(135deg,#7f1d24 0%,#a3343b 100%);color:#fff;padding:22px max(5vw,16px) 0}
