@@ -32,8 +32,11 @@ button:focus-visible,input:focus-visible,select:focus-visible,label.opt:focus-wi
 </style>
 <script>
 /* ===== CỔNG TRUY CẬP (email hoặc số điện thoại) =====
-   Dán URL Web App của apps-script/kiem-tra-email.gs (…/exec) vào url. Để trống = tắt cổng. */
-window.NLS_GATE={url:"",days:7,key:"nls-gate"};
+   - Số điện thoại: hỏi máy chủ khảo sát (hàm checkPre) xem đã có phiếu ĐẦU VÀO chưa (so 9 số cuối).
+   - allow: danh sách ngoại lệ do quản trị thêm, lưu dạng SHA-256 của "email-chữ-thường" hoặc "tel:"+9 số cuối.
+   - url để trống = tắt cổng. */
+window.NLS_GATE={url:"https://script.google.com/macros/s/AKfycby7CiwadmbzUdBVP1Rp4sZ0QpcKgzWQTWEZMuk2QSlccV8tbJv7_zxpiEy3H58n7hJHMQ/exec",days:7,key:"nls-gate",
+ allow:["24f49028d3519fd7395435d5fd745886d32c6b78f19a8ca92edcd593c30e509e"]};
 (function(g){if(!g.url)return;try{var t=JSON.parse(localStorage.getItem(g.key)||"null");if(t&&t.exp>Date.now())return}catch(e){}document.documentElement.classList.add("gated")})(window.NLS_GATE);
 </script>
 <style>
@@ -63,13 +66,16 @@ html.gated #nls-gate{display:grid;min-height:100vh;place-items:center;padding:24
 </form></div>
 <script>(function(g){if(!g.url)return;var f=document.getElementById("ng-f"),v=document.getElementById("ng-v"),b=document.getElementById("ng-b"),e=document.getElementById("ng-e");
 var err=function(m){e.textContent=m;e.hidden=false;b.disabled=false;b.textContent="Vào trang"};
-f.addEventListener("submit",function(ev){ev.preventDefault();var x=v.value.trim().toLowerCase(),d=x.replace(/\D/g,"");
- if(x.indexOf("@")>=0?!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(x):d.length<9){err("Bạn không có quyền truy cập vào trang này");v.focus();return}
- e.hidden=true;b.disabled=true;b.textContent="Đang kiểm tra…";
- fetch(g.url,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:"check",email:x})}).then(function(r){return r.json()}).then(function(j){
-  if(!j.ok)throw 0;if(!j.allowed){err("Bạn không có quyền truy cập vào trang này");v.select();return}
-  try{localStorage.setItem(g.key,JSON.stringify({exp:Date.now()+g.days*864e5}))}catch(z){}
-  document.documentElement.classList.remove("gated");window.scrollTo(0,0)}).catch(function(){err("Không kết nối được máy chủ, vui lòng thử lại sau ít phút.")})});
+var NO="Bạn không có quyền truy cập vào trang này";
+var pass=function(){try{localStorage.setItem(g.key,JSON.stringify({exp:Date.now()+g.days*864e5}))}catch(z){}document.documentElement.classList.remove("gated");window.scrollTo(0,0)};
+var sha=function(t){return crypto.subtle.digest("SHA-256",new TextEncoder().encode(t)).then(function(a){return Array.from(new Uint8Array(a)).map(function(n){return n.toString(16).padStart(2,"0")}).join("")})};
+f.addEventListener("submit",function(ev){ev.preventDefault();var x=v.value.trim().toLowerCase(),isMail=x.indexOf("@")>=0,d=x.replace(/\D/g,"");
+ if(isMail?!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(x):d.length<9){err(NO);v.select();return}
+ var k=isMail?x:"tel:"+d.slice(-9);e.hidden=true;b.disabled=true;b.textContent="Đang kiểm tra…";
+ sha(k).then(function(hx){if((g.allow||[]).indexOf(hx)>=0)return pass();
+  if(isMail){err(NO);v.select();return}
+  return fetch(g.url,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({fn:"checkPre",arg:d.slice(-9)})}).then(function(r){return r.json()}).then(function(j){
+   if(!j.ok)throw 0;if(j.data===true)pass();else{err(NO);v.select()}})}).catch(function(){err("Không kết nối được máy chủ, vui lòng thử lại sau ít phút.")})});
 if(document.documentElement.classList.contains("gated"))v.focus()})(window.NLS_GATE);</script>
 
 <style>
