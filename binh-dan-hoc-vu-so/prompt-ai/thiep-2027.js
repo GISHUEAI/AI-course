@@ -176,7 +176,7 @@ var b=document.createElement('button');b.type='button';b.id='tcOpen';b.className
 var cta=document.querySelector('.cta'),bx=document.createElement('span'),so=document.createElement('span');bx.className='tc-bx';so.id='tcSo';so.hidden=true;bx.appendChild(b);bx.appendChild(so);document.querySelector('.hero h1').insertAdjacentElement('afterend',bx);
 /* Số thiệp đã tạo: đếm khi tải hoặc chia sẻ; cùng một thiệp tải lại không đếm thêm */
 var dem={};
-function hien(n){if(+n>0){so.textContent='('+(+n).toLocaleString('vi-VN')+' thiệp đã tạo)';so.hidden=false}}
+function hien(n){if(typeof n==='number'){so.textContent='('+(+n).toLocaleString('vi-VN')+' thiệp đã tạo)';so.hidden=false}}
 function goi(act){var u=window.BDHVS_DEM;if(!u||!window.fetch)return Promise.reject();return fetch(u+'?page='+encodeURIComponent('/binh-dan-hoc-vu-so/prompt-ai/')+'&action='+act,{redirect:'follow',keepalive:true}).then(function(r){return r.json()}).then(function(j){if(j&&j.ok)hien(j.cards)})}
 function demThiep(){if(/^(localhost|127\.)/.test(location.hostname))return;var k=[st.r,st.t,$('tcTo').value,$('tcMsg').value,$('tcFrom').value,st.me.cc,$('tcAge').checked,st.img?st.img.src:''].join('|');if(dem[k])return;dem[k]=1;goi('card').catch(function(){delete dem[k]})}
 if(document.readyState==='complete')goi('get').catch(function(){});else window.addEventListener('load',function(){goi('get').catch(function(){})});
