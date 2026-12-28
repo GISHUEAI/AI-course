@@ -28,13 +28,16 @@ const CFG = {
     '/binh-dan-hoc-vu-so/prompt-ai/': 'Prompt AI'
   },
   KEY_TONG: 'TOAN_CUM',
-  TEN_TONG: 'Toàn cụm Bình dân học vụ số'
+  TEN_TONG: 'Toàn cụm Bình dân học vụ số',
+  // Số thiệp chúc mừng đã tạo ở tab Prompt AI (không tính vào lượt xem của cụm)
+  KEY_THIEP: 'THIEP_2027',
+  TEN_THIEP: 'Thiệp chúc mừng 2027 đã tạo'
 };
 const HEAD_TONG = ['Mã trang', 'Tên trang', 'Lượt xem', 'Người truy cập', 'Cập nhật lần cuối'];
 const HEAD_NGAY = ['Ngày', 'Mã trang', 'Tên trang', 'Lượt xem', 'Người truy cập mới'];
 // =====================================================================
 
-/** Điểm vào của Web App. Tham số: page, action=hit|get, newPage=1, newSite=1 */
+/** Điểm vào của Web App. Tham số: page, action=hit|get|card, newPage=1, newSite=1 */
 function doGet(e) {
   const p = (e && e.parameter) || {};
   let out;
@@ -44,6 +47,8 @@ function doGet(e) {
       out = { ok: false, error: 'Trang không nằm trong danh sách được đếm.' };
     } else if (p.action === 'hit') {
       out = ghiLuot_(page, p.newPage === '1', p.newSite === '1');
+    } else if (p.action === 'card') {
+      out = ghiThiep_();
     } else {
       out = docSoLieu_(page);
     }
@@ -106,12 +111,32 @@ function ghiLuot_(page, newPage, newSite) {
   }
 }
 
+/** Cộng 1 thiệp đã tạo, trả về tổng số thiệp. */
+function ghiThiep_() {
+  const lock = LockService.getScriptLock();
+  lock.waitLock(15000);
+  try {
+    const ss = SpreadsheetApp.getActive();
+    const sh = layTrangTinh_(ss, CFG.SHEET_TONG, HEAD_TONG);
+    const now = new Date();
+    const r = timHoacTaoDong_(sh, CFG.KEY_THIEP, CFG.TEN_THIEP);
+    const n = (+sh.getRange(r, 3, 1, 1).getValues()[0][0] || 0) + 1;
+    sh.getRange(r, 3, 1, 3).setValues([[n, 0, now]]);
+    ghiTheoNgay_(ss, CFG.KEY_THIEP, now, false);
+    SpreadsheetApp.flush();
+    return { ok: true, cards: n };
+  } finally {
+    lock.releaseLock();
+  }
+}
+
 function docSoLieu_(page) {
   const sh = SpreadsheetApp.getActive().getSheetByName(CFG.SHEET_TONG);
-  const res = { ok: true, page: { views: 0, visitors: 0 }, total: { views: 0, visitors: 0 } };
+  const res = { ok: true, page: { views: 0, visitors: 0 }, total: { views: 0, visitors: 0 }, cards: 0 };
   if (!sh) return res;
   sh.getDataRange().getValues().forEach(function (r) {
     if (r[0] === page) res.page = { views: +r[2] || 0, visitors: +r[3] || 0 };
+    if (r[0] === CFG.KEY_THIEP) res.cards = +r[2] || 0;
     if (r[0] === CFG.KEY_TONG) res.total = { views: +r[2] || 0, visitors: +r[3] || 0 };
   });
   return res;
@@ -134,7 +159,7 @@ function ghiTheoNgay_(ss, page, now, newPage) {
       }
     }
   }
-  sh.appendRow([ngay, page, CFG.PAGES[page], 1, newPage ? 1 : 0]);
+  sh.appendRow([ngay, page, CFG.PAGES[page] || CFG.TEN_THIEP, 1, newPage ? 1 : 0]);
 }
 
 /** Đưa mọi dạng đường dẫn (GitHub Pages, Vercel, có index.html…) về một mã trang thống nhất. */

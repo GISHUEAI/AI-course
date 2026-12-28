@@ -7,6 +7,8 @@
   // >>> DÁN URL WEB APP (kết thúc bằng /exec) VÀO ĐÂY <<<
   var ENDPOINT = 'https://script.google.com/macros/s/AKfycbxsfdVxGSwdz1oLgNEg018lJxEFrrAH-hsDZmYWbV0HLk2_50Vt3hBkrEa6Y9vQucPF8g/exec';
 
+  window.BDHVS_DEM = ENDPOINT;   // dùng chung cho bộ đếm thiệp (prompt-ai/thiep-2027.js)
+
   var boxes = document.querySelectorAll('[data-visit]');
   if (!ENDPOINT || !boxes.length || !window.fetch) return;
 

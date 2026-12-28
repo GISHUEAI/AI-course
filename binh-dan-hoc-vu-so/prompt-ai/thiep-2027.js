@@ -133,7 +133,7 @@ var css=document.createElement('style');css.textContent=
 '#tcDlg .lb{display:block;font-weight:700;font-size:15px;margin-bottom:6px}#tcDlg input[type=text],#tcDlg textarea{width:100%;font:inherit;font-size:16px;color:var(--text);background:var(--card);border:1px solid var(--line2);border-radius:10px;padding:10px 12px}#tcDlg textarea{min-height:104px;resize:vertical}'+
 '#tcDlg .opt{font-family:inherit;text-align:left}#tcDlg .opt small{font-size:12px}#tcDlg .sm{min-height:44px;padding:6px 12px;font-size:14px;font-weight:600}#tcDlg .act{display:flex;flex-wrap:wrap;gap:10px}#tcG{display:flex;flex-direction:column;gap:16px;align-items:flex-start;max-width:520px;margin:0 auto;padding:32px 20px}#tcG #tcY{width:220px;font-size:24px;font-weight:700;letter-spacing:.08em}#tcE{margin:0;color:#FF9C92;font-weight:600}#tcDlg .ck{display:flex;gap:10px;align-items:flex-start;font-size:15px;cursor:pointer}#tcDlg .ck input{flex:none;width:20px;height:20px;margin:2px 0 0;accent-color:var(--gold)}#tcDlg .me27{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;background:var(--card);border:1px solid var(--gold);border-radius:12px;padding:12px 14px}#tcDlg [hidden]{display:none!important}'+
 '@media (max-width:760px){#tcDlg .g{grid-template-columns:minmax(0,1fr);padding:16px}#tcDlg .pv{position:static;order:-1}#tcCv{max-height:46dvh}}';
-document.head.appendChild(css);
+css.textContent+='.tc-bx{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px 10px}#tcSo{color:var(--gold2);font-weight:600;font-size:15px}#tcSo[hidden]{display:none}';document.head.appendChild(css);
 var d=document.createElement('dialog');d.id='tcDlg';d.setAttribute('aria-labelledby','tcT');
 d.innerHTML='<div class="h"><h2 id="tcT">Tạo thiệp chúc mừng <span>2027</span></h2><button type="button" id="tcX" aria-label="Đóng">×</button></div>'+
 '<form id="tcG"><p class="intro" style="margin:0">Nhập năm sinh để chọn màu thiệp theo tuổi và mệnh của bạn.</p><div><label class="lb" for="tcY">Năm sinh dương lịch</label><input type="text" id="tcY" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="Ví dụ: 1985" aria-describedby="tcE"></div>'+
@@ -166,13 +166,20 @@ $('tcP').onclick=function(){st.want=false;$('tcF').click()};$('tcLg').onclick=fu
 $('tcD').onclick=function(){st.img=null;this.hidden=true;draw()};
 $('tcF').onchange=function(){var f=this.files[0];this.value='';if(!f)return;var u=URL.createObjectURL(f),im=new Image();im.onload=function(){st.img=im;st.logo=st.want;$('tcD').hidden=false;draw();URL.revokeObjectURL(u)};im.onerror=function(){$('tcS').textContent='Không đọc được ảnh này. Hãy chọn ảnh JPG hoặc PNG.';URL.revokeObjectURL(u)};im.src=u};
 function name(){return'thiep-chuc-mung-2027-'+st.r.replace(':','x')+'.png'}
-$('tcDl').onclick=function(){draw();$('tcCv').toBlob(function(b){var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name();document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},20000);$('tcS').textContent='Đã tạo tệp '+name()+'. Nếu mở trong Zalo hoặc Facebook mà không thấy tệp, hãy mở trang bằng Chrome hoặc Safari.'},'image/png')};
+$('tcDl').onclick=function(){draw();$('tcCv').toBlob(function(b){demThiep();var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name();document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},20000);$('tcS').textContent='Đã tạo tệp '+name()+'. Nếu mở trong Zalo hoặc Facebook mà không thấy tệp, hãy mở trang bằng Chrome hoặc Safari.'},'image/png')};
 try{if(navigator.canShare&&navigator.canShare({files:[new File(['x'],'a.png',{type:'image/png'})]}))$('tcSh').hidden=false}catch(e){}
-$('tcSh').onclick=function(){draw();$('tcCv').toBlob(function(b){navigator.share({files:[new File([b],name(),{type:'image/png'})]}).catch(function(){})},'image/png')};
+$('tcSh').onclick=function(){draw();$('tcCv').toBlob(function(b){navigator.share({files:[new File([b],name(),{type:'image/png'})]}).then(demThiep).catch(function(){})},'image/png')};
 function open(){if(d.open)return;d.showModal();if(!st.me)$('tcY').focus();draw();
   if(document.fonts&&document.fonts.load){var s='CHÚC MỪNG NĂM MỚI ĐINH MÙI 2027 ăâđêôơưạảấầẩẫậắằẳẵặẹẻẽếềểễệỉịọỏốồổỗộớờởỡợụủứừửữựỳỵỷỹ';Promise.all(['800 40px '+SF,'italic 600 40px '+SF,'500 40px '+SS,'600 40px '+SS,'700 40px '+SS,'800 40px '+SS].map(function(f){return document.fonts.load(f,s)})).then(draw,draw)}}
 $('tcX').onclick=function(){d.close()};d.addEventListener('click',function(e){if(e.target===d)d.close()});
 var b=document.createElement('button');b.type='button';b.id='tcOpen';b.className='btn btn-p';b.textContent='🐐 Tạo thiệp chúc mừng 2027';b.onclick=open;
-var cta=document.querySelector('.cta');cta.insertBefore(b,cta.firstChild);var o=cta.querySelector('a.btn-p');if(o)o.className='btn btn-o';
+var cta=document.querySelector('.cta'),bx=document.createElement('span'),so=document.createElement('span');bx.className='tc-bx';so.id='tcSo';so.hidden=true;bx.appendChild(b);bx.appendChild(so);cta.insertBefore(bx,cta.firstChild);
+/* Số thiệp đã tạo: đếm khi tải hoặc chia sẻ; cùng một thiệp tải lại không đếm thêm */
+var dem={};
+function hien(n){if(+n>0){so.textContent='('+(+n).toLocaleString('vi-VN')+' thiệp đã tạo)';so.hidden=false}}
+function goi(act){var u=window.BDHVS_DEM;if(!u||!window.fetch)return Promise.reject();return fetch(u+'?page='+encodeURIComponent('/binh-dan-hoc-vu-so/prompt-ai/')+'&action='+act,{redirect:'follow',keepalive:true}).then(function(r){return r.json()}).then(function(j){if(j&&j.ok)hien(j.cards)})}
+function demThiep(){if(/^(localhost|127\.)/.test(location.hostname))return;var k=[st.r,st.t,$('tcTo').value,$('tcMsg').value,$('tcFrom').value,st.me.cc,$('tcAge').checked,st.img?st.img.src:''].join('|');if(dem[k])return;dem[k]=1;goi('card').catch(function(){delete dem[k]})}
+if(document.readyState==='complete')goi('get').catch(function(){});else window.addEventListener('load',function(){goi('get').catch(function(){})});
+var o=cta.querySelector('a.btn-p');if(o)o.className='btn btn-o';
 if(location.hash==='#tao-thiep')open();window.addEventListener('hashchange',function(){if(location.hash==='#tao-thiep')open()});
 })();
