@@ -1,7 +1,7 @@
 /* HIỆU ỨNG THEO MÙA – cụm Bình dân học vụ số (trang chủ, NLS GDNN)
  * Đi theo lịch chung trong assets/trend-lich.js (nạp trước file này):
- *   - "noel"   : tuyết rơi                       (đến hết 28/12/2026)
- *   - "nammoi" : pháo hoa + lời chúc năm mới     (từ 29/12/2026 đến hết HET_NAM_MOI)
+ *   - "noel"   : tuyết rơi                       (đến hết 27/12/2026)
+ *   - "nammoi" : pháo hoa + lời chúc năm mới     (từ 28/12/2026 đến hết HET_NAM_MOI)
  *   - sau đó   : tắt hiệu ứng
  * Xem trước: thêm ?trend=noel hoặc ?trend=nammoi vào cuối địa chỉ trang.
  * Người xem bấm nút ở góc dưới bên trái để bật/tắt (trang nhớ lựa chọn).
