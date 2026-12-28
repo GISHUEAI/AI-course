@@ -173,7 +173,7 @@ function open(){if(d.open)return;d.showModal();if(!st.me)$('tcY').focus();draw()
   if(document.fonts&&document.fonts.load){var s='CHÚC MỪNG NĂM MỚI ĐINH MÙI 2027 ăâđêôơưạảấầẩẫậắằẳẵặẹẻẽếềểễệỉịọỏốồổỗộớờởỡợụủứừửữựỳỵỷỹ';Promise.all(['800 40px '+SF,'italic 600 40px '+SF,'500 40px '+SS,'600 40px '+SS,'700 40px '+SS,'800 40px '+SS].map(function(f){return document.fonts.load(f,s)})).then(draw,draw)}}
 $('tcX').onclick=function(){d.close()};d.addEventListener('click',function(e){if(e.target===d)d.close()});
 var b=document.createElement('button');b.type='button';b.id='tcOpen';b.className='btn btn-p';b.textContent='🐐 Tạo thiệp chúc mừng 2027';b.onclick=open;
-var cta=document.querySelector('.cta'),bx=document.createElement('span'),so=document.createElement('span');bx.className='tc-bx';so.id='tcSo';so.hidden=true;bx.appendChild(b);bx.appendChild(so);cta.insertBefore(bx,cta.firstChild);
+var cta=document.querySelector('.cta'),bx=document.createElement('span'),so=document.createElement('span');bx.className='tc-bx';so.id='tcSo';so.hidden=true;bx.appendChild(b);bx.appendChild(so);document.querySelector('.hero h1').insertAdjacentElement('afterend',bx);
 /* Số thiệp đã tạo: đếm khi tải hoặc chia sẻ; cùng một thiệp tải lại không đếm thêm */
 var dem={};
 function hien(n){if(+n>0){so.textContent='('+(+n).toLocaleString('vi-VN')+' thiệp đã tạo)';so.hidden=false}}
